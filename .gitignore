@@ -1,0 +1,12 @@
+# Configurazione locale e segreti
+/public_html/php/config.php
+.env
+.env.*
+!.env.example
+
+# File temporanei e ambienti locali
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

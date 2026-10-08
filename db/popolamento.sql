@@ -1,0 +1,4 @@
+-- Dati di test: inserire qui le istruzioni INSERT dopo aver definito le tabelle.
+-- Se si implementano account: login/password admin/admin e user/user.
+-- Salvare solo hash generati con password_hash(), mai password in chiaro.
+-- Riportare le credenziali richieste nella prima pagina della relazione.

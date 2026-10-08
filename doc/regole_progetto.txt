@@ -1,0 +1,48 @@
+REGOLE DEL PROGETTO DI TECNOLOGIE WEB
+=====================================
+
+REGOLE DEL PROGETTO
+-------------------
+- Il progetto deve essere realizzato da gruppi di 4 persone.
+- La consegna nella sessione di febbraio (e solo in quella sessione) prevede 2 punti bonus, sommati al voto del progetto solo se la valutazione complessiva e' sufficiente (almeno 18).
+- Il voto del progetto resta valido per l'intero anno accademico, fino al 30 settembre 2027. Anche lo scritto deve essere superato entro la stessa data.
+- Se il progetto e' insufficiente oppure il voto non e' soddisfacente, il progetto va rifatto per intero, ripartendo da zero e senza riutilizzare codice del progetto gia' consegnato.
+- In caso di sospetta copiatura, i docenti possono convocare gli studenti per un esame orale. In caso di diniego, il progetto e' automaticamente insufficiente.
+- I docenti possono richiedere orali integrativi al gruppo o ai singoli componenti.
+
+SPECIFICHE TECNICHE
+-------------------
+- Realizzare il sito con HTML5. Le pagine devono degradare elegantemente e rispettare la sintassi XML.
+- Realizzare il layout esclusivamente con CSS puro (CSS2 o CSS3). L'uso corretto e ragionevole di Flexbox e Grid e' valutato positivamente.
+- Mantenere la separazione tra contenuto, presentazione e comportamento.
+- Rendere il sito accessibile a tutte le categorie di utenti e organizzare i contenuti in modo facilmente reperibile.
+- Includere pagine PHP che raccolgano e pubblichino dati inseriti dagli utenti, con possibilita' di modifica e cancellazione.
+- Prevedere almeno un campo di testo libero.
+- Validare gli input sia lato client sia lato server.
+- Salvare i dati inseriti dagli utenti in un database; e' preferibile che il database sia normalizzato.
+- Assicurare compatibilita' tra browser e dimensioni dello schermo. Documentare le considerazioni sui dispositivi, quando possibile.
+- Accompagnare il progetto con una relazione sulle fasi di progettazione, realizzazione e test, indicando il ruolo di ciascun componente del gruppo.
+- Analizzare gli utenti destinatari e le possibili ricerche sui motori di ricerca a cui il sito risponde. Descrivere le azioni adottate per migliorare il ranking.
+- Il mancato rispetto anche di una sola specifica comporta l'insufficienza del progetto.
+
+REGOLE PER LA CONSEGNA
+----------------------
+- La prima pagina della relazione deve riportare le credenziali degli account di test, se presenti: amministratore con login e password "admin"; utente semplice con login e password "user".
+- I file PHP devono avere permessi corretti per l'ambiente di consegna.
+- Usare link relativi per facilitare l'installazione su server o cartelle diverse. Descrivere nella relazione le eventuali operazioni particolari di installazione.
+- Consegnare il progetto sia sull'account assegnato del server Tecweb sia tramite la pagina del corso su Moodle.
+- Su Moodle, il responsabile del gruppo carica entro la scadenza un archivio ZIP con tutto il codice sorgente presente sul server Tecweb, un dump del database e la relazione. Il mancato rispetto della scadenza comporta l'esclusione dalla correzione e la riconsegna nella sessione successiva.
+- Le istruzioni di accesso al server sono disponibili su http://www.studenti.math.unipd.it/tecweb/.
+
+CHECKLIST INTERNA
+-----------------
+[ ] Gruppo composto da 4 persone e responsabilita' indicate nella relazione.
+[ ] Funzioni PHP per inserimento, pubblicazione, modifica e cancellazione dei dati.
+[ ] Campo libero e validazione client-side e server-side.
+[ ] Persistenza su database, schema documentato e controllato per la normalizzazione.
+[ ] HTML5 con sintassi XML; CSS puro; contenuto, stile e comportamento separati.
+[ ] Test di accessibilita', browser, dispositivi e viewport responsive.
+[ ] Analisi utenti, query di ricerca e interventi SEO/ranking.
+[ ] Relazione completa; credenziali di test in prima pagina, se gli account sono presenti.
+[ ] Link relativi e permessi PHP verificati nell'ambiente Tecweb.
+[ ] Consegna Tecweb e archivio Moodle completo di sorgenti, dump DB e relazione entro la scadenza.

@@ -1,0 +1,3 @@
+-- Struttura del database: inserire qui esclusivamente istruzioni CREATE TABLE.
+-- Non inserire INSERT o credenziali in questo file; usare popolamento.sql per i dati.
+-- Definire qui chiavi primarie/esterne e vincoli, preferendo uno schema normalizzato.
