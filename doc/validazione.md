@@ -1,0 +1,27 @@
+# Validazione
+
+Esito del 24 ottobre 2026, da riportare nella sezione Test della relazione.
+
+| Controllo | Strumento | Pagine | Esito |
+| --- | --- | --- | --- |
+| HTML5 | W3C Nu validator 26.10.12 (`vnu.jar`, in locale) | 50 | 0 errori, 0 avvisi |
+| CSS | W3C Nu validator, modalità `--css` | `style.css`, `print.css` | 0 errori |
+| Sintassi XML | `doc/strumenti/controlla-xml.php` (libxml) | 50 | tutte ben formate, un solo `h1`, nessun id duplicato, nessuna `img` senza `alt` |
+| Contrasti | `doc/strumenti/contrasti.js` | palette chiara e scura | tutte le coppie sopra soglia (vedi `contrasti.md`) |
+
+Le 50 pagine coprono ogni pagina del sito nei vari stati: visitatore, `user`, `admin`, form con errori lato server, messaggio di conferma dopo un salvataggio, pagine 403 e 404.
+
+Il validatore segnala solo note di tipo "Info" sulla barra finale degli elementi vuoti (`<br />`, `<img ... />`): è la sintassi XML richiesta dalle specifiche del progetto, non un errore.
+
+## Come ripetere i controlli
+
+Con il sito avviato in locale su `http://localhost:8080` e il database appena importato:
+
+```bash
+bash doc/strumenti/salva-pagine.sh pagine-salvate
+java -jar vnu.jar --format gnu --filterpattern ".*Trailing slash on void elements.*" pagine-salvate/*.html
+java -jar vnu.jar --css src/css/style.css src/css/print.css
+php doc/strumenti/controlla-xml.php pagine-salvate
+```
+
+`vnu.jar` si scarica da https://github.com/validator/validator/releases (richiede Java). Lo script crea una prenotazione di prova: reimportare poi `db/struttura.sql` e `db/popolamento.sql`.

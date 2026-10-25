@@ -1,0 +1,26 @@
+<div class="contenitore pagina-modulo">
+    <div class="intestazione-pagina">
+        <h1>{{titolo_pagina}}</h1>
+        <p>Soggiorno: <a href="annuncio.php?id={{annuncio_id}}">{{titolo}}</a>, {{periodo}}. Racconta com'è andata: la tua recensione comparirà nel profilo di {{altro_nome}}.</p>
+    </div>
+    <form class="modulo" action="recensione-modifica.php?prenotazione={{prenotazione_id}}" method="post">
+        <div class="riepilogo-errori" tabindex="-1" role="alert">{{riepilogo}}</div>
+        <input type="hidden" name="csrf" value="{{csrf}}" />
+        <p class="nota-obbligatori">Tutti i campi sono obbligatori.</p>
+        <fieldset id="voto" data-obbligatorio="si" aria-describedby="errore-voto">
+            <legend>Voto da 1 a 5</legend>
+            <ul class="scelte-voto">{{scelte_voto}}</ul>
+            <span class="errore-campo" id="errore-voto">{{errore_voto}}</span>
+        </fieldset>
+        <div class="campo">
+            <label for="testo">La tua recensione</label>
+            <span class="aiuto" id="aiuto-testo">Da 10 a 1000 caratteri. Cosa è andato bene? C'è qualcosa che consiglieresti?</span>
+            <textarea id="testo" name="testo" rows="7" cols="50" required="required" minlength="10" maxlength="1000" aria-describedby="aiuto-testo errore-testo" aria-invalid="{{invalido_testo}}">{{testo}}</textarea>
+            <span class="errore-campo" id="errore-testo">{{errore_testo}}</span>
+        </div>
+        <ul class="azioni">
+            <li><button type="submit" class="pulsante pulsante-primario pulsante-grande">Pubblica la recensione</button></li>
+            <li><a href="area-personale.php#recensioni">Annulla</a></li>
+        </ul>
+    </form>
+</div>

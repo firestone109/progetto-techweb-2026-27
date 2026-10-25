@@ -1,0 +1,1923 @@
+/* ==========================================================================
+   Home Pals - foglio di stile per lo schermo (mobile first)
+   Indice: 1. Palette e variabili  2. Base  3. Utilità e accessibilità
+   4. Struttura (testata, menu, briciole, piede)  5. Componenti
+   6. Pagine  7. Form  8. Tabelle  9. Punti di rottura  10. Movimento
+   ========================================================================== */
+
+/* 1. Palette e variabili ---------------------------------------------------
+   Per cambiare i colori del sito basta modificare questi valori.
+   Ogni coppia testo/sfondo è verificata con rapporto di contrasto >= 4,5:1
+   (vedi doc/contrasti.md); i bordi dei campi >= 3:1. */
+:root {
+    color-scheme: light dark;
+
+    --colore-sfondo: #FFFFFF;
+    --colore-sfondo-tenue: #EAF8FB;
+    --colore-sfondo-campo: #F3FAFC;
+    --colore-superficie: #FFFFFF;
+    --colore-testo: #0F2A30;
+    --colore-testo-tenue: #4B6369;
+    --colore-bordo: #CDEBF1;
+    --colore-bordo-campo: #5E7C83;
+
+    --colore-primario: #5AD1E5;
+    --colore-su-primario: #0F2A30;
+    --colore-primario-chiaro: #A1E4F1;
+    --colore-accento: #FFBAB4;
+    --colore-su-accento: #0F2A30;
+    --colore-accento-chiaro: #FFF1EF;
+    --colore-accento-testo: #9A4239;
+    --colore-evidenza-testo: #17707E;
+    --colore-chip-sfondo: #FFF1EF;
+    --colore-chip-testo: #0F2A30;
+    --colore-scuro: #0F2A30;
+    --colore-su-scuro: #FFFFFF;
+    --colore-invito-scuro: #0F2A30;
+    --colore-su-invito-scuro: #FFFFFF;
+    --colore-sopratitolo-invito: #FFBAB4;
+
+    --colore-link: #0F2A30;
+    --colore-link-hover: #17707E;
+    --colore-link-visitato: #6A3D7A;
+    --colore-focus: #0F2A30;
+
+    --colore-errore: #B3261E;
+    --colore-errore-sfondo: #FDECEA;
+    --colore-successo: #1E6B3A;
+    --colore-successo-sfondo: #E6F4EA;
+    --colore-info-sfondo: #EAF8FB;
+
+    --ombra: 0 1rem 2.5rem rgba(15, 42, 48, 0.14);
+    --ombra-leggera: 0 1.25rem 3rem rgba(15, 42, 48, 0.08);
+
+    --font-testo: "Nunito", "Segoe UI", system-ui, -apple-system, Verdana, sans-serif;
+    --font-titoli: "Fredoka", "Nunito", "Segoe UI", system-ui, sans-serif;
+
+    --raggio-piccolo: 1rem;
+    --raggio: 1.5rem;
+    --raggio-grande: 1.75rem;
+    --raggio-enorme: 2.5rem;
+    --raggio-pillola: 999px;
+    --larghezza-massima: 75rem;
+    --margine-laterale: 1.25rem;
+}
+
+/* Tema scuro. Si attiva con il pulsante del menu (data-tema="scuro" sull'elemento html,
+   scelta ricordata nel browser) oppure, se l'utente non ha scelto, seguendo il sistema
+   operativo. I due blocchi hanno gli stessi valori: un colore scuro va cambiato in entrambi. */
+:root[data-tema="scuro"] {
+    color-scheme: dark;
+    --colore-sfondo: #0B1B1F;
+    --colore-sfondo-tenue: #0F2328;
+    --colore-sfondo-campo: #18363D;
+    --colore-superficie: #163238;
+    --colore-testo: #EAF7F9;
+    --colore-testo-tenue: #A9C3C8;
+    --colore-bordo: #1F3E46;
+    --colore-bordo-campo: #7E9CA2;
+
+    --colore-primario: #5AD1E5;
+    --colore-su-primario: #0B1B1F;
+    --colore-primario-chiaro: #1C4A53;
+    --colore-accento: #FFBAB4;
+    --colore-su-accento: #0B1B1F;
+    --colore-accento-chiaro: #2B1B1E;
+    --colore-accento-testo: #FFBAB4;
+    --colore-evidenza-testo: #5AD1E5;
+    --colore-chip-sfondo: #2B1B1E;
+    --colore-chip-testo: #FFDAD6;
+    --colore-scuro: #EAF7F9;
+    --colore-su-scuro: #0B1B1F;
+    --colore-invito-scuro: #163238;
+    --colore-su-invito-scuro: #EAF7F9;
+    --colore-sopratitolo-invito: #FFBAB4;
+
+    --colore-link: #EAF7F9;
+    --colore-link-hover: #5AD1E5;
+    --colore-link-visitato: #D9B8E6;
+    --colore-focus: #5AD1E5;
+
+    --colore-errore: #FFB4AB;
+    --colore-errore-sfondo: #3A1D1B;
+    --colore-successo: #8FD9A8;
+    --colore-successo-sfondo: #12301F;
+    --colore-info-sfondo: #10252A;
+
+    --ombra: 0 1rem 2.5rem rgba(0, 0, 0, 0.45);
+    --ombra-leggera: 0 1.25rem 3rem rgba(0, 0, 0, 0.35);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-tema="chiaro"]) {
+        --colore-sfondo: #0B1B1F;
+        --colore-sfondo-tenue: #0F2328;
+        --colore-sfondo-campo: #18363D;
+        --colore-superficie: #163238;
+        --colore-testo: #EAF7F9;
+        --colore-testo-tenue: #A9C3C8;
+        --colore-bordo: #1F3E46;
+        --colore-bordo-campo: #7E9CA2;
+
+        --colore-primario: #5AD1E5;
+        --colore-su-primario: #0B1B1F;
+        --colore-primario-chiaro: #1C4A53;
+        --colore-accento: #FFBAB4;
+        --colore-su-accento: #0B1B1F;
+        --colore-accento-chiaro: #2B1B1E;
+        --colore-accento-testo: #FFBAB4;
+        --colore-evidenza-testo: #5AD1E5;
+        --colore-chip-sfondo: #2B1B1E;
+        --colore-chip-testo: #FFDAD6;
+        --colore-scuro: #EAF7F9;
+        --colore-su-scuro: #0B1B1F;
+        --colore-invito-scuro: #163238;
+        --colore-su-invito-scuro: #EAF7F9;
+        --colore-sopratitolo-invito: #FFBAB4;
+
+        --colore-link: #EAF7F9;
+        --colore-link-hover: #5AD1E5;
+        --colore-link-visitato: #D9B8E6;
+        --colore-focus: #5AD1E5;
+
+        --colore-errore: #FFB4AB;
+        --colore-errore-sfondo: #3A1D1B;
+        --colore-successo: #8FD9A8;
+        --colore-successo-sfondo: #12301F;
+        --colore-info-sfondo: #10252A;
+
+        --ombra: 0 1rem 2.5rem rgba(0, 0, 0, 0.45);
+        --ombra-leggera: 0 1.25rem 3rem rgba(0, 0, 0, 0.35);
+    }
+}
+
+:root[data-tema="chiaro"] {
+    color-scheme: light;
+}
+
+/* Font con licenza libera (SIL Open Font License), ospitati sul server del sito.
+   Se i file mancano si usano i font di sistema indicati nelle variabili. */
+@font-face {
+    font-family: "Nunito";
+    src: url("../assets/fonts/nunito.woff2") format("woff2");
+    font-weight: 400 800;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Fredoka";
+    src: url("../assets/fonts/fredoka.woff2") format("woff2");
+    font-weight: 500 700;
+    font-display: swap;
+}
+
+/* 2. Base ----------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 100%;
+}
+
+body {
+    margin: 0;
+    background-color: var(--colore-sfondo);
+    color: var(--colore-testo);
+    font-family: var(--font-testo);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    margin: 0 0 0.5em;
+    font-family: var(--font-titoli);
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+h1 {
+    font-size: clamp(2rem, 1.4rem + 2.6vw, 3rem);
+}
+
+h2 {
+    font-size: clamp(1.75rem, 1.3rem + 2vw, 3rem);
+}
+
+h3 {
+    font-size: 1.375rem;
+    line-height: 1.2;
+}
+
+p,
+ul,
+ol,
+dl,
+blockquote,
+figure {
+    margin: 0 0 1rem;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* I link nei testi sono sottolineati: il colore non è l'unico indizio. */
+a {
+    color: var(--colore-link);
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.18em;
+}
+
+a:visited {
+    color: var(--colore-link-visitato);
+}
+
+a:hover {
+    color: var(--colore-link-hover);
+    text-decoration-thickness: 0.14em;
+}
+
+:focus-visible {
+    outline: 3px solid var(--colore-focus);
+    outline-offset: 3px;
+}
+
+main:focus {
+    outline: none;
+}
+
+strong,
+b {
+    font-weight: 800;
+}
+
+/* 3. Utilità e accessibilità ----------------------------------------------- */
+
+/* Nascosto alla vista ma letto dagli screen reader (mai display: none). */
+.nascosto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+.salta-contenuto {
+    position: fixed;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 10;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--raggio-pillola);
+    background-color: var(--colore-scuro);
+    color: var(--colore-su-scuro);
+    font-weight: 800;
+    transform: translateY(-200%);
+}
+
+.salta-contenuto:focus,
+.salta-contenuto:visited {
+    color: var(--colore-su-scuro);
+}
+
+.salta-contenuto:focus {
+    transform: none;
+}
+
+.contenitore {
+    width: 100%;
+    max-width: calc(var(--larghezza-massima) + 2 * var(--margine-laterale));
+    margin: 0 auto;
+    padding: 0 var(--margine-laterale);
+}
+
+/* 4. Struttura -------------------------------------------------------------- */
+.testata-interno {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+.logo {
+    display: inline-flex;
+    border-radius: var(--raggio-piccolo);
+}
+
+.logo img {
+    width: auto;
+    height: 3rem;
+}
+
+.menu {
+    width: 100%;
+}
+
+.menu ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.menu-account {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 2px solid var(--colore-bordo);
+}
+
+.menu a,
+.menu .corrente span,
+.pulsante-link {
+    display: flex;
+    align-items: center;
+    min-height: 3rem;
+    padding: 0 1rem;
+    border-radius: var(--raggio-pillola);
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.menu a:not(.pulsante),
+.menu a:not(.pulsante):visited {
+    color: var(--colore-testo);
+}
+
+.menu a:not(.pulsante):hover {
+    background-color: var(--colore-sfondo-tenue);
+    color: var(--colore-testo);
+}
+
+/* Pagina corrente: non è un link, ed è segnalata anche dalla sottolineatura spessa. */
+.menu .corrente span {
+    background-color: var(--colore-sfondo-tenue);
+    text-decoration: underline;
+    text-decoration-thickness: 0.18em;
+    text-underline-offset: 0.35em;
+    text-decoration-color: var(--colore-primario);
+}
+
+.form-esci {
+    margin: 0;
+}
+
+.pulsante-link {
+    width: 100%;
+    border: 2px solid transparent;
+    background: none;
+    color: var(--colore-testo);
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.pulsante-link:hover {
+    background-color: var(--colore-sfondo-tenue);
+}
+
+/* Pulsante del tema (creato dal JavaScript): icona decorativa a mezzo cerchio. */
+.pulsante-tema::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-right: 0.5rem;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    background-image: linear-gradient(90deg, currentColor 50%, transparent 50%);
+}
+
+.pulsante-tema.tema-scuro-attivo::before {
+    background-image: linear-gradient(270deg, currentColor 50%, transparent 50%);
+}
+
+/* Menu a scomparsa: attivo solo se il JavaScript ha creato il pulsante. */
+.menu-pulsante {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.menu-pulsante-icona,
+.menu-pulsante-icona::before,
+.menu-pulsante-icona::after {
+    display: block;
+    width: 1.25rem;
+    height: 3px;
+    border-radius: 3px;
+    background-color: currentColor;
+}
+
+.menu-pulsante-icona {
+    position: relative;
+}
+
+.menu-pulsante-icona::before,
+.menu-pulsante-icona::after {
+    content: "";
+    position: absolute;
+    left: 0;
+}
+
+.menu-pulsante-icona::before {
+    top: -0.4rem;
+}
+
+.menu-pulsante-icona::after {
+    top: 0.4rem;
+}
+
+.js .menu.menu-chiuso {
+    display: none;
+}
+
+.briciole {
+    border-top: 2px solid var(--colore-bordo);
+    border-bottom: 2px solid var(--colore-bordo);
+    font-size: 0.9375rem;
+}
+
+.briciole .contenitore {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 0.5rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+.briciole p,
+.briciole ol {
+    margin: 0;
+}
+
+.briciole-etichetta {
+    color: var(--colore-testo-tenue);
+}
+
+.briciole ol {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0;
+    list-style: none;
+}
+
+.briciole li + li::before {
+    content: "›";
+    margin: 0 0.5rem;
+    color: var(--colore-testo-tenue);
+}
+
+.briciole [aria-current] {
+    font-weight: 800;
+}
+
+.piede {
+    margin-top: 4rem;
+    padding: 3.5rem 0 2rem;
+    background-color: var(--colore-sfondo-tenue);
+}
+
+.piede-colonne {
+    display: grid;
+    gap: 2rem;
+}
+
+.piede-marchio {
+    margin-bottom: 0.5rem;
+    font-family: var(--font-titoli);
+    font-size: 1.75rem;
+    font-weight: 600;
+}
+
+.piede-presentazione p:last-child {
+    max-width: 24rem;
+    color: var(--colore-testo-tenue);
+}
+
+.piede-menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: 1.5rem;
+}
+
+.piede h2 {
+    margin-bottom: 0.75rem;
+    font-family: var(--font-testo);
+    font-size: 0.875rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--colore-evidenza-testo);
+}
+
+.piede ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.piede li a {
+    display: inline-block;
+    padding: 0.35rem 0;
+}
+
+.piede-note {
+    margin: 2rem 0 0;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--colore-bordo);
+    font-size: 0.875rem;
+    color: var(--colore-testo-tenue);
+}
+
+/* 5. Componenti --------------------------------------------------------------- */
+.pulsante {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.5rem 1.5rem;
+    border: 2px solid transparent;
+    border-radius: var(--raggio-pillola);
+    font: inherit;
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.pulsante-primario,
+.pulsante-primario:visited,
+.menu a.pulsante-primario {
+    background-color: var(--colore-primario);
+    color: var(--colore-su-primario);
+}
+
+.pulsante-scuro,
+.pulsante-scuro:visited {
+    background-color: var(--colore-scuro);
+    color: var(--colore-su-scuro);
+}
+
+.pulsante-secondario,
+.pulsante-secondario:visited {
+    border-color: var(--colore-testo);
+    background-color: transparent;
+    color: var(--colore-testo);
+}
+
+.pulsante-pericolo,
+.pulsante-pericolo:visited {
+    border-color: var(--colore-errore);
+    background-color: var(--colore-errore-sfondo);
+    color: var(--colore-errore);
+}
+
+.pulsante:hover {
+    box-shadow: inset 0 0 0 100vmax rgba(127, 127, 127, 0.18);
+}
+
+.pulsante-grande {
+    min-height: 3.5rem;
+    padding: 0.5rem 1.75rem;
+    border-radius: var(--raggio);
+}
+
+.azioni {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.azioni form {
+    margin: 0;
+}
+
+.link-freccia {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 800;
+}
+
+.link-freccia::after {
+    content: "→";
+    margin-left: 0.5rem;
+}
+
+.sopratitolo {
+    margin-bottom: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--colore-evidenza-testo);
+}
+
+.pillola-sopra {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: var(--raggio-pillola);
+    background-color: var(--colore-accento-chiaro);
+    color: var(--colore-chip-testo);
+    font-size: 0.875rem;
+    font-weight: 800;
+}
+
+.pillola-sopra::before,
+.punti-fiducia li::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 1.125rem;
+    height: 1.125rem;
+    background-color: var(--colore-accento);
+    -webkit-mask-image: url("../assets/img/zampa.svg");
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-image: url("../assets/img/zampa.svg");
+    mask-position: center;
+    mask-size: contain;
+    mask-repeat: no-repeat;
+}
+
+.chip-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.chip {
+    padding: 0.3rem 0.75rem;
+    border-radius: var(--raggio-pillola);
+    background-color: var(--colore-chip-sfondo);
+    color: var(--colore-chip-testo);
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+/* Lo stato è scritto in parole; il colore è solo un aiuto in più. */
+.stato {
+    display: inline-block;
+    padding: 0.3rem 0.75rem;
+    border: 2px solid currentColor;
+    border-radius: var(--raggio-pillola);
+    background-color: var(--colore-superficie);
+    color: var(--colore-testo);
+    font-size: 0.875rem;
+    font-weight: 800;
+}
+
+.stato-disponibile,
+.stato-confermata {
+    color: var(--colore-successo);
+}
+
+.stato-rifiutata,
+.stato-annullata {
+    color: var(--colore-errore);
+}
+
+.griglia-card {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+    gap: 2rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    height: 100%;
+}
+
+.card-immagine {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--raggio);
+    background-color: var(--colore-primario-chiaro);
+}
+
+.card-immagine img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-immagine .stato {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+}
+
+.foto-assente {
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+.card-corpo {
+    padding: 0 0.25rem;
+}
+
+.card-titolo {
+    margin-bottom: 0.25rem;
+}
+
+/* Tutta la card è cliccabile, ma il link resta solo sul titolo. */
+.card-titolo a {
+    text-decoration: none;
+}
+
+.card-titolo a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--raggio);
+}
+
+.card-titolo a:hover {
+    text-decoration: underline;
+}
+
+.card-titolo a:focus-visible {
+    outline: none;
+}
+
+.card-titolo a:focus-visible::after {
+    outline: 3px solid var(--colore-focus);
+    outline-offset: 4px;
+}
+
+.card-dettaglio {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: var(--colore-testo-tenue);
+}
+
+.elenco-vuoto {
+    padding: 1.5rem;
+    border: 2px dashed var(--colore-bordo-campo);
+    border-radius: var(--raggio);
+    color: var(--colore-testo-tenue);
+}
+
+.avviso {
+    margin: 1.5rem 0 0;
+    padding: 1rem 1.25rem;
+    border-left: 6px solid currentColor;
+    border-radius: var(--raggio-piccolo);
+    font-weight: 700;
+}
+
+.avviso-successo {
+    background-color: var(--colore-successo-sfondo);
+    color: var(--colore-successo);
+}
+
+.avviso-errore {
+    background-color: var(--colore-errore-sfondo);
+    color: var(--colore-errore);
+}
+
+.avviso-info {
+    background-color: var(--colore-info-sfondo);
+    color: var(--colore-testo);
+}
+
+.paginazione {
+    margin-top: 2.5rem;
+    text-align: center;
+}
+
+.paginazione ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0;
+    list-style: none;
+}
+
+.paginazione a,
+.paginazione [aria-current] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 3rem;
+    min-height: 3rem;
+    padding: 0 1rem;
+    border: 2px solid var(--colore-bordo-campo);
+    border-radius: var(--raggio-pillola);
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.paginazione [aria-current] {
+    border-color: var(--colore-primario);
+    background-color: var(--colore-primario);
+    color: var(--colore-su-primario);
+}
+
+.avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    background-color: var(--colore-accento);
+    color: var(--colore-su-accento);
+    font-family: var(--font-titoli);
+    font-size: 1.75rem;
+    font-weight: 600;
+}
+
+.foto-profilo {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.recensioni {
+    display: grid;
+    gap: 1rem;
+    padding: 0;
+    list-style: none;
+}
+
+.recensione {
+    padding: 1.5rem;
+    border: 2px solid var(--colore-bordo);
+    border-radius: var(--raggio);
+    background-color: var(--colore-superficie);
+}
+
+.recensione-autore {
+    margin-bottom: 0.25rem;
+    font-size: 1.25rem;
+}
+
+.recensione-voto,
+.recensione-contesto {
+    margin-bottom: 0.5rem;
+    font-size: 0.9375rem;
+    color: var(--colore-testo-tenue);
+}
+
+.recensione-voto {
+    font-weight: 800;
+    color: var(--colore-testo);
+}
+
+.recensione-testo {
+    margin: 0;
+}
+
+.recensione-testo p {
+    margin: 0;
+}
+
+.stelle::before {
+    color: var(--colore-accento-testo);
+    letter-spacing: 0.1em;
+}
+
+.stelle-1::before { content: "★☆☆☆☆"; }
+.stelle-2::before { content: "★★☆☆☆"; }
+.stelle-3::before { content: "★★★☆☆"; }
+.stelle-4::before { content: "★★★★☆"; }
+.stelle-5::before { content: "★★★★★"; }
+
+/* Coppie etichetta-valore (dl) */
+.dati {
+    display: grid;
+    grid-template-columns: minmax(8rem, auto) 1fr;
+    gap: 0.5rem 1.5rem;
+}
+
+.dati dt {
+    font-weight: 800;
+}
+
+.dati dd {
+    margin: 0;
+}
+
+.riquadro {
+    padding: 1.5rem;
+    border: 2px solid var(--colore-bordo);
+    border-radius: var(--raggio-grande);
+    background-color: var(--colore-superficie);
+}
+
+/* 6. Pagine ------------------------------------------------------------------ */
+.intestazione-pagina {
+    padding-top: 2.5rem;
+    padding-bottom: 1.5rem;
+}
+
+.intestazione-pagina p {
+    max-width: 40rem;
+    color: var(--colore-testo-tenue);
+    font-size: 1.125rem;
+}
+
+.sezione {
+    margin-top: 3rem;
+}
+
+.testo-lungo {
+    max-width: 44rem;
+}
+
+.sezione-prima {
+    margin-top: 0;
+}
+
+.intestazione-dettagli {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+}
+
+.intestazione-profilo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.intestazione-profilo .avatar,
+.intestazione-profilo .foto-profilo {
+    width: 6rem;
+    height: 6rem;
+    font-size: 2.5rem;
+}
+
+.intestazione-profilo h1 {
+    margin-bottom: 0.25rem;
+}
+
+.intestazione-profilo p {
+    margin: 0;
+}
+
+/* Ricerca: filtri e risultati affiancati sugli schermi larghi */
+.ricerca-layout,
+.dettaglio-layout {
+    display: grid;
+    gap: 2.5rem;
+}
+
+.titolo-riquadro {
+    font-size: 1.375rem;
+}
+
+.gruppo-campi {
+    min-width: 0;
+    margin: 0 0 1.25rem;
+    padding: 0;
+    border: 0;
+}
+
+.gruppo-campi legend {
+    margin-bottom: 0.5rem;
+    padding: 0;
+    font-weight: 800;
+}
+
+.filtri .azioni {
+    margin-top: 0.5rem;
+}
+
+.risultati h2 {
+    font-size: 1.5rem;
+}
+
+/* Dettaglio di inserzioni, animali e profili */
+.dettaglio-laterale {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.galleria {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.galleria li:first-child {
+    grid-column: 1 / -1;
+}
+
+.galleria img,
+.foto-dettaglio {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--raggio);
+}
+
+.foto-dettaglio {
+    max-width: 30rem;
+    aspect-ratio: 1 / 1;
+}
+
+.persona {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.persona p {
+    margin: 0;
+}
+
+.persona a {
+    font-weight: 800;
+}
+
+.elenco-in-linea {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.elenco-in-linea li {
+    padding: 0.2rem 0.75rem;
+    border-radius: var(--raggio-pillola);
+    background-color: var(--colore-sfondo-tenue);
+    font-size: 0.9375rem;
+    font-weight: 700;
+}
+
+.elenco-link {
+    padding-left: 1.25rem;
+}
+
+.elenco-link li {
+    margin-bottom: 0.5rem;
+}
+
+.dati-impilati {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+}
+
+.dati-impilati dd {
+    margin-bottom: 0.75rem;
+}
+
+.domande dt {
+    margin-top: 1.5rem;
+    font-family: var(--font-titoli);
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.domande dd {
+    margin: 0.5rem 0 0;
+}
+
+.riquadro-evidenza {
+    border-color: var(--colore-primario);
+    background-color: var(--colore-sfondo-tenue);
+}
+
+.riquadro-pericolo {
+    border-color: var(--colore-errore);
+}
+
+/* Area personale e amministrazione */
+.indice-sezioni ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.indice-sezioni a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border-radius: var(--raggio-pillola);
+    background-color: var(--colore-sfondo-tenue);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.indice-sezioni a:hover {
+    text-decoration: underline;
+}
+
+.pulsante-piccolo {
+    min-height: 2.75rem;
+    padding: 0.25rem 1rem;
+    font-size: 0.9375rem;
+}
+
+.azioni-tabella {
+    gap: 0.5rem;
+}
+
+.foto-attuale {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.foto-attuale img {
+    width: 8rem;
+    height: 8rem;
+    object-fit: cover;
+    border-radius: var(--raggio-piccolo);
+}
+
+.casella-singola {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin: 0;
+    font-weight: 700;
+}
+
+.pagina-modulo .intestazione-pagina,
+.pagina-modulo .modulo {
+    max-width: 44rem;
+}
+
+.pagina-modulo h2 {
+    font-size: 1.75rem;
+}
+
+/* Home: sezione introduttiva */
+.eroe {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 3.5rem;
+    padding-top: 2rem;
+    padding-bottom: 4rem;
+}
+
+.eroe-testo {
+    flex: 1 1 32rem;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+}
+
+.eroe h1 {
+    margin: 0;
+    font-size: clamp(2.5rem, 1.6rem + 4vw, 4.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+}
+
+.evidenza {
+    display: inline-block;
+    padding: 0 0.25em 0.08em;
+    border-radius: 0.36em;
+    background-color: var(--colore-accento);
+    color: var(--colore-su-accento);
+    transform: rotate(-2deg);
+}
+
+.eroe-sottotitolo {
+    max-width: 34rem;
+    margin: 0;
+    font-size: 1.25rem;
+    color: var(--colore-testo-tenue);
+}
+
+.eroe-illustrazione {
+    display: none;
+}
+
+.punti-fiducia {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9375rem;
+    font-weight: 700;
+}
+
+.punti-fiducia li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.punti-fiducia li::before {
+    background-color: var(--colore-evidenza-testo);
+}
+
+.ricerca-rapida {
+    width: 100%;
+    max-width: 40rem;
+    padding: 1rem;
+    border: 2px solid var(--colore-bordo);
+    border-radius: var(--raggio-grande);
+    background-color: var(--colore-superficie);
+    box-shadow: var(--ombra-leggera);
+}
+
+.ricerca-rapida fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+}
+
+.ricerca-rapida legend {
+    padding: 0 0.25rem 0.75rem;
+    font-weight: 800;
+}
+
+.ricerca-campi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.ricerca-campo {
+    flex: 1 1 9rem;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin: 0;
+}
+
+.ricerca-campo label {
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--colore-testo-tenue);
+}
+
+.ricerca-invio {
+    flex: 1 1 100%;
+    display: flex;
+    margin: 0;
+}
+
+.ricerca-invio .pulsante {
+    flex: 1 1 auto;
+}
+
+/* Fasce a tutta larghezza */
+.fascia {
+    padding: 3.5rem 0;
+}
+
+.fascia-tenue {
+    background-color: var(--colore-sfondo-tenue);
+}
+
+.fascia-intestazione {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.fascia-intestazione h2 {
+    margin: 0;
+}
+
+.passi {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+    padding: 0;
+    list-style: none;
+}
+
+.passo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    padding: 2rem;
+    border-radius: var(--raggio-grande);
+    background-color: var(--colore-superficie);
+}
+
+.passo h3 {
+    margin: 0;
+    font-size: 1.625rem;
+}
+
+.passo p {
+    margin: 0;
+    color: var(--colore-testo-tenue);
+}
+
+.passo-numero {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background-color: var(--colore-accento);
+    color: var(--colore-su-accento);
+    font-family: var(--font-titoli);
+    font-size: 1.625rem;
+    font-weight: 600;
+}
+
+.passo:nth-child(2) .passo-numero {
+    background-color: var(--colore-primario-chiaro);
+    color: var(--colore-testo);
+}
+
+.passo:nth-child(3) .passo-numero {
+    background-color: var(--colore-primario);
+    color: var(--colore-su-primario);
+}
+
+.inviti {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1.5rem;
+}
+
+.invito {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    min-height: 18rem;
+    padding: 2.5rem 2rem;
+    border-radius: var(--raggio-enorme);
+}
+
+.invito h2 {
+    margin: 0;
+    max-width: 22rem;
+    font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+}
+
+.invito p {
+    margin: 0;
+    max-width: 22rem;
+}
+
+.invito .pulsante {
+    margin-top: auto;
+}
+
+.invito .sopratitolo {
+    margin: 0;
+}
+
+.invito-primario {
+    background-color: var(--colore-primario);
+    color: var(--colore-su-primario);
+}
+
+.invito-primario .sopratitolo {
+    color: var(--colore-su-primario);
+}
+
+.invito-scuro {
+    border: 2px solid var(--colore-bordo);
+    background-color: var(--colore-invito-scuro);
+    color: var(--colore-su-invito-scuro);
+}
+
+.invito-scuro .sopratitolo {
+    color: var(--colore-sopratitolo-invito);
+}
+
+/* 7. Form -------------------------------------------------------------------- */
+.modulo {
+    max-width: 44rem;
+}
+
+.modulo fieldset {
+    min-width: 0;
+    margin: 0 0 2rem;
+    padding: 1.5rem;
+    border: 2px solid var(--colore-bordo);
+    border-radius: var(--raggio-grande);
+    background-color: var(--colore-superficie);
+}
+
+.modulo legend {
+    padding: 0 0.5rem;
+    font-family: var(--font-titoli);
+    font-size: 1.375rem;
+    font-weight: 600;
+}
+
+.nota-obbligatori {
+    color: var(--colore-testo-tenue);
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin: 0 0 1.25rem;
+}
+
+.campo label,
+.etichetta-gruppo {
+    font-weight: 800;
+}
+
+.obbligatorio {
+    font-weight: 600;
+    color: var(--colore-testo-tenue);
+}
+
+.aiuto {
+    font-size: 0.9375rem;
+    color: var(--colore-testo-tenue);
+}
+
+input,
+select,
+textarea,
+button {
+    font: inherit;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+input[type="number"],
+input[type="search"],
+input[type="file"],
+select,
+textarea {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.625rem 0.875rem;
+    border: 2px solid var(--colore-bordo-campo);
+    border-radius: var(--raggio-piccolo);
+    background-color: var(--colore-sfondo-campo);
+    color: var(--colore-testo);
+}
+
+textarea {
+    min-height: 8rem;
+    resize: vertical;
+}
+
+::placeholder {
+    color: var(--colore-testo-tenue);
+    opacity: 1;
+}
+
+[aria-invalid="true"] {
+    border-width: 3px;
+    border-color: var(--colore-errore);
+}
+
+.errore-campo {
+    font-weight: 800;
+    color: var(--colore-errore);
+}
+
+.errore-campo:empty {
+    display: none;
+}
+
+.contatore {
+    font-size: 0.875rem;
+    color: var(--colore-testo-tenue);
+}
+
+.riepilogo-errori {
+    margin: 0 0 2rem;
+    padding: 1.25rem 1.5rem;
+    border: 3px solid var(--colore-errore);
+    border-radius: var(--raggio);
+    background-color: var(--colore-errore-sfondo);
+}
+
+.riepilogo-errori:empty {
+    display: none;
+}
+
+.riepilogo-titolo {
+    font-weight: 800;
+    color: var(--colore-errore);
+}
+
+.riepilogo-errori ul {
+    margin: 0;
+}
+
+.riepilogo-errori a,
+.riepilogo-errori a:visited {
+    color: var(--colore-testo);
+}
+
+.caselle {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+    gap: 0.25rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.caselle li,
+.scelte-voto li {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    flex: 0 0 auto;
+    width: 1.375rem;
+    height: 1.375rem;
+    margin: 0;
+    accent-color: var(--colore-evidenza-testo);
+}
+
+.scelte-voto {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.mostra-password {
+    align-self: flex-start;
+    min-height: 2.75rem;
+    padding: 0.25rem 1rem;
+    border: 2px solid var(--colore-bordo-campo);
+    border-radius: var(--raggio-pillola);
+    background-color: transparent;
+    color: var(--colore-testo);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.foto-esistenti {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+    gap: 1rem;
+    margin: 0 0 1.25rem;
+    padding: 0;
+    list-style: none;
+}
+
+.foto-esistenti img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--raggio-piccolo);
+}
+
+.foto-esistenti label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    font-weight: 700;
+}
+
+/* Campo trappola contro i bot: fuori dallo schermo e fuori dalla tabulazione. */
+.campo-trappola {
+    position: absolute;
+    left: -100vw;
+}
+
+/* 8. Tabelle ------------------------------------------------------------------ */
+.tabella {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabella caption {
+    margin-bottom: 0.75rem;
+    font-family: var(--font-titoli);
+    font-size: 1.375rem;
+    font-weight: 600;
+    text-align: left;
+}
+
+.tabella th,
+.tabella td {
+    padding: 0.75rem;
+    border-bottom: 2px solid var(--colore-bordo);
+    text-align: left;
+    vertical-align: top;
+}
+
+.tabella thead th {
+    background-color: var(--colore-sfondo-tenue);
+}
+
+.tabella form {
+    margin: 0;
+}
+
+.tabella .azioni {
+    margin: 0;
+}
+
+/* Su schermi stretti ogni riga diventa un blocco con le etichette davanti ai valori. */
+@media screen and (max-width: 47.99em) {
+    .tabella thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .tabella tr,
+    .tabella th,
+    .tabella td {
+        display: block;
+    }
+
+    .tabella tr {
+        margin-bottom: 1rem;
+        padding: 0.75rem 1rem;
+        border: 2px solid var(--colore-bordo);
+        border-radius: var(--raggio);
+    }
+
+    .tabella th,
+    .tabella td {
+        padding: 0.375rem 0;
+        border: 0;
+    }
+
+    .tabella [data-title]::before {
+        content: attr(data-title) ": ";
+        font-weight: 800;
+    }
+}
+
+/* 9. Punti di rottura ------------------------------------------------------------- */
+@media screen and (min-width: 40em) {
+    :root {
+        --margine-laterale: 2rem;
+    }
+
+    .ricerca-invio {
+        flex: 0 0 auto;
+    }
+
+    .fascia {
+        padding: 6rem 0;
+    }
+
+    .invito {
+        padding: 3rem;
+        min-height: 21rem;
+    }
+
+    .modulo fieldset {
+        padding: 2rem;
+    }
+}
+
+@media screen and (min-width: 64em) {
+    .logo img {
+        height: 3.625rem;
+    }
+
+    .menu {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        width: auto;
+        flex: 1 1 auto;
+    }
+
+    .js .menu.menu-chiuso {
+        display: flex;
+    }
+
+    .menu ul {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .menu-voci {
+        margin-left: 1rem;
+    }
+
+    .menu-account {
+        margin-top: 0;
+        padding-top: 0;
+        border-top: 0;
+    }
+
+    .menu-pulsante {
+        display: none;
+    }
+
+    .pulsante-link {
+        width: auto;
+    }
+
+    .eroe {
+        padding-bottom: 6rem;
+    }
+
+    .eroe-illustrazione {
+        position: relative;
+        display: block;
+        flex: 1 1 22rem;
+        min-width: 0;
+        height: 32rem;
+    }
+
+    .eroe-macchia {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 17rem;
+        height: 17rem;
+        border-radius: 58% 42% 55% 45% / 48% 56% 44% 52%;
+        background-color: var(--colore-accento);
+    }
+
+    .eroe-cerchio {
+        position: absolute;
+        left: 0.5rem;
+        bottom: 6rem;
+        width: 7rem;
+        height: 7rem;
+        border-radius: 50%;
+        background-color: var(--colore-sfondo-tenue);
+    }
+
+    .eroe-arco {
+        position: absolute;
+        left: 50%;
+        top: 2rem;
+        width: 21rem;
+        height: 28rem;
+        margin-left: -10.5rem;
+        border-radius: 11rem 11rem 2.5rem 2.5rem;
+        background-color: var(--colore-primario-chiaro);
+    }
+
+    .eroe-arco::after {
+        content: "";
+        position: absolute;
+        left: 15%;
+        bottom: 12%;
+        width: 70%;
+        height: 50%;
+        background-color: var(--colore-sfondo);
+        -webkit-mask-image: url("../assets/img/casa.svg");
+        -webkit-mask-position: center bottom;
+        -webkit-mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-image: url("../assets/img/casa.svg");
+        mask-position: center bottom;
+        mask-size: contain;
+        mask-repeat: no-repeat;
+    }
+
+    .eroe-arco::before {
+        content: "";
+        position: absolute;
+        right: 12%;
+        top: 14%;
+        width: 4.5rem;
+        height: 4.5rem;
+        background-color: var(--colore-sfondo);
+        -webkit-mask-image: url("../assets/img/zampa.svg");
+        -webkit-mask-position: center;
+        -webkit-mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-image: url("../assets/img/zampa.svg");
+        mask-position: center;
+        mask-size: contain;
+        mask-repeat: no-repeat;
+        transform: rotate(18deg);
+    }
+
+    .piede-colonne {
+        grid-template-columns: 1fr 2fr;
+    }
+
+    .ricerca-layout {
+        grid-template-columns: 18rem 1fr;
+        align-items: start;
+    }
+
+    .dettaglio-layout {
+        grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+        align-items: start;
+    }
+}
+
+/* Stessa resa anche con i colori forzati di Windows (contrasto elevato). */
+@media (forced-colors: active) {
+    .pulsante,
+    .stato,
+    .chip,
+    .evidenza {
+        border: 2px solid ButtonText;
+    }
+
+    .card-titolo a:focus-visible::after {
+        outline-color: Highlight;
+    }
+}
+
+/* 10. Movimento: transizioni solo se l'utente non ha chiesto di ridurle. ---------------- */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    a,
+    .pulsante,
+    .pulsante-link,
+    .card-immagine img {
+        transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, transform 0.3s ease;
+    }
+
+    .card:hover .card-immagine img {
+        transform: scale(1.03);
+    }
+
+    .salta-contenuto {
+        transition: transform 0.2s ease;
+    }
+}

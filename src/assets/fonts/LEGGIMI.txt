@@ -1,0 +1,7 @@
+Font del sito, ospitati localmente (nessuna richiesta a servizi esterni).
+
+- nunito.woff2: Nunito, variabile (pesi 200-1000), sottoinsieme latino.
+- fredoka.woff2: Fredoka, variabile (pesi 300-700), sottoinsieme latino.
+
+Fonte: Fontsource (https://fontsource.org), stessi file di Google Fonts.
+Licenza: SIL Open Font License 1.1 (https://openfontlicense.org), che ne consente l'uso e la ridistribuzione nel sito.

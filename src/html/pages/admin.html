@@ -1,0 +1,25 @@
+<div class="contenitore">
+    <div class="intestazione-pagina">
+        <h1>Amministrazione</h1>
+        <p>Moderazione dei contenuti: da qui puoi eliminare account, inserzioni e recensioni che non rispettano le regole della comunità.</p>
+    </div>
+    <nav class="indice-sezioni" aria-label="Sezioni dell'amministrazione">
+        <ul>
+            <li><a href="#utenti">Account</a></li>
+            <li><a href="#annunci">Inserzioni</a></li>
+            <li><a href="#recensioni">Recensioni</a></li>
+        </ul>
+    </nav>
+    <section id="utenti" class="sezione" aria-labelledby="titolo-utenti">
+        <h2 id="titolo-utenti">Account ({{n_utenti}})</h2>
+        {{utenti}}
+    </section>
+    <section id="annunci" class="sezione" aria-labelledby="titolo-annunci">
+        <h2 id="titolo-annunci">Inserzioni ({{n_annunci}})</h2>
+        {{annunci}}
+    </section>
+    <section id="recensioni" class="sezione" aria-labelledby="titolo-recensioni">
+        <h2 id="titolo-recensioni">Recensioni ({{n_recensioni}})</h2>
+        {{recensioni}}
+    </section>
+</div>

@@ -1,0 +1,11 @@
+<form class="modulo" action="annuncio.php?id={{id}}" method="post">
+    <div class="riepilogo-errori" tabindex="-1" role="alert">{{riepilogo}}</div>
+    <input type="hidden" name="csrf" value="{{csrf}}" />
+    <div class="campo">
+        <label for="messaggio">Messaggio per {{host_nome}} <span class="obbligatorio">(obbligatorio)</span></label>
+        <span class="aiuto" id="aiuto-messaggio">Presentati e racconta la tua esperienza con gli animali, da 10 a 1000 caratteri.</span>
+        <textarea id="messaggio" name="messaggio" rows="6" cols="40" required="required" minlength="10" maxlength="1000" aria-describedby="aiuto-messaggio errore-messaggio" aria-invalid="{{invalido_messaggio}}">{{messaggio}}</textarea>
+        <span class="errore-campo" id="errore-messaggio">{{errore_messaggio}}</span>
+    </div>
+    <p><button type="submit" class="pulsante pulsante-primario">Invia la richiesta</button></p>
+</form>

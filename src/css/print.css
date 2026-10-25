@@ -1,0 +1,144 @@
+/* ==========================================================================
+   Home Pals - foglio di stile per la stampa
+   Testo scuro su carta bianca, niente menu e moduli, indirizzo dei link visibile.
+   ========================================================================== */
+
+html {
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 12pt;
+    line-height: 1.4;
+    color: #000000;
+    background: #FFFFFF;
+}
+
+body {
+    margin: 0;
+}
+
+h1,
+h2,
+h3 {
+    font-family: Arial, Helvetica, sans-serif;
+    page-break-after: avoid;
+    break-after: avoid;
+}
+
+h1 {
+    font-size: 20pt;
+}
+
+h2 {
+    font-size: 15pt;
+}
+
+h3 {
+    font-size: 13pt;
+}
+
+/* Parti utili solo a schermo */
+.salta-contenuto,
+.menu,
+.menu-pulsante,
+.briciole,
+.ricerca-rapida,
+.filtri,
+.indice-sezioni,
+.eroe-illustrazione,
+.paginazione,
+.azioni,
+form,
+.piede-menu,
+.inviti,
+.mostra-password,
+.contatore {
+    display: none;
+}
+
+.logo img {
+    height: 1.5cm;
+    width: auto;
+}
+
+img {
+    max-width: 8cm;
+    height: auto;
+}
+
+.galleria li + li {
+    display: none;
+}
+
+a {
+    color: #000000;
+    text-decoration: underline;
+}
+
+/* Indirizzo dei link nel contenuto, per chi legge su carta */
+main a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 90%;
+}
+
+main a[href^="#"]::after,
+.card-titolo a::after {
+    content: "";
+}
+
+.griglia-card,
+.passi,
+.recensioni {
+    padding: 0;
+    list-style: none;
+}
+
+.card,
+.passo,
+.recensione,
+.riquadro,
+tr {
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+.recensione,
+.riquadro {
+    margin-bottom: 0.5cm;
+    padding: 0.3cm;
+    border: 1pt solid #000000;
+}
+
+.stato,
+.chip {
+    border: 1pt solid #000000;
+    padding: 0 0.15cm;
+}
+
+.dati dt {
+    font-weight: bold;
+}
+
+.tabella {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabella th,
+.tabella td {
+    padding: 0.15cm;
+    border: 1pt solid #000000;
+    text-align: left;
+}
+
+.nascosto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.piede {
+    margin-top: 1cm;
+    border-top: 1pt solid #000000;
+    font-size: 9pt;
+}

@@ -1,0 +1,74 @@
+<div class="contenitore pagina-modulo">
+    <div class="intestazione-pagina">
+        <h1>{{titolo_pagina}}</h1>
+        <p>Racconta la tua casa e gli animali da accudire: più dettagli dai, più facile sarà trovare la persona giusta.</p>
+    </div>
+    <form class="modulo" action="{{azione}}" method="post" enctype="multipart/form-data">
+        <div class="riepilogo-errori" tabindex="-1" role="alert">{{riepilogo}}</div>
+        <input type="hidden" name="csrf" value="{{csrf}}" />
+        <p class="nota-obbligatori">I campi con la dicitura "obbligatorio" vanno compilati.</p>
+
+        <fieldset>
+            <legend>La casa</legend>
+            <div class="campo">
+                <label for="titolo">Titolo <span class="obbligatorio">(obbligatorio)</span></label>
+                <span class="aiuto" id="aiuto-titolo">Da 5 a 80 caratteri, per esempio: Bilocale con gatta in centro.</span>
+                <input type="text" id="titolo" name="titolo" value="{{titolo}}" required="required" minlength="5" maxlength="80" aria-describedby="aiuto-titolo errore-titolo" aria-invalid="{{invalido_titolo}}" />
+                <span class="errore-campo" id="errore-titolo">{{errore_titolo}}</span>
+            </div>
+            <div class="campo">
+                <label for="citta">Città <span class="obbligatorio">(obbligatorio)</span></label>
+                <input type="text" id="citta" name="citta" value="{{citta}}" required="required" minlength="2" maxlength="50" pattern="[\p{L}\p{M}][\p{L}\p{M} '’.\-]*" data-msg-formato="usa solo lettere, spazi, apostrofi e trattini." autocomplete="address-level2" aria-describedby="errore-citta" aria-invalid="{{invalido_citta}}" />
+                <span class="errore-campo" id="errore-citta">{{errore_citta}}</span>
+            </div>
+            <div class="campo">
+                <label for="tipo">Tipo di alloggio <span class="obbligatorio">(obbligatorio)</span></label>
+                <select id="tipo" name="tipo" required="required" aria-describedby="errore-tipo" aria-invalid="{{invalido_tipo}}">
+                    <option value="">Scegli un tipo</option>
+                    {{opzioni_tipo}}
+                </select>
+                <span class="errore-campo" id="errore-tipo">{{errore_tipo}}</span>
+            </div>
+            <div class="campo">
+                <label for="descrizione">Descrizione <span class="obbligatorio">(obbligatorio)</span></label>
+                <span class="aiuto" id="aiuto-descrizione">Da 20 a 2000 caratteri. Descrivi gli spazi, la zona e le abitudini degli animali. Lascia una riga vuota per iniziare un nuovo paragrafo.</span>
+                <textarea id="descrizione" name="descrizione" rows="8" cols="50" required="required" minlength="20" maxlength="2000" aria-describedby="aiuto-descrizione errore-descrizione" aria-invalid="{{invalido_descrizione}}">{{descrizione}}</textarea>
+                <span class="errore-campo" id="errore-descrizione">{{errore_descrizione}}</span>
+            </div>
+        </fieldset>
+
+        {{date}}
+
+        <fieldset>
+            <legend>Servizi della casa</legend>
+            <ul class="caselle">{{caselle_servizi}}</ul>
+        </fieldset>
+
+        <fieldset>
+            <legend>Animali da accudire</legend>
+            {{caselle_animali}}
+        </fieldset>
+
+        <fieldset>
+            <legend>Foto</legend>
+            <p class="aiuto">Almeno una foto e al massimo 6. Formati JPEG, PNG o WebP, fino a 2 MB.</p>
+            {{foto_esistenti}}
+            <div class="campo">
+                <label for="foto">{{etichetta_foto}}</label>
+                <input type="file" id="foto" name="foto" accept="image/jpeg,image/png,image/webp" data-max-byte="2097152" data-etichetta="Foto" aria-describedby="errore-foto" aria-invalid="{{invalido_foto}}" />
+                <span class="errore-campo" id="errore-foto">{{errore_foto}}</span>
+            </div>
+            <div class="campo">
+                <label for="foto_alt">Descrizione della foto <span class="obbligatorio">(obbligatoria se carichi una foto)</span></label>
+                <span class="aiuto" id="aiuto-foto_alt">Da 5 a 150 caratteri: serve a chi non può vedere l'immagine. Descrivi cosa mostra, per esempio: Soggiorno con divano chiaro e finestra sul cortile.</span>
+                <input type="text" id="foto_alt" name="foto_alt" value="{{foto_alt}}" minlength="5" maxlength="150" data-obbligatorio-se="foto" data-etichetta="Descrizione della foto" aria-describedby="aiuto-foto_alt errore-foto_alt" aria-invalid="{{invalido_foto_alt}}" />
+                <span class="errore-campo" id="errore-foto_alt">{{errore_foto_alt}}</span>
+            </div>
+        </fieldset>
+
+        <ul class="azioni">
+            <li><button type="submit" class="pulsante pulsante-primario pulsante-grande">{{testo_invio}}</button></li>
+            <li><a href="{{annulla}}">Annulla</a></li>
+        </ul>
+    </form>
+</div>

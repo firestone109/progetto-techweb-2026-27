@@ -1,0 +1,58 @@
+<div class="contenitore pagina-modulo">
+    <div class="intestazione-pagina">
+        <h1>Crea il tuo account</h1>
+        <p>Con un solo account puoi pubblicare inserzioni come host e prenotare case come <span lang="en">pet sitter</span>.</p>
+    </div>
+    <form class="modulo" action="registrati.php" method="post">
+        <div class="riepilogo-errori" tabindex="-1" role="alert">{{riepilogo}}</div>
+        <input type="hidden" name="csrf" value="{{csrf}}" />
+        <p class="nota-obbligatori">Tutti i campi sono obbligatori.</p>
+        <fieldset>
+            <legend>Chi sei</legend>
+            <div class="campo">
+                <label for="nome">Nome</label>
+                <span class="aiuto" id="aiuto-nome">Il nome che vedranno gli altri utenti, da 2 a 50 caratteri. Puoi usare lettere di qualunque alfabeto.</span>
+                <input type="text" id="nome" name="nome" value="{{nome}}" required="required" minlength="2" maxlength="50" pattern="[\p{L}\p{M}][\p{L}\p{M} '’.\-]*" data-msg-formato="usa solo lettere, spazi, apostrofi e trattini." autocomplete="given-name" aria-describedby="aiuto-nome errore-nome" aria-invalid="{{invalido_nome}}" />
+                <span class="errore-campo" id="errore-nome">{{errore_nome}}</span>
+            </div>
+            <div class="campo">
+                <label for="citta">Città</label>
+                <span class="aiuto" id="aiuto-citta">Per esempio: Padova.</span>
+                <input type="text" id="citta" name="citta" value="{{citta}}" required="required" minlength="2" maxlength="50" pattern="[\p{L}\p{M}][\p{L}\p{M} '’.\-]*" data-msg-formato="usa solo lettere, spazi, apostrofi e trattini." autocomplete="address-level2" aria-describedby="aiuto-citta errore-citta" aria-invalid="{{invalido_citta}}" />
+                <span class="errore-campo" id="errore-citta">{{errore_citta}}</span>
+            </div>
+            <div class="campo">
+                <label for="email">Indirizzo email</label>
+                <span class="aiuto" id="aiuto-email">Non sarà mostrato agli altri utenti.</span>
+                <input type="email" id="email" name="email" value="{{email}}" required="required" minlength="6" maxlength="254" autocomplete="email" spellcheck="false" aria-describedby="aiuto-email errore-email" aria-invalid="{{invalido_email}}" />
+                <span class="errore-campo" id="errore-email">{{errore_email}}</span>
+            </div>
+        </fieldset>
+        <fieldset>
+            <legend>Dati di accesso</legend>
+            <div class="campo">
+                <label for="username">Nome utente</label>
+                <span class="aiuto" id="aiuto-username">Da 3 a 30 caratteri: lettere senza accenti, cifre, punto, trattino e trattino basso.</span>
+                <input type="text" id="username" name="username" value="{{username}}" required="required" minlength="3" maxlength="30" pattern="[A-Za-z0-9._\-]+" data-msg-formato="usa solo lettere senza accenti, cifre, punto, trattino e trattino basso." autocomplete="username" spellcheck="false" aria-describedby="aiuto-username errore-username" aria-invalid="{{invalido_username}}" />
+                <span class="errore-campo" id="errore-username">{{errore_username}}</span>
+            </div>
+            <div class="campo">
+                <label for="password"><span lang="en">Password</span></label>
+                <span class="aiuto" id="aiuto-password">Almeno 8 caratteri, con almeno una lettera e una cifra.</span>
+                <input type="password" id="password" name="password" required="required" minlength="8" maxlength="72" pattern="(?=.*\p{L})(?=.*\d).+" data-msg-formato="deve contenere almeno una lettera e una cifra." autocomplete="new-password" data-mostra="si" aria-describedby="aiuto-password errore-password" aria-invalid="{{invalido_password}}" />
+                <span class="errore-campo" id="errore-password">{{errore_password}}</span>
+            </div>
+            <div class="campo">
+                <label for="conferma">Ripeti la <span lang="en">password</span></label>
+                <input type="password" id="conferma" name="conferma" required="required" maxlength="72" autocomplete="new-password" data-uguale="password" aria-describedby="errore-conferma" aria-invalid="{{invalido_conferma}}" />
+                <span class="errore-campo" id="errore-conferma">{{errore_conferma}}</span>
+            </div>
+        </fieldset>
+        <div class="campo-trappola" aria-hidden="true">
+            <label for="sito_web">Non compilare questo campo</label>
+            <input type="text" id="sito_web" name="sito_web" tabindex="-1" autocomplete="off" />
+        </div>
+        <p><button type="submit" class="pulsante pulsante-primario pulsante-grande">Crea l'account</button></p>
+        <p>Hai già un account? <a href="accedi.php">Accedi</a></p>
+    </form>
+</div>

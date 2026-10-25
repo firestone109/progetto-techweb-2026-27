@@ -1,0 +1,56 @@
+<div class="contenitore">
+    <div class="intestazione-pagina">
+        <p class="sopratitolo">{{citta}}, {{tipo}}</p>
+        <h1>{{titolo}}</h1>
+        <p class="intestazione-dettagli">{{stato}} <span>{{periodo}} ({{notti}})</span></p>
+    </div>
+
+    <div class="dettaglio-layout">
+        <div class="dettaglio-principale">
+            {{galleria}}
+
+            <section class="sezione" aria-labelledby="titolo-casa">
+                <h2 id="titolo-casa">La casa</h2>
+                <div class="testo-lungo">{{descrizione}}</div>
+                <dl class="dati">
+                    <dt>Città</dt>
+                    <dd>{{citta}}</dd>
+                    <dt>Tipo di alloggio</dt>
+                    <dd>{{tipo}}</dd>
+                    <dt>Periodo</dt>
+                    <dd>{{periodo}}</dd>
+                    <dt>Servizi</dt>
+                    <dd>{{servizi}}</dd>
+                </dl>
+            </section>
+
+            <section class="sezione" aria-labelledby="titolo-animali">
+                <h2 id="titolo-animali">Gli animali da accudire</h2>
+                {{animali}}
+            </section>
+
+            <section class="sezione" aria-labelledby="titolo-recensioni">
+                <h2 id="titolo-recensioni">Recensioni ricevute da {{host_nome}} come host</h2>
+                {{recensioni}}
+            </section>
+        </div>
+
+        <div class="dettaglio-laterale">
+            <section class="riquadro scheda-persona" aria-labelledby="titolo-host">
+                <h2 id="titolo-host" class="titolo-riquadro">Chi ospita</h2>
+                <div class="persona">
+                    {{host_foto}}
+                    <p><a href="profilo.php?id={{host_id}}">{{host_nome}}</a><br />{{host_citta}}</p>
+                </div>
+                <p>Valutazione come host: {{host_media}}</p>
+            </section>
+
+            <section class="riquadro" aria-labelledby="titolo-richiesta">
+                <h2 id="titolo-richiesta" class="titolo-riquadro">Richiedi questo soggiorno</h2>
+                {{prenotazione}}
+            </section>
+
+            {{gestione}}
+        </div>
+    </div>
+</div>

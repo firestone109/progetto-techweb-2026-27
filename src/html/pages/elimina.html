@@ -1,0 +1,16 @@
+<div class="contenitore pagina-modulo">
+    <div class="intestazione-pagina">
+        <h1>{{titolo}}</h1>
+        <p>{{descrizione}}</p>
+    </div>
+    <form class="modulo riquadro riquadro-pericolo" action="elimina.php?tipo={{tipo}}{{query_id}}" method="post">
+        <div class="riepilogo-errori" tabindex="-1" role="alert">{{riepilogo}}</div>
+        <input type="hidden" name="csrf" value="{{csrf}}" />
+        <p><strong>L'operazione non si può annullare.</strong> {{conseguenze}}</p>
+        {{conferma_password}}
+        <ul class="azioni">
+            <li><button type="submit" class="pulsante pulsante-pericolo">{{pulsante}}</button></li>
+            <li><a class="pulsante pulsante-secondario" href="{{annulla}}">No, torna indietro</a></li>
+        </ul>
+    </form>
+</div>

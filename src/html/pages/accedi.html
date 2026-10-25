@@ -1,0 +1,26 @@
+<div class="contenitore pagina-modulo">
+    <div class="intestazione-pagina">
+        <h1>Accedi</h1>
+        <p>Entra nella tua area personale per gestire inserzioni, animali e richieste.</p>
+    </div>
+    <form class="modulo" action="accedi.php{{azione_query}}" method="post">
+        <div class="riepilogo-errori" tabindex="-1" role="alert">{{riepilogo}}</div>
+        <input type="hidden" name="csrf" value="{{csrf}}" />
+        <fieldset>
+            <legend>I tuoi dati di accesso</legend>
+            <p class="nota-obbligatori">Tutti i campi sono obbligatori.</p>
+            <div class="campo">
+                <label for="username">Nome utente</label>
+                <input type="text" id="username" name="username" value="{{username}}" required="required" maxlength="30" autocomplete="username" spellcheck="false" aria-describedby="errore-username" aria-invalid="{{invalido_username}}" />
+                <span class="errore-campo" id="errore-username">{{errore_username}}</span>
+            </div>
+            <div class="campo">
+                <label for="password"><span lang="en">Password</span></label>
+                <input type="password" id="password" name="password" required="required" maxlength="72" autocomplete="current-password" data-mostra="si" aria-describedby="errore-password" aria-invalid="{{invalido_password}}" />
+                <span class="errore-campo" id="errore-password">{{errore_password}}</span>
+            </div>
+        </fieldset>
+        <p><button type="submit" class="pulsante pulsante-primario pulsante-grande">Accedi</button></p>
+        <p>Non hai ancora un account? <a href="registrati.php">Registrati</a></p>
+    </form>
+</div>

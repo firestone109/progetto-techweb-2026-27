@@ -1,0 +1,201 @@
+<?php
+// Funzioni di supporto: redirect, messaggi, errori HTTP, date, upload.
+
+const CARTELLA_UPLOAD = __DIR__ . '/../assets/upload/';
+const URL_UPLOAD = 'assets/upload/';
+const MAX_BYTE_FOTO = 2 * 1024 * 1024;
+const TIPI_FOTO = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
+
+const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio',
+    'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+
+// Location relativa: il sito funziona in qualunque cartella.
+function reindirizza(string $url): never
+{
+    header('Location: ' . $url, true, 303);
+    exit;
+}
+
+// Messaggio mostrato una sola volta nella pagina successiva (schema Post/Redirect/Get).
+function imposta_messaggio(string $tipo, string $testo): void
+{
+    $_SESSION['messaggio'] = ['tipo' => $tipo, 'testo' => $testo];
+}
+
+function prendi_messaggio(): ?array
+{
+    $messaggio = $_SESSION['messaggio'] ?? null;
+    unset($_SESSION['messaggio']);
+    return $messaggio;
+}
+
+function errore_http(int $codice): never
+{
+    $testi = [
+        400 => ['Richiesta non valida', 'La richiesta non è valida o la sessione è scaduta. Torna alla pagina precedente e riprova.'],
+        403 => ['Accesso non consentito', 'Non hai i permessi per vedere questa pagina.'],
+        404 => ['Pagina non trovata', 'La pagina che cerchi non esiste o è stata eliminata.'],
+        405 => ['Operazione non consentita', 'Questa pagina si usa solo inviando un modulo.'],
+        500 => ['Si è verificato un errore', 'Qualcosa non ha funzionato da parte nostra. Riprova tra qualche minuto.'],
+    ];
+    [$titolo, $testo] = $testi[$codice] ?? $testi[500];
+    http_response_code($codice);
+    mostra_pagina([
+        'titolo'      => $titolo,
+        'descrizione' => $testo,
+        'keywords'    => 'errore, Home Pals',
+        'indicizza'   => false,
+        'contenuto'   => compila('pages/errore.html', [
+            'titolo' => $titolo, 'testo' => $testo, 'codice' => $codice,
+        ]),
+    ]);
+}
+
+function intero_da_get(string $nome): ?int
+{
+    $valore = filter_input(INPUT_GET, $nome, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+    return is_int($valore) ? $valore : null;
+}
+
+function intero_da_post(string $nome): ?int
+{
+    $valore = filter_input(INPUT_POST, $nome, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+    return is_int($valore) ? $valore : null;
+}
+
+// Testo inviato con un form, sempre come stringa e senza spazi ai lati.
+function testo_post(string $nome): string
+{
+    $valore = $_POST[$nome] ?? '';
+    return is_string($valore) ? trim($valore) : '';
+}
+
+function testo_get(string $nome): string
+{
+    $valore = $_GET[$nome] ?? '';
+    return is_string($valore) ? trim($valore) : '';
+}
+
+// Elenco di interi da una casella multipla (name="campo[]").
+function interi_post(string $nome): array
+{
+    $valori = $_POST[$nome] ?? [];
+    if (!is_array($valori)) {
+        return [];
+    }
+    $interi = array_filter(array_map(
+        fn ($v) => filter_var($v, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]),
+        $valori
+    ), 'is_int');
+    return array_values(array_unique($interi));
+}
+
+function oggi(): string
+{
+    return date('Y-m-d');
+}
+
+function data_italiana(string $data, bool $con_anno = true): string
+{
+    $t = strtotime($data);
+    $testo = (int) date('j', $t) . ' ' . MESI[(int) date('n', $t) - 1];
+    return $con_anno ? $testo . ' ' . date('Y', $t) : $testo;
+}
+
+// <time> leggibile dalle macchine, testo in italiano.
+function html_data(string $data, bool $con_anno = true): string
+{
+    return componente('data', ['iso' => substr($data, 0, 10), 'testo' => data_italiana($data, $con_anno)]);
+}
+
+function html_periodo(string $inizio, string $fine): string
+{
+    $stesso_anno = substr($inizio, 0, 4) === substr($fine, 0, 4);
+    return componente('periodo', [], [
+        'inizio' => html_data($inizio, !$stesso_anno),
+        'fine'   => html_data($fine),
+    ]);
+}
+
+function notti(string $inizio, string $fine): int
+{
+    return (int) ((strtotime($fine) - strtotime($inizio)) / 86400);
+}
+
+function testo_notti(string $inizio, string $fine): string
+{
+    $n = notti($inizio, $fine);
+    return $n === 1 ? '1 notte' : $n . ' notti';
+}
+
+// Voti scritti in parole, come suggerito per chi ha difficoltà con i numeri.
+function testo_media(?float $media, int $numero): string
+{
+    if ($numero === 0 || $media === null) {
+        return 'Nessuna recensione';
+    }
+    $voto = rtrim(rtrim(number_format($media, 1, ',', ''), '0'), ',');
+    $recensioni = $numero === 1 ? '1 recensione' : $numero . ' recensioni';
+    return $voto . ' su 5 (' . $recensioni . ')';
+}
+
+function testo_breve(string $testo, int $lunghezza = 140): string
+{
+    if (mb_strlen($testo) <= $lunghezza) {
+        return $testo;
+    }
+    return rtrim(mb_substr($testo, 0, $lunghezza - 1)) . '…';
+}
+
+// File inviato con un campo type="file", oppure null se l'utente non ne ha scelto uno.
+function file_post(string $nome): ?array
+{
+    $file = $_FILES[$nome] ?? null;
+    if (!is_array($file) || !is_int($file['error'] ?? null) || $file['error'] === UPLOAD_ERR_NO_FILE) {
+        return null;
+    }
+    return $file;
+}
+
+// Controlla errore di upload, dimensione e tipo reale del file (non l'estensione dichiarata).
+function errore_foto(array $file): ?string
+{
+    if ($file['error'] === UPLOAD_ERR_INI_SIZE || $file['error'] === UPLOAD_ERR_FORM_SIZE
+        || $file['size'] > MAX_BYTE_FOTO) {
+        return 'La foto supera i 2 MB: scegline una più leggera.';
+    }
+    if ($file['error'] !== UPLOAD_ERR_OK || !is_uploaded_file($file['tmp_name'])) {
+        return 'Il caricamento della foto non è riuscito: riprova.';
+    }
+    $tipo = (new finfo(FILEINFO_MIME_TYPE))->file($file['tmp_name']);
+    return isset(TIPI_FOTO[$tipo]) ? null : 'La foto deve essere in formato JPEG, PNG o WebP.';
+}
+
+// Da chiamare solo dopo errore_foto(): sposta il file con un nome casuale e lo restituisce.
+function salva_foto(array $file, string $prefisso): string
+{
+    $tipo = (new finfo(FILEINFO_MIME_TYPE))->file($file['tmp_name']);
+    $nome = $prefisso . '-' . bin2hex(random_bytes(8)) . '.' . TIPI_FOTO[$tipo];
+    if (!move_uploaded_file($file['tmp_name'], CARTELLA_UPLOAD . $nome)) {
+        throw new RuntimeException('Impossibile salvare la foto caricata');
+    }
+    return $nome;
+}
+
+// Testo libero diviso in paragrafi (una riga vuota separa due paragrafi).
+function html_paragrafi(string $testo): string
+{
+    $paragrafi = preg_split('/\R\s*\R/u', trim($testo)) ?: [];
+    return implode('', array_map(
+        fn ($p) => componente('paragrafo', ['testo' => preg_replace('/\s*\R\s*/u', ' ', $p)]),
+        $paragrafi
+    ));
+}
+
+function elimina_foto(?string $nome): void
+{
+    // basename impedisce di uscire dalla cartella degli upload.
+    if ($nome !== null && $nome !== '' && is_file(CARTELLA_UPLOAD . basename($nome))) {
+        unlink(CARTELLA_UPLOAD . basename($nome));
+    }
+}

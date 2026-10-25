@@ -1,6 +1,100 @@
-Il server non esegue codice PHP dentro file con estensione .html. 
-Se qui dobbiamo mostrare dati dinamici presi dal database 
-(es. l'elenco dei dati inseriti dagli utenti), dovremo o rinominarla in home.php, 
-oppure usare index.php per leggere quel file HTML come stringa 
-(usando funzioni come file_get_contents), sostituendo dei segnaposto con i dati reali 
-elaborati in PHP
+<section class="eroe contenitore" aria-labelledby="titolo-pagina">
+    <div class="eroe-testo">
+        <p class="pillola-sopra">House sitting e pet sitting, in tutta Italia</p>
+        <h1 id="titolo-pagina">Tu parti, a casa resta un <span class="evidenza" lang="en">Pal</span>.</h1>
+        <p class="eroe-sottotitolo">Persone di fiducia si prendono cura della tua casa e dei tuoi animali mentre sei via. Tu offri un posto dove stare, loro tutte le coccole che servono.</p>
+
+        <form class="ricerca-rapida" action="annunci.php" method="get">
+            <fieldset>
+                <legend>Cerca una casa da custodire</legend>
+                <div class="ricerca-campi">
+                    <p class="ricerca-campo">
+                        <label for="citta">Dove</label>
+                        <input type="text" id="citta" name="citta" list="elenco-citta" maxlength="50" placeholder="Città o zona" autocomplete="address-level2" />
+                    </p>
+                    <p class="ricerca-campo">
+                        <label for="dal">Dal</label>
+                        <input type="date" id="dal" name="dal" min="{{oggi}}" />
+                    </p>
+                    <p class="ricerca-campo">
+                        <label for="specie">Animali</label>
+                        <select id="specie" name="specie">
+                            <option value="">Tutti</option>
+                            {{opzioni_specie}}
+                        </select>
+                    </p>
+                    <p class="ricerca-invio">
+                        <button type="submit" class="pulsante pulsante-primario pulsante-grande">Cerca</button>
+                    </p>
+                </div>
+                <datalist id="elenco-citta">{{opzioni_citta}}</datalist>
+            </fieldset>
+        </form>
+
+        <ul class="punti-fiducia">
+            <li>Profili con recensioni reali</li>
+            <li>Recensioni dopo ogni soggiorno</li>
+            <li>Nessun costo per notte</li>
+        </ul>
+    </div>
+    <div class="eroe-illustrazione" aria-hidden="true">
+        <div class="eroe-macchia"></div>
+        <div class="eroe-arco"></div>
+        <div class="eroe-cerchio"></div>
+    </div>
+</section>
+
+<section class="fascia fascia-tenue" aria-labelledby="titolo-passi">
+    <div class="contenitore">
+        <p class="sopratitolo">Come funziona</p>
+        <h2 id="titolo-passi">Tre passi, e sei già in viaggio</h2>
+        <ol class="passi">
+            <li class="passo">
+                <span class="passo-numero" aria-hidden="true">1</span>
+                <h3>Pubblica la tua inserzione</h3>
+                <p>Racconta la casa, gli animali e le date in cui sei via. Bastano pochi minuti.</p>
+            </li>
+            <li class="passo">
+                <span class="passo-numero" aria-hidden="true">2</span>
+                <h3>Scegli il tuo <span lang="en">Pal</span></h3>
+                <p>Leggi profili e recensioni di chi ti ha scritto e conferma la persona giusta per te.</p>
+            </li>
+            <li class="passo">
+                <span class="passo-numero" aria-hidden="true">3</span>
+                <h3>Parti in serenità</h3>
+                <p>Al ritorno vi lasciate una recensione a vicenda: così la comunità cresce di fiducia.</p>
+            </li>
+        </ol>
+        <p><a class="link-freccia" href="come-funziona.php">Tutte le risposte su come funziona</a></p>
+    </div>
+</section>
+
+<section class="fascia" aria-labelledby="titolo-evidenza">
+    <div class="contenitore">
+        <div class="fascia-intestazione">
+            <div>
+                <p class="sopratitolo">Inserzioni in evidenza</p>
+                <h2 id="titolo-evidenza">Case e animali che aspettano te</h2>
+            </div>
+            <a class="link-freccia" href="annunci.php">Vedi tutte le inserzioni</a>
+        </div>
+        {{annunci}}
+    </div>
+</section>
+
+<section class="fascia fascia-inviti" aria-label="Inizia ora">
+    <div class="contenitore inviti">
+        <article class="invito invito-primario">
+            <p class="sopratitolo">Hai animali?</p>
+            <h2>Trova chi li ama quanto te</h2>
+            <p>Pubblica la tua inserzione e ricevi le richieste di pet sitter con recensioni.</p>
+            <a class="pulsante pulsante-scuro" href="annuncio-modifica.php">Pubblica un'inserzione</a>
+        </article>
+        <article class="invito invito-scuro">
+            <p class="sopratitolo">Ami viaggiare?</p>
+            <h2>Dormi gratis, in cambio di coccole</h2>
+            <p>Scegli una casa, prenditi cura dei suoi animali e scopri una città nuova.</p>
+            <a class="pulsante pulsante-primario" href="annunci.php">Trova una casa</a>
+        </article>
+    </div>
+</section>

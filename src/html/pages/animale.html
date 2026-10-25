@@ -1,0 +1,36 @@
+<div class="contenitore">
+    <div class="intestazione-pagina">
+        <p class="sopratitolo">{{specie}}</p>
+        <h1>{{nome}}</h1>
+    </div>
+
+    <div class="dettaglio-layout">
+        <div class="dettaglio-principale">
+            {{foto}}
+            <section class="sezione" aria-labelledby="titolo-cure">
+                <h2 id="titolo-cure">Abitudini e cure</h2>
+                <div class="testo-lungo">{{note}}</div>
+            </section>
+            <section class="sezione" aria-labelledby="titolo-inserzioni">
+                <h2 id="titolo-inserzioni">Inserzioni in cui compare {{nome}}</h2>
+                {{inserzioni}}
+            </section>
+        </div>
+        <div class="dettaglio-laterale">
+            <section class="riquadro" aria-labelledby="titolo-scheda">
+                <h2 id="titolo-scheda" class="titolo-riquadro">Scheda</h2>
+                <dl class="dati">
+                    <dt>Specie</dt>
+                    <dd>{{specie}}</dd>
+                    <dt>Razza</dt>
+                    <dd>{{razza}}</dd>
+                    <dt>Età</dt>
+                    <dd>{{eta}}</dd>
+                    <dt>Vive con</dt>
+                    <dd><a href="profilo.php?id={{proprietario_id}}">{{proprietario_nome}}</a></dd>
+                </dl>
+            </section>
+            {{gestione}}
+        </div>
+    </div>
+</div>

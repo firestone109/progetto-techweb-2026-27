@@ -1,8 +1,14 @@
-# Configurazione locale e segreti
-/public_html/php/config.php
+# Configurazione locale e segreti (si versiona solo config.example.php)
+/src/php/config.php
 .env
 .env.*
 !.env.example
+
+# Foto caricate dagli utenti durante le prove (nome casuale di 16 caratteri);
+# le foto segnaposto dei dati di prova restano versionate.
+/src/assets/upload/*-????????????????.jpg
+/src/assets/upload/*-????????????????.png
+/src/assets/upload/*-????????????????.webp
 
 # File temporanei e ambienti locali
 .DS_Store
@@ -10,3 +16,4 @@ Thumbs.db
 *.log
 .vscode/
 .idea/
+.claude/

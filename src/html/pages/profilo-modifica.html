@@ -1,0 +1,83 @@
+<div class="contenitore pagina-modulo">
+    <div class="intestazione-pagina">
+        <h1>Modifica il profilo</h1>
+        <p>Nome, città, presentazione e foto sono visibili a tutti nel tuo <a href="profilo.php?id={{id}}">profilo pubblico</a>; l'indirizzo email no.</p>
+    </div>
+
+    <form class="modulo" action="profilo-modifica.php" method="post" enctype="multipart/form-data" aria-labelledby="titolo-dati">
+        <h2 id="titolo-dati">I tuoi dati</h2>
+        <div class="riepilogo-errori" tabindex="-1" role="alert">{{riepilogo_profilo}}</div>
+        <input type="hidden" name="csrf" value="{{csrf}}" />
+        <input type="hidden" name="azione" value="profilo" />
+        <p class="nota-obbligatori">I campi con la dicitura "obbligatorio" vanno compilati.</p>
+        <fieldset>
+            <legend>Profilo pubblico</legend>
+            <div class="campo">
+                <label for="nome">Nome <span class="obbligatorio">(obbligatorio)</span></label>
+                <input type="text" id="nome" name="nome" value="{{nome}}" required="required" minlength="2" maxlength="50" pattern="[\p{L}\p{M}][\p{L}\p{M} '’.\-]*" data-msg-formato="usa solo lettere, spazi, apostrofi e trattini." autocomplete="given-name" aria-describedby="errore-nome" aria-invalid="{{invalido_nome}}" />
+                <span class="errore-campo" id="errore-nome">{{errore_nome}}</span>
+            </div>
+            <div class="campo">
+                <label for="citta">Città <span class="obbligatorio">(obbligatorio)</span></label>
+                <input type="text" id="citta" name="citta" value="{{citta}}" required="required" minlength="2" maxlength="50" pattern="[\p{L}\p{M}][\p{L}\p{M} '’.\-]*" data-msg-formato="usa solo lettere, spazi, apostrofi e trattini." autocomplete="address-level2" aria-describedby="errore-citta" aria-invalid="{{invalido_citta}}" />
+                <span class="errore-campo" id="errore-citta">{{errore_citta}}</span>
+            </div>
+            <div class="campo">
+                <label for="bio">Presentazione</label>
+                <span class="aiuto" id="aiuto-bio">Fino a 1000 caratteri: chi sei, che esperienza hai con gli animali, perché ti piace viaggiare.</span>
+                <textarea id="bio" name="bio" rows="6" cols="50" maxlength="1000" aria-describedby="aiuto-bio errore-bio" aria-invalid="{{invalido_bio}}">{{bio}}</textarea>
+                <span class="errore-campo" id="errore-bio">{{errore_bio}}</span>
+            </div>
+            {{foto_attuale}}
+            <div class="campo">
+                <label for="foto">Foto profilo</label>
+                <span class="aiuto" id="aiuto-foto">Facoltativa. Formati JPEG, PNG o WebP, fino a 2 MB.</span>
+                <input type="file" id="foto" name="foto" accept="image/jpeg,image/png,image/webp" data-max-byte="2097152" data-etichetta="Foto profilo" aria-describedby="aiuto-foto errore-foto" aria-invalid="{{invalido_foto}}" />
+                <span class="errore-campo" id="errore-foto">{{errore_foto}}</span>
+            </div>
+        </fieldset>
+        <fieldset>
+            <legend>Dati privati</legend>
+            <div class="campo">
+                <label for="email">Indirizzo email <span class="obbligatorio">(obbligatorio)</span></label>
+                <input type="email" id="email" name="email" value="{{email}}" required="required" minlength="6" maxlength="254" autocomplete="email" spellcheck="false" aria-describedby="errore-email" aria-invalid="{{invalido_email}}" />
+                <span class="errore-campo" id="errore-email">{{errore_email}}</span>
+            </div>
+        </fieldset>
+        <p><button type="submit" class="pulsante pulsante-primario pulsante-grande">Salva il profilo</button></p>
+    </form>
+
+    <form class="modulo sezione" action="profilo-modifica.php" method="post" aria-labelledby="titolo-password">
+        <h2 id="titolo-password">Cambia la <span lang="en">password</span></h2>
+        <div class="riepilogo-errori" tabindex="-1" role="alert">{{riepilogo_password}}</div>
+        <input type="hidden" name="csrf" value="{{csrf}}" />
+        <input type="hidden" name="azione" value="password" />
+        <fieldset>
+            <legend>Nuova <span lang="en">password</span></legend>
+            <p class="nota-obbligatori">Tutti i campi sono obbligatori.</p>
+            <div class="campo">
+                <label for="attuale"><span lang="en">Password</span> attuale</label>
+                <input type="password" id="attuale" name="attuale" required="required" maxlength="72" autocomplete="current-password" aria-describedby="errore-attuale" aria-invalid="{{invalido_attuale}}" />
+                <span class="errore-campo" id="errore-attuale">{{errore_attuale}}</span>
+            </div>
+            <div class="campo">
+                <label for="nuova">Nuova <span lang="en">password</span></label>
+                <span class="aiuto" id="aiuto-nuova">Almeno 8 caratteri, con almeno una lettera e una cifra.</span>
+                <input type="password" id="nuova" name="nuova" required="required" minlength="8" maxlength="72" pattern="(?=.*\p{L})(?=.*\d).+" data-msg-formato="deve contenere almeno una lettera e una cifra." autocomplete="new-password" data-mostra="si" aria-describedby="aiuto-nuova errore-nuova" aria-invalid="{{invalido_nuova}}" />
+                <span class="errore-campo" id="errore-nuova">{{errore_nuova}}</span>
+            </div>
+            <div class="campo">
+                <label for="conferma">Ripeti la nuova <span lang="en">password</span></label>
+                <input type="password" id="conferma" name="conferma" required="required" maxlength="72" autocomplete="new-password" data-uguale="nuova" aria-describedby="errore-conferma" aria-invalid="{{invalido_conferma}}" />
+                <span class="errore-campo" id="errore-conferma">{{errore_conferma}}</span>
+            </div>
+        </fieldset>
+        <p><button type="submit" class="pulsante pulsante-primario">Cambia la <span lang="en">password</span></button></p>
+    </form>
+
+    <section class="sezione riquadro" aria-labelledby="titolo-elimina">
+        <h2 id="titolo-elimina">Elimina l'account</h2>
+        <p>Verranno cancellati il profilo, le inserzioni, gli animali, le richieste e le recensioni legate ai tuoi soggiorni. L'operazione non si può annullare.</p>
+        <p><a class="pulsante pulsante-pericolo" href="elimina.php?tipo=account">Elimina il mio account</a></p>
+    </section>
+</div>

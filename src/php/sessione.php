@@ -1,0 +1,118 @@
+<?php
+// Sessione, autenticazione, permessi e protezione CSRF.
+
+function avvia_sessione(): void
+{
+    // Su tecweb il dominio è condiviso da tutti gli studenti: nome dedicato
+    // e cookie limitato alla cartella del sito.
+    $cartella = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/') . '/';
+    session_name('homepals_sessione');
+    session_set_cookie_params([
+        'lifetime' => 0,
+        'path'     => $cartella,
+        'secure'   => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
+    session_start();
+}
+
+function utente_corrente(): ?array
+{
+    static $utente = false;
+    if ($utente === false) {
+        if (!empty($GLOBALS['errore_grave'])) {
+            return null;
+        }
+        $id = $_SESSION['utente_id'] ?? null;
+        $utente = is_int($id) ? utente_per_id($id) : null;
+        if ($id !== null && $utente === null) {
+            // L'account è stato eliminato nel frattempo.
+            unset($_SESSION['utente_id']);
+        }
+    }
+    return $utente;
+}
+
+function e_admin(): bool
+{
+    $utente = utente_corrente();
+    return $utente !== null && $utente['ruolo'] === 'admin';
+}
+
+function accedi_utente(int $id): void
+{
+    session_regenerate_id(true);
+    $_SESSION['utente_id'] = $id;
+}
+
+function esci_utente(): void
+{
+    $_SESSION = [];
+    $parametri = session_get_cookie_params();
+    setcookie(session_name(), '', [
+        'expires'  => time() - 3600,
+        'path'     => $parametri['path'],
+        'secure'   => $parametri['secure'],
+        'httponly' => $parametri['httponly'],
+        'samesite' => $parametri['samesite'],
+    ]);
+    session_destroy();
+}
+
+// Accetta come indirizzo di ritorno solo pagine del sito (niente redirect verso altri domini).
+function ritorno_valido(?string $url): ?string
+{
+    if ($url !== null && preg_match('/^[a-z-]+\.php(\?[A-Za-z0-9_=&%-]*)?$/', $url)) {
+        return $url;
+    }
+    return null;
+}
+
+function richiedi_login(): array
+{
+    $utente = utente_corrente();
+    if ($utente === null) {
+        $pagina = basename($_SERVER['SCRIPT_NAME']);
+        $query = $_SERVER['QUERY_STRING'] ?? '';
+        $ritorno = $pagina . ($query !== '' ? '?' . $query : '');
+        imposta_messaggio('info', 'Accedi per continuare.');
+        reindirizza('accedi.php?ritorno=' . rawurlencode($ritorno));
+    }
+    return $utente;
+}
+
+function richiedi_admin(): array
+{
+    $utente = richiedi_login();
+    if ($utente['ruolo'] !== 'admin') {
+        errore_http(403);
+    }
+    return $utente;
+}
+
+function token_csrf(): string
+{
+    if (empty($_SESSION['csrf'])) {
+        $_SESSION['csrf'] = bin2hex(random_bytes(32));
+    }
+    return $_SESSION['csrf'];
+}
+
+// Ogni richiesta POST deve riportare il token della sessione.
+function verifica_csrf(): void
+{
+    $inviato = $_POST['csrf'] ?? '';
+    if (!is_string($inviato) || !hash_equals(token_csrf(), $inviato)) {
+        errore_http(400);
+    }
+}
+
+function richiedi_post(): void
+{
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        header('Allow: POST');
+        errore_http(405);
+    }
+    verifica_csrf();
+}

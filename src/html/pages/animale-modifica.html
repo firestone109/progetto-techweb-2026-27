@@ -1,0 +1,68 @@
+<div class="contenitore pagina-modulo">
+    <div class="intestazione-pagina">
+        <h1>{{titolo_pagina}}</h1>
+        <p>Le informazioni sull'animale compaiono nelle inserzioni in cui lo includi.</p>
+    </div>
+    <form class="modulo" action="{{azione}}" method="post" enctype="multipart/form-data">
+        <div class="riepilogo-errori" tabindex="-1" role="alert">{{riepilogo}}</div>
+        <input type="hidden" name="csrf" value="{{csrf}}" />
+        <p class="nota-obbligatori">I campi con la dicitura "obbligatorio" vanno compilati.</p>
+
+        <fieldset>
+            <legend>Chi è</legend>
+            <div class="campo">
+                <label for="nome">Nome <span class="obbligatorio">(obbligatorio)</span></label>
+                <span class="aiuto" id="aiuto-nome">Da 2 a 40 caratteri, per esempio: Luna.</span>
+                <input type="text" id="nome" name="nome" value="{{nome}}" required="required" minlength="2" maxlength="40" aria-describedby="aiuto-nome errore-nome" aria-invalid="{{invalido_nome}}" />
+                <span class="errore-campo" id="errore-nome">{{errore_nome}}</span>
+            </div>
+            <div class="campo">
+                <label for="specie">Specie <span class="obbligatorio">(obbligatorio)</span></label>
+                <select id="specie" name="specie" required="required" aria-describedby="errore-specie" aria-invalid="{{invalido_specie}}">
+                    <option value="">Scegli una specie</option>
+                    {{opzioni_specie}}
+                </select>
+                <span class="errore-campo" id="errore-specie">{{errore_specie}}</span>
+            </div>
+            <div class="campo">
+                <label for="razza">Razza</label>
+                <input type="text" id="razza" name="razza" value="{{razza}}" minlength="2" maxlength="50" aria-describedby="errore-razza" aria-invalid="{{invalido_razza}}" />
+                <span class="errore-campo" id="errore-razza">{{errore_razza}}</span>
+            </div>
+            <div class="campo">
+                <label for="eta">Età in anni</label>
+                <span class="aiuto" id="aiuto-eta">Un numero da 0 a 40. Lascia vuoto se non la conosci.</span>
+                <input type="number" id="eta" name="eta" value="{{eta}}" min="0" max="40" step="1" inputmode="numeric" aria-describedby="aiuto-eta errore-eta" aria-invalid="{{invalido_eta}}" />
+                <span class="errore-campo" id="errore-eta">{{errore_eta}}</span>
+            </div>
+            <div class="campo">
+                <label for="note">Abitudini e cure</label>
+                <span class="aiuto" id="aiuto-note">Fino a 1000 caratteri: pasti, passeggiate, medicine, cosa gli piace e cosa no.</span>
+                <textarea id="note" name="note" rows="6" cols="50" maxlength="1000" aria-describedby="aiuto-note errore-note" aria-invalid="{{invalido_note}}">{{note}}</textarea>
+                <span class="errore-campo" id="errore-note">{{errore_note}}</span>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Foto</legend>
+            {{foto_attuale}}
+            <div class="campo">
+                <label for="foto">{{etichetta_foto}}</label>
+                <span class="aiuto" id="aiuto-foto">Facoltativa. Formati JPEG, PNG o WebP, fino a 2 MB.</span>
+                <input type="file" id="foto" name="foto" accept="image/jpeg,image/png,image/webp" data-max-byte="2097152" data-etichetta="Foto" aria-describedby="aiuto-foto errore-foto" aria-invalid="{{invalido_foto}}" />
+                <span class="errore-campo" id="errore-foto">{{errore_foto}}</span>
+            </div>
+            <div class="campo">
+                <label for="foto_alt">Descrizione della foto <span class="obbligatorio">(obbligatoria se carichi una foto)</span></label>
+                <span class="aiuto" id="aiuto-foto_alt">Da 5 a 150 caratteri, per esempio: Gatta grigia acciambellata su una coperta.</span>
+                <input type="text" id="foto_alt" name="foto_alt" value="{{foto_alt}}" minlength="5" maxlength="150" data-obbligatorio-se="foto" data-etichetta="Descrizione della foto" aria-describedby="aiuto-foto_alt errore-foto_alt" aria-invalid="{{invalido_foto_alt}}" />
+                <span class="errore-campo" id="errore-foto_alt">{{errore_foto_alt}}</span>
+            </div>
+        </fieldset>
+
+        <ul class="azioni">
+            <li><button type="submit" class="pulsante pulsante-primario pulsante-grande">{{testo_invio}}</button></li>
+            <li><a href="area-personale.php#animali">Annulla</a></li>
+        </ul>
+    </form>
+</div>

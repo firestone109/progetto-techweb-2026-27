@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="it" xml:lang="it">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{titolo}}</title>
+    <meta name="description" content="{{descrizione}}" />
+    <meta name="keywords" content="{{keywords}}" />
+    <meta name="author" content="Gruppo Home Pals" />
+    <meta name="robots" content="{{robots}}" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+    <link rel="stylesheet" href="css/style.css" media="screen" />
+    <link rel="stylesheet" href="css/print.css" media="print" />
+    <script src="js/script.js"></script>
+</head>
+<body>
+    <a class="salta-contenuto" href="#contenuto">Salta al contenuto</a>
+    <header class="testata">
+        <div class="contenitore testata-interno">
+            {{logo}}
+            {{menu}}
+        </div>
+    </header>
+    {{briciole}}
+    <main id="contenuto" tabindex="-1">
+        {{messaggio}}
+        {{contenuto}}
+    </main>
+    <footer class="piede">
+        <div class="contenitore">
+            <div class="piede-colonne">
+                <div class="piede-presentazione">
+                    <p class="piede-marchio"><span lang="en">Home Pals</span></p>
+                    <p>House sitting e pet sitting tra persone: tu parti, a casa resta un <span lang="en">Pal</span>.</p>
+                </div>
+                <nav class="piede-menu" aria-label="Collegamenti utili">
+                    <div>
+                        <h2>Esplora</h2>
+                        <ul>
+                            <li><a href="annunci.php">Inserzioni</a></li>
+                            <li><a href="come-funziona.php">Come funziona</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h2>Il tuo account</h2>
+                        <ul>
+                            <li><a href="area-personale.php">Area personale</a></li>
+                            <li><a href="annuncio-modifica.php">Pubblica un'inserzione</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h2>Informazioni</h2>
+                        <ul>
+                            <li><a href="accessibilita.php">Accessibilità</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+            <p class="piede-note">© {{anno}} <span lang="en">Home Pals</span>. Progetto didattico del corso di Tecnologie Web, Università degli Studi di Padova.</p>
+        </div>
+    </footer>
+</body>
+</html>

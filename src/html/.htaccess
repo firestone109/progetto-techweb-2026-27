@@ -1,0 +1,4 @@
+# Logica e template non si aprono dal browser: li legge solo il PHP.
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>

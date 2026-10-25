@@ -1,0 +1,47 @@
+<div class="contenitore">
+    <div class="intestazione-pagina intestazione-profilo">
+        {{foto}}
+        <div>
+            <p class="sopratitolo">Profilo</p>
+            <h1>{{nome}}</h1>
+            <p>{{citta}}, su <span lang="en">Home Pals</span> dal {{iscrizione}}</p>
+        </div>
+    </div>
+
+    <div class="dettaglio-layout">
+        <div class="dettaglio-principale">
+            <section class="sezione-prima" aria-labelledby="titolo-presentazione">
+                <h2 id="titolo-presentazione">Presentazione</h2>
+                <div class="testo-lungo">{{bio}}</div>
+            </section>
+
+            <section class="sezione" aria-labelledby="titolo-inserzioni">
+                <h2 id="titolo-inserzioni">Inserzioni attive</h2>
+                {{inserzioni}}
+            </section>
+
+            <section class="sezione" aria-labelledby="titolo-recensioni-host">
+                <h2 id="titolo-recensioni-host">Recensioni ricevute come host</h2>
+                {{recensioni_host}}
+            </section>
+
+            <section class="sezione" aria-labelledby="titolo-recensioni-sitter">
+                <h2 id="titolo-recensioni-sitter">Recensioni ricevute come <span lang="en">pet sitter</span></h2>
+                {{recensioni_sitter}}
+            </section>
+        </div>
+
+        <div class="dettaglio-laterale">
+            <section class="riquadro" aria-labelledby="titolo-valutazioni">
+                <h2 id="titolo-valutazioni" class="titolo-riquadro">Valutazioni</h2>
+                <dl class="dati dati-impilati">
+                    <dt>Come host</dt>
+                    <dd>{{media_host}}</dd>
+                    <dt>Come <span lang="en">pet sitter</span></dt>
+                    <dd>{{media_sitter}}</dd>
+                </dl>
+            </section>
+            {{gestione}}
+        </div>
+    </div>
+</div>
