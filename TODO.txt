@@ -1,0 +1,79 @@
+La base è solida. Senza intervento vostro ho già fatto:
+
+la validazione W3C delle pagine e del CSS;
+i controlli di contrasto in entrambi i temi;
+le prove di riflusso e spaziatura del testo a tre larghezze;
+le prove senza CSS e senza JavaScript e in scala di grigi;
+il controllo degli alt.
+
+
+Da fare per entrambe le consegne
+
+Test (elenco completo in TODO.txt):
+
+NVDA su Windows; VoiceOver o TalkBack su telefono;
+tutto il sito con la sola tastiera;
+Firefox, Chrome ed Edge sul computer, Safari su iPhone o Mac;
+un telefono vero;
+zoom al 200%;
+Color Oracle;
+contrasto elevato di Windows;
+WAVE e Lighthouse, salvando gli screenshot dei risultati.
+
+Logo: scoprite chi l’ha fatto e con che licenza. Non è nella pagina dei crediti, e il bando vieta violazioni del copyright.
+
+Pulizia di doc/analisi_seo.txt: oggi contiene due righe “Offendere luca”. Se il file finisce nello ZIP, le legge la prof.
+
+Nomi e ruoli: nome, cognome e matricola di tutti e quattro, chi fa da referente con la sua email, e chi ha fatto cosa.
+
+Facoltativo: foto per gli 8 animali che ne sono senza.
+
+Solo progetto del corso (server tecweb + Moodle)
+Relazione: non esiste ancora. Deve contenere:
+in prima pagina: account admin/admin e user/user, indirizzo del sito, email del referente;
+progettazione, realizzazione e test, con il ruolo di ciascun componente;
+analisi degli utenti e delle ricerche sui motori, con le azioni SEO adottate: è un requisito esplicito, e analisi_seo.txt oggi è solo una scaletta;
+schema ER e normalizzazione del database. doc/schema_ER.png è previsto nel piano ma non c’è;
+browser e dispositivi provati;
+eventuali operazioni particolari di installazione.
+
+Molto materiale c’è già in doc/: validazione.md, contrasti.md, piano_progetto.md e il documento del bando.
+
+Installazione su tecweb.studenti.math.unipd.it, seguendo guida_installazione.md:
+caricate il contenuto di src/, ma non db/ né doc/;
+controllate che sul server ci siano i due .htaccess (php/ e html/): src/* e FileZilla possono saltarli;
+importate struttura.sql e poi popolamento.sql;
+create config.php sul server partendo da config.example.php, con debug => false;
+permessi: 755 per le cartelle, 644 per i file, 777 per assets/upload;
+fate le 8 prove della guida: foto caricata, 404, 403, tema scuro…;
+alla fine reimportate il database, così il sito resta con i dati di prova puliti.
+ZIP su Moodle, caricato dal responsabile entro la scadenza. Contiene:
+i sorgenti presenti sul server;
+struttura.sql e popolamento.sql;
+la guida all’installazione;
+la relazione in PDF.
+
+Non mettete il config.php con la password vera. Quello locale ha anche debug => true.
+
+Consegnando nella sessione di febbraio prendete 2 punti bonus.
+
+Solo bando (server caa + Moodle “Consegna”)
+Installazione su caa.studenti.math.unipd.it, possibile solo dopo il 13 febbraio, quando l’account si attiva. È la stessa procedura di tecweb. Verificate che il PHP sia almeno 8.1: con versioni più vecchie il codice non funziona.
+Completare il documento documento_bando.html:
+indirizzo esatto del sito su caa;
+nomi, matricole e ruoli;
+email del referente;
+logo;
+esiti dei test della pagina 5 e problemi trovati.
+
+Poi togliete le evidenziazioni gialle, rigenerate il PDF e controllate che resti al massimo di 5 pagine.
+
+Consegna sul modulo Moodle del bando: lo ZIP con i sorgenti e il PDF del documento. Anche qui senza il config.php vero.
+Ordine consigliato
+Test con NVDA, tastiera, browser e telefono, ed eventuali correzioni.
+Relazione del corso, con analisi SEO e schema ER.
+Pulizia della cartella doc/.
+Installazione su tecweb, prove sul server, reimportazione del database.
+Validazione finale.
+ZIP sul Moodle del corso.
+Dopo il 13 febbraio: installazione su caa, documento del bando completato, ZIP sul Moodle del bando.

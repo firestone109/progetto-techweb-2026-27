@@ -75,7 +75,7 @@ ol.flusso li { margin-bottom: 0.5rem; }
 .riquadro { padding: 1rem 1.25rem; border-radius: 1rem; background: var(--tenue); border-left: 6px solid var(--primario); }
 @media (max-width: 40em) {
     table, thead, tbody, tr, th, td { display: block; }
-    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    thead { position: absolute; left: -999em; }
     tr { border: 2px solid var(--bordo); border-radius: 1rem; margin-bottom: 0.75rem; padding: 0.5rem 0.75rem; }
     th, td { border: 0; padding: 0.2rem 0; }
     td[data-title]::before { content: attr(data-title) ": "; font-weight: 800; }
@@ -125,7 +125,7 @@ ol.flusso li { margin-bottom: 0.5rem; }
                 <ul>
                     <li class="cartella"><code>src/</code> <span class="nota">il sito: va copiato in <code>public_html</code></span>
                         <ul>
-                            <li><code>index.php</code>, <code>annunci.php</code>, <code>annuncio.php</code>… <span class="nota">19 pagine (Controller); tutte allo stesso livello, così ogni link è relativo</span></li>
+                            <li><code>index.php</code>, <code>annunci.php</code>, <code>annuncio.php</code>… <span class="nota">20 pagine (Controller); tutte allo stesso livello, così ogni link è relativo</span></li>
                             <li class="cartella"><code>php/</code> <span class="nota">logica, non apribile dal browser (<code>.htaccess</code>)</span>
                                 <ul>
                                     <li><code>avvio.php</code> <span class="nota">incluso da ogni pagina: carica tutto il resto</span></li>

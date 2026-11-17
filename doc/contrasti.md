@@ -8,31 +8,34 @@ Calcolati con lo script `doc/strumenti/contrasti.js` (`node doc/strumenti/contra
 | --- | --- | --- | --- | --- |
 | testo / sfondo | testo normale | 15.06:1 | 16.10:1 | 4.5:1 |
 | testo / tenue | testo su fascia tenue | 13.86:1 | 14.85:1 | 4.5:1 |
-| testo / superficie | testo su card | 15.06:1 | 12.39:1 | 4.5:1 |
+| testo / superficie | testo su card | 15.06:1 | 14.20:1 | 4.5:1 |
 | testo / campo | testo nei campi | 14.27:1 | 11.73:1 | 4.5:1 |
 | testoTenue / sfondo | testo secondario | 6.39:1 | 9.51:1 | 4.5:1 |
 | testoTenue / tenue | testo secondario su fascia | 5.88:1 | 8.77:1 | 4.5:1 |
-| testoTenue / superficie | testo secondario su card | 6.39:1 | 7.32:1 | 4.5:1 |
+| testoTenue / superficie | testo secondario su card | 6.39:1 | 8.39:1 | 4.5:1 |
 | testoTenue / campo | segnaposto nei campi | 6.05:1 | 6.93:1 | 4.5:1 |
 | suPrimario / primario | pulsante primario | 8.38:1 | 9.81:1 | 4.5:1 |
 | suScuro / scuro | pulsante scuro | 15.06:1 | 16.10:1 | 4.5:1 |
 | suAccento / accento | evidenza "Pal" e numeri | 9.28:1 | 10.86:1 | 4.5:1 |
 | testo / primarioChiaro | testo su azzurro chiaro | 10.68:1 | 8.90:1 | 4.5:1 |
 | chipTesto / chip | etichette animali | 13.69:1 | 12.71:1 | 4.5:1 |
-| accentoTesto / superficie | stelle delle recensioni | 6.54:1 | 8.36:1 | 4.5:1 |
+| accentoTesto / superficie | stelle delle recensioni | 6.54:1 | 9.58:1 | 4.5:1 |
 | evidenza / sfondo | sopratitoli | 5.74:1 | 9.81:1 | 4.5:1 |
 | evidenza / tenue | sopratitoli su fascia | 5.28:1 | 9.05:1 | 4.5:1 |
 | suInvitoScuro / invitoScuro | riquadro invito scuro | 15.06:1 | 12.39:1 | 4.5:1 |
 | sopraInvito / invitoScuro | sopratitolo invito scuro | 9.28:1 | 8.36:1 | 4.5:1 |
-| link / sfondo | link | 15.06:1 | 16.10:1 | 4.5:1 |
-| linkHover / sfondo | link al passaggio | 5.74:1 | 9.81:1 | 4.5:1 |
-| visitato / sfondo | link visitati | 8.20:1 | 10.03:1 | 4.5:1 |
-| visitato / tenue | link visitati su fascia | 7.54:1 | 9.25:1 | 4.5:1 |
+| link / sfondo | link | 5.55:1 | 5.18:1 | 4.5:1 |
+| link / tenue | link su fascia | 5.10:1 | 4.78:1 | 4.5:1 |
+| link / superficie | link su card e riquadri | 5.55:1 | 4.57:1 | 4.5:1 |
+| visitato / sfondo | link visitati | 17.05:1 | 15.67:1 | 4.5:1 |
+| visitato / tenue | link visitati su fascia | 15.69:1 | 14.45:1 | 4.5:1 |
+| visitato / superficie | link visitati su card e riquadri | 17.05:1 | 13.82:1 | 4.5:1 |
+| visitato / link | link visitati contro non visitati | 3.08:1 | 3.02:1 | 3:1 |
 | errore / sfondo | messaggi di errore | 6.54:1 | 10.39:1 | 4.5:1 |
 | errore / erroreSfondo | riquadro errori | 5.72:1 | 9.02:1 | 4.5:1 |
-| errore / superficie | errori nei form | 6.54:1 | 7.99:1 | 4.5:1 |
+| errore / superficie | errori nei form | 6.54:1 | 9.16:1 | 4.5:1 |
 | successo / successoSfondo | messaggi di conferma | 5.74:1 | 8.62:1 | 4.5:1 |
-| successo / superficie | stato confermato | 6.52:1 | 8.18:1 | 4.5:1 |
+| successo / superficie | stato confermato | 6.52:1 | 9.37:1 | 4.5:1 |
 | bordoCampo / campo | bordo dei campi | 4.24:1 | 4.38:1 | 3:1 |
 | bordoCampo / sfondo | bordo dei campi su pagina | 4.48:1 | 6.02:1 | 3:1 |
 | focus / sfondo | indicatore di focus | 15.06:1 | 9.81:1 | 3:1 |
@@ -41,7 +44,7 @@ Coppie sotto soglia: 0
 
 Note:
 
-
+- Link: tutti i link nel contenuto hanno lo stesso aspetto (colore proprio e sottolineatura). I link non visitati e quelli visitati contrastano almeno 4,5:1 con ogni sfondo su cui compaiono e almeno 3:1 tra loro. Il link non visitato non arriva a 3:1 con il testo normale (2,72:1 nel chiaro, 3,11:1 nello scuro): non serve, perché è sempre sottolineato (slide 111 del corso). Con lo sfondo bianco non si possono avere insieme tutti e tre i rapporti, per questo i link visitati hanno un colore vicino a quello del testo: sono quelli già letti. I link del menu principale e quelli con aspetto da pulsante sono componenti di navigazione a parte.
 
 - L'indicatore di focus è un contorno di 3 px distanziato di 3 px dall'elemento: si trova sempre sullo sfondo della pagina, quindi il confronto rilevante è con lo sfondo.
 

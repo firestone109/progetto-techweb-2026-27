@@ -1,6 +1,8 @@
 -- Dati di prova di Home Pals. Importare dopo struttura.sql.
 -- Le date sono relative al giorno dell'import (CURDATE()), così la demo
--- mostra sempre inserzioni disponibili, assegnate e concluse.
+-- mostra sempre inserzioni disponibili, assegnate e concluse. Le inserzioni future
+-- partono da 205 giorni dopo l'import (circa 7 mesi): restano valide anche se il
+-- sito viene corretto molto dopo la consegna.
 --
 -- Credenziali (solo hash nel database, generati con password_hash):
 --   admin / admin        amministratore
@@ -34,15 +36,15 @@ INSERT INTO servizio (id, nome) VALUES
 (7, 'Vicino ai mezzi pubblici'), (8, 'Adatto a chi lavora da remoto');
 
 INSERT INTO annuncio (id, host_id, tipo_alloggio_id, titolo, citta, descrizione, data_inizio, data_fine, creato_il) VALUES
-(1, 2, 1, 'Bilocale luminoso con gatta in centro', 'Padova', 'Bilocale al terzo piano con ascensore, a dieci minuti a piedi dal Prato della Valle. Luna è una gatta tranquilla: mangia due volte al giorno e ama dormire sul davanzale.', CURDATE() + INTERVAL 20 DAY, CURDATE() + INTERVAL 27 DAY, NOW() - INTERVAL 5 DAY),
-(2, 3, 1, 'Appartamento con terrazzo alla Crocetta', 'Torino', 'Appartamento silenzioso con terrazzo abitabile. Rocky ha bisogno di due passeggiate al giorno, Mimì è indipendente ma cerca compagnia la sera.', CURDATE() + INTERVAL 10 DAY, CURDATE() + INTERVAL 17 DAY, NOW() - INTERVAL 8 DAY),
-(3, 9, 4, 'Villa con giardino sul lago', 'Bellagio', 'Villa con giardino recintato e vista sul lago. Bruno e Olga sono due cani anziani: passeggiate brevi e tanta calma. Serve l''auto per fare la spesa.', CURDATE() + INTERVAL 21 DAY, CURDATE() + INTERVAL 35 DAY, NOW() - INTERVAL 3 DAY),
-(4, 4, 1, 'Bilocale nel centro storico', 'Bologna', 'Bilocale a due passi da Santo Stefano, comodo per chi lavora da remoto. Pepe è un gatto curioso che ama giocare con le palline di carta.', CURDATE() + INTERVAL 27 DAY, CURDATE() + INTERVAL 31 DAY, NOW() - INTERVAL 2 DAY),
-(5, 6, 6, 'Masseria con cortile in campagna', 'Lecce', 'Masseria ristrutturata con un grande cortile. Ada e Zeus fanno la guardia, le galline vanno chiuse nel pollaio la sera. Le uova sono tue!', CURDATE() + INTERVAL 38 DAY, CURDATE() + INTERVAL 52 DAY, NOW() - INTERVAL 10 DAY),
-(6, 5, 3, 'Casa con giardino e un coniglio', 'Milano', 'Casa su due piani con giardino, vicino alla metropolitana. Nuvola vive in giardino in un recinto coperto e mangia fieno e verdura fresca.', CURDATE() + INTERVAL 45 DAY, CURDATE() + INTERVAL 52 DAY, NOW() - INTERVAL 1 DAY),
-(7, 7, 5, 'Baita in Lessinia con due cavalli', 'Bosco Chiesanuova', 'Baita in legno a 1100 metri, perfetta per chi ama la montagna. Stella e Fulmine vanno nutriti al mattino e alla sera; serve un minimo di esperienza con i cavalli.', CURDATE() + INTERVAL 60 DAY, CURDATE() + INTERVAL 74 DAY, NOW() - INTERVAL 12 DAY),
-(8, 8, 2, 'Monolocale con acquario tropicale', 'Firenze', 'Monolocale in Oltrarno con un acquario di pesci tropicali. Basta controllare la temperatura dell''acqua e dare il mangime una volta al giorno.', CURDATE() + INTERVAL 5 DAY, CURDATE() + INTERVAL 12 DAY, NOW() - INTERVAL 20 DAY),
-(9, 4, 1, 'Appartamento vicino ai Giardini Margherita', 'Bologna', 'Appartamento al primo piano con balcone. Pepe resta a casa con te, la pianta grande in salotto va annaffiata ogni tre giorni.', CURDATE() + INTERVAL 14 DAY, CURDATE() + INTERVAL 21 DAY, NOW() - INTERVAL 15 DAY),
+(1, 2, 1, 'Bilocale luminoso con gatta in centro', 'Padova', 'Bilocale al terzo piano con ascensore, a dieci minuti a piedi dal Prato della Valle. Luna è una gatta tranquilla: mangia due volte al giorno e ama dormire sul davanzale.', CURDATE() + INTERVAL 220 DAY, CURDATE() + INTERVAL 227 DAY, NOW() - INTERVAL 5 DAY),
+(2, 3, 1, 'Appartamento con terrazzo alla Crocetta', 'Torino', 'Appartamento silenzioso con terrazzo abitabile. Rocky ha bisogno di due passeggiate al giorno, Mimì è indipendente ma cerca compagnia la sera.', CURDATE() + INTERVAL 210 DAY, CURDATE() + INTERVAL 217 DAY, NOW() - INTERVAL 8 DAY),
+(3, 9, 4, 'Villa con giardino sul lago', 'Bellagio', 'Villa con giardino recintato e vista sul lago. Bruno e Olga sono due cani anziani: passeggiate brevi e tanta calma. Serve l''auto per fare la spesa.', CURDATE() + INTERVAL 221 DAY, CURDATE() + INTERVAL 235 DAY, NOW() - INTERVAL 3 DAY),
+(4, 4, 1, 'Bilocale nel centro storico', 'Bologna', 'Bilocale a due passi da Santo Stefano, comodo per chi lavora da remoto. Pepe è un gatto curioso che ama giocare con le palline di carta.', CURDATE() + INTERVAL 227 DAY, CURDATE() + INTERVAL 231 DAY, NOW() - INTERVAL 2 DAY),
+(5, 6, 6, 'Masseria con cortile in campagna', 'Lecce', 'Masseria ristrutturata con un grande cortile. Ada e Zeus fanno la guardia, le galline vanno chiuse nel pollaio la sera. Le uova sono tue!', CURDATE() + INTERVAL 238 DAY, CURDATE() + INTERVAL 252 DAY, NOW() - INTERVAL 10 DAY),
+(6, 5, 3, 'Casa con giardino e un coniglio', 'Milano', 'Casa su due piani con giardino, vicino alla metropolitana. Nuvola vive in giardino in un recinto coperto e mangia fieno e verdura fresca.', CURDATE() + INTERVAL 245 DAY, CURDATE() + INTERVAL 252 DAY, NOW() - INTERVAL 1 DAY),
+(7, 7, 5, 'Baita in Lessinia con due cavalli', 'Bosco Chiesanuova', 'Baita in legno a 1100 metri, perfetta per chi ama la montagna. Stella e Fulmine vanno nutriti al mattino e alla sera; serve un minimo di esperienza con i cavalli.', CURDATE() + INTERVAL 260 DAY, CURDATE() + INTERVAL 274 DAY, NOW() - INTERVAL 12 DAY),
+(8, 8, 2, 'Monolocale con acquario tropicale', 'Firenze', 'Monolocale in Oltrarno con un acquario di pesci tropicali. Basta controllare la temperatura dell''acqua e dare il mangime una volta al giorno.', CURDATE() + INTERVAL 205 DAY, CURDATE() + INTERVAL 212 DAY, NOW() - INTERVAL 20 DAY),
+(9, 4, 1, 'Appartamento vicino ai Giardini Margherita', 'Bologna', 'Appartamento al primo piano con balcone. Pepe resta a casa con te, la pianta grande in salotto va annaffiata ogni tre giorni.', CURDATE() + INTERVAL 214 DAY, CURDATE() + INTERVAL 221 DAY, NOW() - INTERVAL 15 DAY),
 (10, 2, 1, 'Bilocale con gatta per una settimana', 'Padova', 'Bilocale in centro con Luna, gatta di casa molto tranquilla.', CURDATE() - INTERVAL 40 DAY, CURDATE() - INTERVAL 33 DAY, NOW() - INTERVAL 70 DAY),
 (11, 3, 1, 'Appartamento a Torino con cane e gatto', 'Torino', 'Appartamento con terrazzo, Rocky e Mimì da accudire per una settimana.', CURDATE() - INTERVAL 25 DAY, CURDATE() - INTERVAL 18 DAY, NOW() - INTERVAL 60 DAY),
 (12, 8, 2, 'Monolocale in Oltrarno con acquario', 'Firenze', 'Monolocale con acquario da controllare ogni giorno.', CURDATE() - INTERVAL 15 DAY, CURDATE() - INTERVAL 8 DAY, NOW() - INTERVAL 45 DAY);
@@ -59,33 +61,34 @@ INSERT INTO annuncio_servizio (annuncio_id, servizio_id) VALUES
 (9, 2), (9, 5), (9, 7),
 (10, 2), (10, 7), (11, 2), (12, 2);
 
--- Foto segnaposto: sostituire i file in src/assets/upload/ con foto reali
--- e aggiornare il testo alternativo perché descriva la foto scelta.
+-- Foto da Wikimedia Commons con licenza aperta (CC0, pubblico dominio, CC BY, CC BY-SA),
+-- ritagliate e ridimensionate: autori e licenze nella pagina crediti.php.
+-- Se si cambia una foto, aggiornare anche il testo alternativo e la pagina dei crediti.
 INSERT INTO foto_annuncio (annuncio_id, file, alt, ordine) VALUES
-(1, 'casa-padova.jpg', 'Soggiorno luminoso con divano chiaro e una finestra sul cortile', 0),
-(2, 'casa-torino.jpg', 'Terrazzo con piante e tavolino, vista sui tetti', 0),
-(3, 'casa-bellagio.jpg', 'Villa con giardino in riva al lago', 0),
-(4, 'casa-bologna.jpg', 'Camera con letto matrimoniale e libreria', 0),
-(5, 'casa-lecce.jpg', 'Cortile in pietra della masseria con un ulivo', 0),
-(6, 'casa-milano.jpg', 'Giardino con prato e recinto del coniglio', 0),
-(7, 'casa-lessinia.jpg', 'Baita in legno circondata da prati', 0),
-(8, 'casa-firenze.jpg', 'Monolocale con acquario illuminato accanto al letto', 0),
-(9, 'casa-bologna-2.jpg', 'Balcone con piante affacciato su un viale alberato', 0),
-(10, 'casa-padova.jpg', 'Soggiorno luminoso con divano chiaro e una finestra sul cortile', 0),
-(11, 'casa-torino.jpg', 'Terrazzo con piante e tavolino, vista sui tetti', 0),
-(12, 'casa-firenze.jpg', 'Monolocale con acquario illuminato accanto al letto', 0);
+(1, 'casa-padova.jpg', 'Soggiorno con divano angolare grigio, tavolino basso e una grande finestra luminosa', 0),
+(2, 'casa-torino.jpg', 'Terrazzo pieno di piante in vaso con fiori rossi e arancioni', 0),
+(3, 'casa-bellagio.jpg', 'Giardino della villa con alberi dalle foglie colorate e un laghetto', 0),
+(4, 'casa-bologna.jpg', 'Camera con letto matrimoniale bianco, comodini e cassettiera', 0),
+(5, 'casa-lecce.jpg', 'Masseria in pietra con una torre, un prato e un ulivo in primo piano', 0),
+(6, 'casa-milano.jpg', 'Conigliera azzurra a due piani con un coniglio nella cuccia', 0),
+(7, 'casa-lessinia.jpg', 'Prati e colline verdi della Lessinia sotto un cielo azzurro', 0),
+(8, 'casa-firenze.jpg', 'Acquario con pesci colorati che nuotano tra le foglie di una pianta', 0),
+(9, 'casa-bologna-2.jpg', 'Balcone in legno con scaffali di fiori e piante in vaso', 0),
+(10, 'casa-padova-2.jpg', 'Cucina con tavolo e sedie in legno davanti a una finestra', 0),
+(11, 'casa-torino-2.jpg', 'Cane che riposa nella sua cuccia imbottita con un giocattolo', 0),
+(12, 'casa-firenze-2.jpg', 'Pesciolino rosa che nuota tra le piante scure dell''acquario', 0);
 
 INSERT INTO animale (id, proprietario_id, specie_id, nome, razza, eta, note, foto, foto_alt) VALUES
-(1, 2, 2, 'Luna', 'Europeo', 6, 'Mangia crocchette al mattino e alla sera. Le piace dormire sul davanzale e non ama i rumori forti.', 'animale-luna.jpg', 'Gatta grigia tigrata acciambellata su una coperta'),
-(2, 3, 1, 'Rocky', 'Meticcio', 4, 'Due passeggiate al giorno, tira un po'' al guinzaglio. Molto affettuoso con le persone.', 'animale-rocky.jpg', 'Cane meticcio marrone seduto su un prato'),
+(1, 2, 2, 'Luna', 'Europeo', 6, 'Mangia crocchette al mattino e alla sera. Le piace dormire sul davanzale e non ama i rumori forti.', 'animale-luna.jpg', 'Gatta grigia tigrata che dorme acciambellata su un cuscino'),
+(2, 3, 1, 'Rocky', 'Meticcio', 4, 'Due passeggiate al giorno, tira un po'' al guinzaglio. Molto affettuoso con le persone.', 'animale-rocky.jpg', 'Cane meticcio nero e marrone seduto su un prato'),
 (3, 3, 2, 'Mimì', NULL, 3, 'Indipendente, cerca coccole la sera.', NULL, NULL),
-(4, 9, 1, 'Bruno', 'Labrador', 12, 'Anziano, cammina piano. Prende una pastiglia al mattino con il cibo.', 'animale-bruno.jpg', 'Labrador color miele sdraiato in giardino'),
+(4, 9, 1, 'Bruno', 'Labrador', 12, 'Anziano, cammina piano. Prende una pastiglia al mattino con il cibo.', 'animale-bruno.jpg', 'Labrador color miele sdraiato sul prato con una palla arancione'),
 (5, 9, 1, 'Olga', 'Bassotto', 11, 'Abbaia al postino, poi si calma subito.', NULL, NULL),
-(6, 4, 2, 'Pepe', 'Certosino', 2, 'Gioca tantissimo, va tenuto lontano dalle piante del balcone.', 'animale-pepe.jpg', 'Gatto grigio certosino che gioca con una pallina'),
+(6, 4, 2, 'Pepe', 'Certosino', 2, 'Gioca tantissimo, va tenuto lontano dalle piante del balcone.', 'animale-pepe.jpg', 'Gatto certosino grigio con gli occhi color ambra'),
 (7, 6, 1, 'Ada', 'Pastore maremmano', 5, 'Cane da guardia, buona con chi conosce.', NULL, NULL),
 (8, 6, 1, 'Zeus', 'Meticcio', 7, 'Ama correre nel cortile.', NULL, NULL),
 (9, 6, 8, 'Le galline', NULL, NULL, 'Sei galline: vanno chiuse nel pollaio al tramonto.', NULL, NULL),
-(10, 5, 3, 'Nuvola', 'Ariete nano', 3, 'Fieno sempre disponibile e verdura fresca ogni sera.', 'animale-nuvola.jpg', 'Coniglio bianco con le orecchie pendenti sull''erba'),
+(10, 5, 3, 'Nuvola', 'Ariete nano', 3, 'Fieno sempre disponibile e verdura fresca ogni sera.', 'animale-nuvola.jpg', 'Coniglio bianco dalle orecchie pendenti vicino a un altro coniglio'),
 (11, 7, 7, 'Stella', 'Haflinger', 14, 'Cavalla tranquilla, fieno mattina e sera.', NULL, NULL),
 (12, 7, 7, 'Fulmine', 'Haflinger', 9, 'Più vivace di Stella, controllare l''abbeveratoio.', NULL, NULL),
 (13, 8, 5, 'Pesci tropicali', NULL, NULL, 'Acquario da 120 litri: mangime una volta al giorno, temperatura a 25 gradi.', NULL, NULL);

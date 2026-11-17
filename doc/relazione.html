@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="it" xml:lang="it">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Home Pals: relazione di progetto</title>
+    <!--
+        BOZZA della relazione per il corso di Tecnologie Web. Va messa in doc/.
+        Le parti evidenziate in giallo (classe "da-fare") vanno completate dal gruppo e poi tolte,
+        insieme al riquadro iniziale. I testi sono una proposta: riscriveteli con le vostre parole
+        dove volete, perché all'orale vi chiederanno di spiegarli.
+        Per il PDF: aprire il file in Edge o Chrome, Stampa, "Salva come PDF", formato A4,
+        margini predefiniti, "Grafica di sfondo" attiva.
+    -->
+    <style>
+        @font-face { font-family: "Nunito"; src: url("../src/assets/fonts/nunito.woff2") format("woff2"); font-weight: 200 1000; }
+        @font-face { font-family: "Fredoka"; src: url("../src/assets/fonts/fredoka.woff2") format("woff2"); font-weight: 300 700; }
+        @page { size: A4; margin: 18mm 18mm 18mm 18mm; }
+        :root {
+            --testo: #0F2A30; --tenue: #4B6369; --bordo: #CDEBF1; --fascia: #EAF8FB;
+            --primario: #5AD1E5; --link: #1B6F9A; --evidenza: #FFF3A6; --evidenza-bordo: #8A6D00;
+        }
+        * { box-sizing: border-box; }
+        html { background-color: #FFFFFF; color: var(--testo); }
+        body {
+            max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem;
+            font-family: "Nunito", "Segoe UI", Verdana, sans-serif; font-size: 10.5pt; line-height: 1.45;
+        }
+        h1, h2, h3 { font-family: "Fredoka", "Nunito", sans-serif; font-weight: 600; line-height: 1.2; }
+        h1 { margin: 0 0 0.3rem; font-size: 28pt; }
+        h2 { margin: 1.4rem 0 0.5rem; padding-bottom: 0.15rem; border-bottom: 2px solid var(--primario); font-size: 15pt; }
+        h3 { margin: 1rem 0 0.3rem; font-size: 12pt; }
+        p { margin: 0 0 0.55rem; }
+        ul, ol { margin: 0 0 0.6rem; padding-left: 1.2rem; }
+        li { margin-bottom: 0.2rem; }
+        a { color: var(--link); }
+        code { font-family: Consolas, "Courier New", monospace; font-size: 0.92em; }
+        .sottotitolo { margin-bottom: 1.4rem; font-size: 13pt; color: var(--tenue); }
+        .copertina-dati { display: grid; grid-template-columns: 11rem 1fr; gap: 0.5rem 1rem; margin: 0 0 1.2rem; }
+        .copertina-dati dt { font-weight: 800; }
+        .copertina-dati dd { margin: 0; }
+        table { width: 100%; margin: 0.3rem 0 0.8rem; border-collapse: collapse; font-size: 9.5pt; }
+        caption { margin-bottom: 0.25rem; font-weight: 800; text-align: left; }
+        th, td { padding: 0.28rem 0.4rem; border: 1px solid var(--bordo); text-align: left; vertical-align: top; }
+        thead th { background-color: var(--fascia); }
+        tbody th { font-weight: 700; }
+        .nascosto { position: absolute; left: -999em; width: 1px; overflow: hidden; white-space: nowrap; }
+        .nota { font-size: 9.5pt; color: var(--tenue); }
+        .indice ol { padding-left: 1.4rem; }
+        figure { margin: 0.6rem 0 1rem; }
+        figcaption { margin-top: 0.3rem; font-size: 9.5pt; color: var(--tenue); }
+        .schema { width: 100%; height: auto; }
+        .schema .tabella-db { fill: #FFFFFF; stroke: #1B6F9A; stroke-width: 1.5; }
+        .schema .testata-db { fill: #EAF8FB; stroke: #1B6F9A; stroke-width: 1.5; }
+        .schema text { font-family: "Nunito", "Segoe UI", sans-serif; font-size: 12px; fill: #0F2A30; }
+        .schema .nome-db { font-weight: 800; font-size: 13px; }
+        .schema .chiave { fill: #4B6369; font-size: 11px; }
+        .schema .legame { stroke: #0F2A30; stroke-width: 1.4; fill: none; marker-end: url(#freccia); }
+        .da-fare {
+            padding: 0 0.2em; border: 1px dashed var(--evidenza-bordo); border-radius: 3px;
+            background-color: var(--evidenza); color: var(--testo); font-weight: 700;
+            -webkit-print-color-adjust: exact; print-color-adjust: exact;
+        }
+        .avviso-compilazione {
+            margin: 0 0 1rem; padding: 0.5rem 0.7rem; border: 1px dashed var(--evidenza-bordo);
+            background-color: #FFFBE0; font-size: 9.5pt;
+            -webkit-print-color-adjust: exact; print-color-adjust: exact;
+        }
+        .nuova-pagina { break-before: page; }
+        table, figure, .copertina-dati { break-inside: avoid; }
+        h2, h3 { break-after: avoid; }
+        @media print {
+            body { max-width: none; padding: 0; }
+            a { color: var(--testo); text-decoration: none; }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <!-- ===================== PRIMA PAGINA ===================== -->
+        <p class="avviso-compilazione"><strong>Bozza.</strong> Completare le parti <mark class="da-fare">evidenziate così</mark>, rileggere tutto e riscrivere con parole vostre ciò che non vi convince; poi togliere l'evidenziazione e questo riquadro.</p>
+
+        <h1><span lang="en">Home Pals</span></h1>
+        <p class="sottotitolo">Relazione del progetto di Tecnologie Web, anno accademico 2026-2027.<br />Un sito di <span lang="en">house sitting</span> e <span lang="en">pet sitting</span> tra persone.</p>
+
+        <dl class="copertina-dati">
+            <dt>Indirizzo del sito</dt>
+            <dd><mark class="da-fare">http://tecweb.studenti.math.unipd.it/[login]/</mark></dd>
+            <dt>Referente del gruppo</dt>
+            <dd><mark class="da-fare">[nome e cognome]</mark>, <mark class="da-fare">[indirizzo email]</mark></dd>
+        </dl>
+
+        <table>
+            <caption>Account per la correzione</caption>
+            <thead>
+                <tr><th scope="col">Tipo di utente</th><th scope="col">Nome utente</th><th scope="col"><span lang="en">Password</span></th></tr>
+            </thead>
+            <tbody>
+                <tr><th scope="row">Amministratore</th><td><code>admin</code></td><td><code>admin</code></td></tr>
+                <tr><th scope="row">Utente semplice</th><td><code>user</code></td><td><code>user</code></td></tr>
+            </tbody>
+        </table>
+        <p class="nota">Altri sette utenti di prova (<code>marco</code>, <code>sara</code>, <code>ahmed</code>, <code>chiara</code>, <code>tommaso</code>, <code>mei</code>, <code>francoise</code>) hanno la <span lang="en">password</span> <code>homepals1</code>: servono per vedere prenotazioni e recensioni tra persone diverse.</p>
+
+        <table>
+            <caption>Componenti del gruppo</caption>
+            <thead>
+                <tr><th scope="col">Nome e cognome</th><th scope="col">Matricola</th></tr>
+            </thead>
+            <tbody>
+                <tr><th scope="row"><mark class="da-fare">[Nome e cognome di Francy]</mark></th><td><mark class="da-fare">[matricola]</mark></td></tr>
+                <tr><th scope="row"><mark class="da-fare">[Nome e cognome di Diana]</mark></th><td><mark class="da-fare">[matricola]</mark></td></tr>
+                <tr><th scope="row"><mark class="da-fare">[Nome e cognome di Giorgia]</mark></th><td><mark class="da-fare">[matricola]</mark></td></tr>
+                <tr><th scope="row"><mark class="da-fare">[Nome e cognome di Luca]</mark></th><td><mark class="da-fare">[matricola]</mark></td></tr>
+            </tbody>
+        </table>
+
+        <nav class="indice" aria-labelledby="titolo-indice">
+            <h2 id="titolo-indice">Indice</h2>
+            <ol>
+                <li><a href="#analisi">Analisi: obiettivi, utenti e ricerche</a></li>
+                <li><a href="#progettazione">Progettazione</a></li>
+                <li><a href="#realizzazione">Realizzazione</a></li>
+                <li><a href="#accessibilita">Accessibilità</a></li>
+                <li><a href="#seo">Azioni per il posizionamento nei motori di ricerca</a></li>
+                <li><a href="#test">Test</a></li>
+                <li><a href="#ruoli">Ruoli nel gruppo</a></li>
+                <li><a href="#installazione">Installazione</a></li>
+            </ol>
+        </nav>
+
+        <!-- ===================== 1. ANALISI ===================== -->
+        <section aria-labelledby="analisi">
+            <h2 id="analisi" class="nuova-pagina">1. Analisi: obiettivi, utenti e ricerche</h2>
+
+            <h3>L'idea</h3>
+            <p>Chi parte per una vacanza o per lavoro deve trovare qualcuno che dia da mangiare al gatto, porti fuori il cane, bagni le piante e tenga d'occhio la casa. Le pensioni per animali costano e stressano gli animali; chiedere ai vicini non sempre è possibile. Dall'altra parte ci sono persone che viaggiano spesso e cercano un alloggio gratuito, e che sono disposte a prendersi cura degli animali in cambio.</p>
+            <p><span lang="en">Home Pals</span> mette in contatto queste due persone. L'host pubblica un'inserzione con le foto della casa, il periodo e gli animali; il <span lang="en">pet sitter</span> invia una richiesta; l'host conferma; alla fine del soggiorno ciascuno recensisce l'altro. Le recensioni, visibili nei profili e divise per ruolo, sono ciò che costruisce la fiducia tra sconosciuti. Rispetto ai servizi esistenti, <span lang="en">Home Pals</span> non chiede abbonamenti e permette a ogni account di essere sia host sia <span lang="en">pet sitter</span>.</p>
+
+            <h3>A chi si rivolge</h3>
+            <table>
+                <caption class="nascosto">Classi di utenti, cosa cercano e cosa possono fare</caption>
+                <thead>
+                    <tr><th scope="col">Utente</th><th scope="col">Chi è e cosa cerca</th><th scope="col">Cosa può fare nel sito</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">Visitatore</th><td>Ha sentito parlare di <span lang="en">house sitting</span> e vuole capire come funziona e se ci sono case nella sua città, senza registrarsi.</td><td>Cerca e legge inserzioni, schede degli animali, profili e recensioni; legge le domande frequenti; si registra.</td></tr>
+                    <tr><th scope="row">Host</th><td>Persona tra i 30 e i 70 anni con casa e animali, che parte per giorni o settimane. Vuole una persona affidabile: legge le recensioni con attenzione. Spesso usa il telefono; tra gli host ci sono anche persone anziane, poco abituate al web.</td><td>Pubblica e modifica inserzioni con foto, crea le schede dei propri animali, conferma o rifiuta le richieste, recensisce il <span lang="en">pet sitter</span>.</td></tr>
+                    <tr><th scope="row"><span lang="en">Pet sitter</span></th><td>Studenti, lavoratori da remoto, pensionati e viaggiatori che amano gli animali e cercano un alloggio gratuito in una città precisa e in un periodo preciso.</td><td>Cerca per città, periodo, specie e tipo di alloggio; invia richieste; annulla una richiesta prima dell'inizio; recensisce l'host.</td></tr>
+                    <tr><th scope="row">Amministratore</th><td>Chi gestisce il sito.</td><td>Tutto ciò che fa un utente, più la moderazione: elimina account, inserzioni e recensioni non adatte.</td></tr>
+                </tbody>
+            </table>
+            <p>Abbiamo tenuto conto fin dall'inizio anche di come le persone accedono al sito: chi usa uno <span lang="en">screen reader</span>, chi ingrandisce il testo, chi ha difficoltà a distinguere i colori, chi usa solo la tastiera, chi naviga dal telefono con una connessione lenta. Le scelte che ne derivano sono nella sezione 4.</p>
+
+            <h3>Le ricerche a cui il sito risponde</h3>
+            <p>Abbiamo raccolto le ricerche che i nostri utenti farebbero, partendo dai suggerimenti automatici dei motori di ricerca e dalle domande che ci siamo fatti noi. <mark class="da-fare">[Verificare con i suggerimenti di Google e con Google Trends; se possibile riportare quali ricerche hanno più volume.]</mark></p>
+            <table>
+                <caption class="nascosto">Ricerche tipiche dei nostri utenti e pagine del sito che rispondono</caption>
+                <thead>
+                    <tr><th scope="col">Tipo di ricerca</th><th scope="col">Esempi</th><th scope="col">Pagina che risponde</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">Informativa</th><td>"come funziona il <span lang="en">house sitting</span>", "chi accudisce il gatto in vacanza", "<span lang="en">pet sitter</span> gratis", "a chi lascio il cane quando parto"</td><td>Come funziona (domande frequenti), <span lang="en">homepage</span></td></tr>
+                    <tr><th scope="row">Locale, per trovare una casa o una persona</th><td>"<span lang="en">house sitting</span> Bologna", "<span lang="en">pet sitter</span> a domicilio Padova", "casa da custodire Firenze"</td><td>Inserzioni filtrate per città; pagina della singola inserzione</td></tr>
+                    <tr><th scope="row">Per animale</th><td>"<span lang="en">pet sitting</span> coniglio", "chi accudisce i pesci in vacanza", "cavallo da accudire"</td><td>Scheda dell'animale; inserzioni filtrate per specie</td></tr>
+                    <tr><th scope="row">Di fiducia</th><td>"<span lang="en">Home Pals</span> recensioni", nome di un host</td><td>Profilo con le recensioni ricevute</td></tr>
+                    <tr><th scope="row">Di navigazione</th><td>"<span lang="en">Home Pals</span>"</td><td><span lang="en">Homepage</span></td></tr>
+                </tbody>
+            </table>
+            <p>Le ricerche locali sono quelle con più intenzione di agire: per questo le pagine delle inserzioni hanno città, tipo di alloggio e specie nel titolo e nelle parole chiave, e la ricerca usa indirizzi in GET che si possono salvare e indicizzare. Le azioni concrete sono descritte nella sezione 5.</p>
+        </section>
+
+        <!-- ===================== 2. PROGETTAZIONE ===================== -->
+        <section aria-labelledby="progettazione">
+            <h2 id="progettazione" class="nuova-pagina">2. Progettazione</h2>
+
+            <h3>Mappa del sito</h3>
+            <table>
+                <caption class="nascosto">Pagine del sito, a chi sono destinate e cosa contengono</caption>
+                <thead>
+                    <tr><th scope="col">Pagina</th><th scope="col">Per chi</th><th scope="col">Contenuto</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row"><code>index.php</code></th><td>Tutti</td><td>Presentazione, ricerca rapida, ultime inserzioni, come funziona in tre passi</td></tr>
+                    <tr><th scope="row"><code>annunci.php</code></th><td>Tutti</td><td>Ricerca per città, periodo, specie e tipo di alloggio; risultati in schede, 9 per pagina</td></tr>
+                    <tr><th scope="row"><code>annuncio.php</code></th><td>Tutti</td><td>Foto, periodo, dati della casa, servizi, animali, host con media dei voti, richiesta di prenotazione</td></tr>
+                    <tr><th scope="row"><code>animale.php</code></th><td>Tutti</td><td>Foto, specie, razza, età, abitudini e cure, proprietario, inserzioni in cui compare</td></tr>
+                    <tr><th scope="row"><code>profilo.php</code></th><td>Tutti</td><td>Presentazione, media dei voti come host e come <span lang="en">pet sitter</span>, recensioni divise per ruolo, inserzioni</td></tr>
+                    <tr><th scope="row"><code>come-funziona.php</code>, <code>accessibilita.php</code>, <code>crediti.php</code></th><td>Tutti</td><td>Domande frequenti, dichiarazione di accessibilità, autori e licenze delle foto</td></tr>
+                    <tr><th scope="row"><code>accedi.php</code>, <code>registrati.php</code></th><td>Visitatori</td><td>Accesso e registrazione</td></tr>
+                    <tr><th scope="row"><code>area-personale.php</code></th><td>Utenti</td><td>Le proprie inserzioni, i propri animali, le richieste ricevute e inviate, le recensioni da scrivere</td></tr>
+                    <tr><th scope="row"><code>annuncio-modifica.php</code>, <code>animale-modifica.php</code>, <code>profilo-modifica.php</code>, <code>recensione-modifica.php</code></th><td>Utenti</td><td>Moduli per creare e modificare inserzioni (con foto), animali, profilo e recensioni</td></tr>
+                    <tr><th scope="row"><code>elimina.php</code></th><td>Utenti</td><td>Pagina di conferma unica prima di ogni eliminazione</td></tr>
+                    <tr><th scope="row"><code>admin.php</code></th><td>Amministratore</td><td>Elenchi di utenti, inserzioni e recensioni con le azioni di moderazione</td></tr>
+                    <tr><th scope="row"><code>404.php</code></th><td>Tutti</td><td>Pagina non trovata, con codice HTTP 404 e collegamenti utili</td></tr>
+                </tbody>
+            </table>
+            <p>Le pagine <code>prenotazione.php</code> ed <code>esci.php</code> ricevono solo richieste POST e poi rimandano a un'altra pagina, quindi non hanno contenuto proprio.</p>
+
+            <h3>Organizzazione dei contenuti e navigazione</h3>
+            <ul>
+                <li><strong>Schemi organizzativi.</strong> Le inserzioni seguono uno schema esatto per luogo (città) e per tempo (periodo), più uno schema per argomento (specie degli animali, tipo di alloggio). L'ordine predefinito è cronologico per data di inizio: chi cerca vuole prima i soggiorni più vicini.</li>
+                <li><strong>Menu principale.</strong> Al massimo sei voci, uguali in tutte le pagine: <span lang="en">Home</span>, Inserzioni, Come funziona, poi Accedi e Registrati oppure Area personale ed Esci (e Amministrazione per l'amministratore). La voce della pagina corrente non è un link ed è evidenziata. Il pulsante del tema chiaro e scuro chiude il menu.</li>
+                <li><strong>Percorso di navigazione</strong> (<span lang="en">breadcrumb</span>) in ogni pagina tranne la <span lang="en">homepage</span>, per sapere sempre dove ci si trova.</li>
+                <li><strong>Collegamenti tra i contenuti</strong>: dall'inserzione all'host e ai suoi animali, dall'animale alle inserzioni in cui compare, dal profilo alle sue inserzioni. Chi arriva da un motore di ricerca su una pagina interna trova subito dove andare.</li>
+                <li><strong>Convenzioni.</strong> Logo in alto a sinistra che riporta alla <span lang="en">homepage</span>, menu in alto, link sottolineati, piè di pagina con i collegamenti di servizio: sono le convenzioni esterne che gli utenti già conoscono. Internamente, ogni azione distruttiva passa dalla stessa pagina di conferma e ogni salvataggio termina con un messaggio di esito.</li>
+            </ul>
+
+            <h3>Flussi e regole</h3>
+            <ol>
+                <li><strong>Inserzione.</strong> L'host indica titolo, città, tipo di alloggio, descrizione, servizi, periodo (che inizia da oggi in poi e dura al massimo un anno), almeno una foto con il suo testo alternativo e, se vuole, gli animali scelti tra i propri.</li>
+                <li><strong>Richiesta.</strong> Il <span lang="en">pet sitter</span> chiede l'intero periodo con un messaggio. Non si può chiedere la propria inserzione, né chiederne una due volte, né una già assegnata o già iniziata.</li>
+                <li><strong>Conferma.</strong> Quando l'host conferma una richiesta, le altre in attesa vengono rifiutate nella stessa operazione. Il <span lang="en">pet sitter</span> può annullare prima dell'inizio. Un'inserzione con una prenotazione confermata non cambia più date e l'host non la può eliminare, per non cancellare le recensioni dell'altra persona.</li>
+                <li><strong>Recensione.</strong> Finito il soggiorno, host e <span lang="en">pet sitter</span> scrivono ciascuno una recensione (voto da 1 a 5 e testo), che possono poi modificare o eliminare.</li>
+            </ol>
+            <p>Lo stato di un'inserzione (disponibile, assegnata, conclusa) non è salvato ma calcolato da date e prenotazioni: così non può mai essere in contraddizione con i dati.</p>
+
+            <h3>Base di dati</h3>
+            <p>Il database (MariaDB, motore InnoDB, codifica <code>utf8mb4</code>) ha 11 tabelle in terza forma normale.</p>
+            <figure>
+                <svg class="schema" viewBox="0 0 800 400" role="img" aria-labelledby="schema-titolo schema-descr" xmlns="http://www.w3.org/2000/svg">
+                    <title id="schema-titolo">Schema logico del database</title>
+                    <desc id="schema-descr">Undici tabelle collegate da chiavi esterne. Annuncio, animale e prenotazione si riferiscono a utente. Annuncio si riferisce anche a tipo di alloggio; animale a specie. Prenotazione si riferisce ad annuncio; recensione a prenotazione. Le tabelle annuncio_servizio e annuncio_animale collegano gli annunci a servizi e animali; foto_annuncio collega le foto agli annunci.</desc>
+                    <defs>
+                        <marker id="freccia" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                            <path d="M0,0 L10,5 L0,10 z" fill="#0F2A30" />
+                        </marker>
+                    </defs>
+                    <!-- riga 1 -->
+                    <g><rect class="tabella-db" x="20" y="20" width="160" height="68" rx="6" /><rect class="testata-db" x="20" y="20" width="160" height="26" rx="6" /><text class="nome-db" x="30" y="38">recensione</text><text x="30" y="62">id <tspan class="chiave">PK</tspan></text><text x="30" y="79">prenotazione_id <tspan class="chiave">FK</tspan></text></g>
+                    <g><rect class="tabella-db" x="220" y="20" width="160" height="85" rx="6" /><rect class="testata-db" x="220" y="20" width="160" height="26" rx="6" /><text class="nome-db" x="230" y="38">prenotazione</text><text x="230" y="62">id <tspan class="chiave">PK</tspan></text><text x="230" y="79">annuncio_id <tspan class="chiave">FK</tspan></text><text x="230" y="96">ospite_id <tspan class="chiave">FK</tspan></text></g>
+                    <g><rect class="tabella-db" x="420" y="20" width="160" height="51" rx="6" /><rect class="testata-db" x="420" y="20" width="160" height="26" rx="6" /><text class="nome-db" x="430" y="38">utente</text><text x="430" y="62">id <tspan class="chiave">PK</tspan></text></g>
+                    <g><rect class="tabella-db" x="620" y="20" width="160" height="51" rx="6" /><rect class="testata-db" x="620" y="20" width="160" height="26" rx="6" /><text class="nome-db" x="630" y="38">specie</text><text x="630" y="62">id <tspan class="chiave">PK</tspan></text></g>
+                    <!-- riga 2 -->
+                    <g><rect class="tabella-db" x="20" y="160" width="160" height="51" rx="6" /><rect class="testata-db" x="20" y="160" width="160" height="26" rx="6" /><text class="nome-db" x="30" y="178">servizio</text><text x="30" y="202">id <tspan class="chiave">PK</tspan></text></g>
+                    <g><rect class="tabella-db" x="220" y="160" width="160" height="85" rx="6" /><rect class="testata-db" x="220" y="160" width="160" height="26" rx="6" /><text class="nome-db" x="230" y="178">annuncio</text><text x="230" y="202">id <tspan class="chiave">PK</tspan></text><text x="230" y="219">host_id <tspan class="chiave">FK</tspan></text><text x="230" y="236">tipo_alloggio_id <tspan class="chiave">FK</tspan></text></g>
+                    <g><rect class="tabella-db" x="420" y="160" width="160" height="68" rx="6" /><rect class="testata-db" x="420" y="160" width="160" height="26" rx="6" /><text class="nome-db" x="430" y="178">annuncio_animale</text><text x="430" y="202">annuncio_id <tspan class="chiave">PK, FK</tspan></text><text x="430" y="219">animale_id <tspan class="chiave">PK, FK</tspan></text></g>
+                    <g><rect class="tabella-db" x="620" y="160" width="160" height="85" rx="6" /><rect class="testata-db" x="620" y="160" width="160" height="26" rx="6" /><text class="nome-db" x="630" y="178">animale</text><text x="630" y="202">id <tspan class="chiave">PK</tspan></text><text x="630" y="219">proprietario_id <tspan class="chiave">FK</tspan></text><text x="630" y="236">specie_id <tspan class="chiave">FK</tspan></text></g>
+                    <!-- riga 3 -->
+                    <g><rect class="tabella-db" x="20" y="300" width="160" height="68" rx="6" /><rect class="testata-db" x="20" y="300" width="160" height="26" rx="6" /><text class="nome-db" x="30" y="318">annuncio_servizio</text><text x="30" y="342">annuncio_id <tspan class="chiave">PK, FK</tspan></text><text x="30" y="359">servizio_id <tspan class="chiave">PK, FK</tspan></text></g>
+                    <g><rect class="tabella-db" x="220" y="300" width="160" height="51" rx="6" /><rect class="testata-db" x="220" y="300" width="160" height="26" rx="6" /><text class="nome-db" x="230" y="318">tipo_alloggio</text><text x="230" y="342">id <tspan class="chiave">PK</tspan></text></g>
+                    <g><rect class="tabella-db" x="420" y="300" width="160" height="68" rx="6" /><rect class="testata-db" x="420" y="300" width="160" height="26" rx="6" /><text class="nome-db" x="430" y="318">foto_annuncio</text><text x="430" y="342">id <tspan class="chiave">PK</tspan></text><text x="430" y="359">annuncio_id <tspan class="chiave">FK</tspan></text></g>
+                    <!-- legami: la freccia va dalla chiave esterna alla tabella a cui si riferisce -->
+                    <line class="legame" x1="180" y1="54" x2="219" y2="54" />
+                    <line class="legame" x1="380" y1="45" x2="419" y2="45" />
+                    <line class="legame" x1="300" y1="160" x2="300" y2="106" />
+                    <line class="legame" x1="360" y1="160" x2="440" y2="72" />
+                    <line class="legame" x1="300" y1="245" x2="300" y2="299" />
+                    <line class="legame" x1="420" y1="195" x2="381" y2="195" />
+                    <line class="legame" x1="580" y1="195" x2="619" y2="195" />
+                    <line class="legame" x1="640" y1="160" x2="560" y2="72" />
+                    <line class="legame" x1="700" y1="160" x2="700" y2="72" />
+                    <line class="legame" x1="160" y1="300" x2="240" y2="246" />
+                    <line class="legame" x1="100" y1="300" x2="100" y2="212" />
+                    <line class="legame" x1="440" y1="300" x2="360" y2="246" />
+                </svg>
+                <figcaption>Schema logico: ogni freccia parte da una chiave esterna (FK) e arriva alla tabella a cui si riferisce. Sono indicate solo le chiavi; gli attributi sono nell'elenco che segue.</figcaption>
+            </figure>
+            <ul>
+                <li><code>utente</code>(<u>id</u>, username, email, password_hash, nome, citta, bio, foto, ruolo, creato_il); username ed email unici.</li>
+                <li><code>tipo_alloggio</code>, <code>specie</code>, <code>servizio</code>(<u>id</u>, nome): tabelle di riferimento che alimentano i filtri della ricerca.</li>
+                <li><code>annuncio</code>(<u>id</u>, host_id, tipo_alloggio_id, titolo, citta, descrizione, data_inizio, data_fine, creato_il, modificato_il), con il vincolo data_fine ≥ data_inizio.</li>
+                <li><code>foto_annuncio</code>(<u>id</u>, annuncio_id, file, alt, ordine): il testo alternativo è obbligatorio e lo scrive chi carica la foto.</li>
+                <li><code>animale</code>(<u>id</u>, proprietario_id, specie_id, nome, razza, eta, note, foto, foto_alt).</li>
+                <li><code>annuncio_servizio</code>, <code>annuncio_animale</code>: relazioni molti a molti.</li>
+                <li><code>prenotazione</code>(<u>id</u>, annuncio_id, ospite_id, messaggio, stato, creata_il); una sola richiesta per persona e inserzione.</li>
+                <li><code>recensione</code>(<u>id</u>, prenotazione_id, autore_ruolo, voto, testo, creata_il, modificata_il); una per ruolo e prenotazione, voto tra 1 e 5.</li>
+            </ul>
+            <p>Due scelte servono a evitare ridondanza. Gli animali appartengono al proprietario e si collegano alle inserzioni con <code>annuncio_animale</code>, quindi non si ricopiano a ogni inserzione. Autore e destinatario di una recensione si ricavano da prenotazione, inserzione e <code>autore_ruolo</code>: salvarli sarebbe stata una dipendenza transitiva. Le chiavi esterne usano <code>ON DELETE CASCADE</code> dove un dato non ha senso da solo, per esempio le foto di un'inserzione eliminata.</p>
+        </section>
+
+        <!-- ===================== 3. REALIZZAZIONE ===================== -->
+        <section aria-labelledby="realizzazione">
+            <h2 id="realizzazione" class="nuova-pagina">3. Realizzazione</h2>
+
+            <h3>Struttura del codice</h3>
+            <p>Abbiamo separato i tre livelli in modo che ogni file abbia un solo compito:</p>
+            <table>
+                <caption class="nascosto">Livelli dell'applicazione, file e compiti</caption>
+                <thead>
+                    <tr><th scope="col">Livello</th><th scope="col">Dove</th><th scope="col">Cosa fa</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">Dati</th><td><code>src/php/</code>: <code>utenti.php</code>, <code>annunci.php</code>, <code>animali.php</code>, <code>prenotazioni.php</code>, <code>recensioni.php</code></td><td>Query con <span lang="en">prepared statement</span> e regole del dominio. Non stampano nulla.</td></tr>
+                    <tr><th scope="row">Presentazione</th><td><code>src/html/</code> e <code>src/php/template.php</code>, <code>viste.php</code></td><td>HTML puro con segnaposto <code>{{chiave}}</code>, riempiti da PHP con l'<span lang="en">escape</span> già applicato. Circa 70 piccoli componenti (schede, righe di tabella, voci di menu).</td></tr>
+                    <tr><th scope="row">Controllo</th><td>Una pagina PHP per indirizzo, in <code>src/</code></td><td>Legge e valida i dati ricevuti, controlla accesso e permessi, chiama il livello dei dati e sceglie cosa mostrare o dove rimandare.</td></tr>
+                </tbody>
+            </table>
+            <p>Abbiamo scelto una pagina PHP per ogni indirizzo, invece di un unico punto d'ingresso con un <span lang="en">router</span>: gli indirizzi restano leggibili (<code>annuncio.php?id=3</code>), non serve la riscrittura degli URL, che sul server potrebbe non essere attiva, e tutti i link sono relativi. Non abbiamo usato <span lang="en">framework</span> né librerie esterne.</p>
+
+            <h3>HTML</h3>
+            <ul>
+                <li>HTML5 con sintassi XML: elementi vuoti chiusi, attributi sempre con valore, <code>&amp;amp;</code> negli indirizzi.</li>
+                <li>Struttura semantica: <code>header</code>, <code>nav</code>, <code>main</code>, <code>footer</code>; un solo <code>h1</code> per pagina e titoli in ordine; inserzioni come <code>article</code> dentro un elenco; dati delle inserzioni in liste di definizioni (<code>dl</code>); date in <code>time</code> con l'attributo <code>datetime</code>.</li>
+                <li>Tabelle solo per dati tabellari (area personale e amministrazione), con didascalia, intestazioni e descrizione.</li>
+            </ul>
+
+            <h3>CSS</h3>
+            <ul>
+                <li><strong><span lang="en">Mobile first</span></strong>: lo stile di base è per i telefoni; due <span lang="en">media query</span> in <code>em</code> (40em e 64em) aggiungono le colonne per tablet e computer. <span lang="en">Grid</span> per lo scheletro e per le griglie di schede, <span lang="en">Flexbox</span> per menu, righe dei moduli e piè di pagina.</li>
+                <li><strong>Palette facile da cambiare</strong>: tutti i colori sono variabili CSS all'inizio di <code>style.css</code>. Lo script <code>doc/strumenti/contrasti.js</code> ricalcola il contrasto di ogni coppia dopo una modifica.</li>
+                <li><strong>Tema chiaro e scuro</strong>: segue l'impostazione del sistema; un pulsante nel menu permette di cambiarlo e la scelta viene ricordata.</li>
+                <li><strong>Tabelle responsive</strong>: sotto i 48em ogni riga diventa una scheda, con le etichette delle colonne prese da <code>data-title</code>.</li>
+                <li><strong>Stampa</strong>: un foglio di stile apposito toglie menu e moduli, usa testo scuro su bianco e scrive l'indirizzo dopo i link.</li>
+                <li>Unità relative, righe di testo di al massimo 40em, interlinea 1,5; animazioni brevi e solo se l'utente non ha chiesto di ridurre il movimento.</li>
+            </ul>
+
+            <h3>JavaScript</h3>
+            <p>Un solo file, <code>script.js</code>, che migliora il sito senza esserne indispensabile: senza JavaScript tutto funziona comunque.</p>
+            <ul>
+                <li>Menu a scomparsa sugli schermi piccoli, con un pulsante che dichiara se il menu è aperto e il tasto Esc per chiuderlo. Senza JavaScript il menu resta sempre visibile.</li>
+                <li>Validazione dei moduli all'invio e all'uscita da ogni campo, con gli stessi messaggi del server, mostrati accanto al campo e in un riepilogo con i link ai campi da correggere.</li>
+                <li>Contatore dei caratteri nelle aree di testo, letto dagli <span lang="en">screen reader</span> senza interrompere; pulsante per mostrare la <span lang="en">password</span>; data di fine che non può precedere la data di inizio.</li>
+                <li>Codice in <code>"use strict"</code>, solo <code>addEventListener</code> e <code>classList</code>: nessun attributo <code>onclick</code> o <code>style</code> nel markup.</li>
+            </ul>
+
+            <h3>PHP, validazione e sicurezza</h3>
+            <ul>
+                <li><strong>Operazioni sui dati</strong>: inserzioni con foto, schede degli animali, profilo, prenotazioni e recensioni si creano, modificano ed eliminano; l'amministratore elimina contenuti di chiunque. Ci sono molti campi di testo libero: descrizione dell'inserzione, note sull'animale, presentazione, messaggio di richiesta, testo della recensione.</li>
+                <li><strong>Validazione doppia</strong>: le stesse regole (lunghezze, espressioni regolari, date) sono scritte in <code>validazione.php</code> e in <code>script.js</code>. Il server non si fida mai del browser: se i dati sono sbagliati la pagina torna con i valori già inseriti e gli errori accanto ai campi.</li>
+                <li><strong>Sicurezza</strong>: <span lang="en">prepared statement</span> in ogni query; <span lang="en">escape</span> di ogni valore stampato; <span lang="en">password</span> salvate solo come <span lang="en">hash</span>; nuovo identificativo di sessione a ogni accesso; un <span lang="en">token</span> contro le richieste contraffatte (CSRF) in ogni modulo che modifica dati; permessi controllati sul server (si modifica solo ciò che è proprio).</li>
+                <li><strong>Foto</strong>: solo JPEG, PNG e WebP, controllati leggendo il contenuto del file e non l'estensione, al massimo 2 MB, salvati con un nome casuale.</li>
+                <li>Dopo ogni salvataggio la pagina rimanda a un'altra pagina (schema <span lang="en">Post/Redirect/Get</span>), così ricaricando non si invia due volte lo stesso modulo.</li>
+                <li>File <code>.htaccess</code> nelle cartelle <code>php/</code> e <code>html/</code> impediscono di aprire dal browser codice e <span lang="en">template</span>.</li>
+            </ul>
+
+            <h3>Immagini e contenuti</h3>
+            <p>I testi sono scritti dal gruppo. Le 18 foto dei dati di prova vengono da <span lang="en">Wikimedia Commons</span>, in pubblico dominio o con licenza CC BY o CC BY-SA, ritagliate e ridimensionate; la pagina Crediti delle immagini riporta autore, titolo originale e licenza di ciascuna. I caratteri Nunito e Fredoka hanno licenza <span lang="en">SIL Open Font License</span> e sono ospitati sul nostro server. Logo: <mark class="da-fare">[chi l'ha realizzato e con quale licenza]</mark>.</p>
+        </section>
+
+        <!-- ===================== 4. ACCESSIBILITÀ ===================== -->
+        <section aria-labelledby="accessibilita">
+            <h2 id="accessibilita" class="nuova-pagina">4. Accessibilità</h2>
+            <p>Obiettivo: livello AA delle WCAG 2.2, che comprende tutti i criteri AA della versione 2.1. Il sito ha anche una dichiarazione di accessibilità con un canale per segnalare problemi.</p>
+
+            <h3>Percepibile</h3>
+            <ul>
+                <li>Ogni foto ha un testo alternativo che descrive ciò che mostra, mai ripetuto nella stessa pagina; chi carica una foto deve scriverlo. Le icone decorative sono nel CSS.</li>
+                <li>Contrasto di almeno 4,5:1 per tutti i testi e di almeno 3:1 per bordi dei campi e indicatore del <span lang="en">focus</span>, in entrambi i temi (34 coppie verificate, elenco in <code>doc/contrasti.md</code>).</li>
+                <li>Link del contenuto sempre sottolineati. I link visitati hanno un colore diverso, con contrasto di almeno 4,5:1 sullo sfondo e di almeno 3:1 rispetto ai link non visitati.</li>
+                <li>Il colore non è mai l'unica informazione: stati, voti ed errori sono scritti anche a parole.</li>
+                <li>Tabelle con didascalia, intestazioni con <code>scope</code> e un paragrafo di descrizione collegato con <code>aria-describedby</code>.</li>
+                <li>A 320 px di larghezza non c'è scorrimento orizzontale, anche con interlinea e spaziature aumentate come chiede il criterio 1.4.12.</li>
+                <li>Lingua della pagina dichiarata e parole inglesi marcate con <code>lang="en"</code>, perché la sintesi vocale le pronunci correttamente.</li>
+            </ul>
+            <h3>Utilizzabile</h3>
+            <ul>
+                <li>Tutto si usa da tastiera. Il primo elemento raggiungibile è il link "Salta al contenuto", che compare quando riceve il <span lang="en">focus</span>.</li>
+                <li>Indicatore del <span lang="en">focus</span> evidente (contorno di 3 px), visibile anche con il contrasto elevato di Windows; nessun <code>tabindex</code> positivo.</li>
+                <li>Titolo della pagina unico e descrittivo; link che dicono dove portano (il titolo dell'inserzione, mai "clicca qui"); pulsanti uguali con nomi accessibili diversi (per esempio "Elimina l'inserzione Bilocale luminoso").</li>
+                <li>Bersagli di tocco ampi; animazioni solo se l'utente non ha chiesto di ridurre il movimento.</li>
+            </ul>
+            <h3>Comprensibile</h3>
+            <ul>
+                <li>Ogni campo ha un'etichetta; i requisiti (per esempio della <span lang="en">password</span>) sono scritti prima del campo; i campi obbligatori sono indicati a parole.</li>
+                <li>Gli errori compaiono accanto al campo e in un riepilogo all'inizio del modulo, che riceve il <span lang="en">focus</span>; il titolo della pagina indica che ci sono errori.</li>
+                <li>Ogni eliminazione chiede conferma su una pagina dedicata che dice cosa verrà eliminato.</li>
+                <li>Nessun CAPTCHA: nella registrazione c'è un campo trappola nascosto contro i <span lang="en">bot</span>, che non chiede nulla alle persone.</li>
+            </ul>
+            <h3>Robusto</h3>
+            <ul>
+                <li>Codice valido; elementi nativi (<code>input type="submit"</code>, <code>button</code>, <code>label</code>, <code>fieldset</code> e <code>legend</code>); ARIA solo dove l'HTML non basta (<code>aria-expanded</code>, <code>aria-describedby</code>, <code>aria-invalid</code>, <code>aria-live</code>).</li>
+                <li>Il testo destinato solo agli <span lang="en">screen reader</span> è spostato fuori dallo schermo con <code>position: absolute; left: -999em</code>, la tecnica vista a lezione.</li>
+            </ul>
+        </section>
+
+        <!-- ===================== 5. SEO ===================== -->
+        <section aria-labelledby="seo">
+            <h2 id="seo">5. Azioni per il posizionamento nei motori di ricerca</h2>
+            <ul>
+                <li><strong>Titoli delle pagine unici e generati dai dati</strong>, con le parole importanti all'inizio e il nome del sito alla fine. Esempio: "Bilocale luminoso con gatta in centro a Padova | <span lang="en">Home Pals</span>". Restano sotto i 55 caratteri più il nome del sito, così non vengono tagliati nei risultati.</li>
+                <li><strong>Descrizione</strong> (<code>meta description</code>) diversa per ogni pagina, sotto i 145 caratteri: per inserzioni e animali è un estratto del loro testo.</li>
+                <li><strong>Parole chiave</strong> specifiche per ogni pagina, con "<span lang="en">Home Pals</span>" sempre per prima; nelle inserzioni compaiono città, tipo di alloggio e specie, cioè le parole delle ricerche locali della sezione 1.</li>
+                <li><strong>Titoli e struttura</strong>: un <code>h1</code> per pagina che contiene le parole chiave principali, sezioni in <code>h2</code>, HTML semantico e valido.</li>
+                <li><strong>Pagine non da indicizzare</strong>: accesso, registrazione, area personale, moduli e amministrazione hanno <code>noindex, nofollow</code>, per non disperdere il posizionamento su pagine senza contenuto utile.</li>
+                <li><strong>Indirizzi leggibili e ricerca in GET</strong>: una ricerca per città ha un indirizzo proprio, che si può salvare e indicizzare. La pagina inesistente risponde con il vero codice 404.</li>
+                <li><strong>Collegamenti interni</strong> tra inserzioni, animali e profili, e percorso di navigazione in ogni pagina.</li>
+                <li><strong>Contenuto informativo</strong>: la pagina Come funziona risponde con domande e risposte alle ricerche informative ("chi accudisce il gatto in vacanza").</li>
+                <li><strong>Velocità e telefono</strong>: un solo file CSS e un solo file JavaScript, foto ridimensionate (circa 960 × 720 px) con dimensioni dichiarate e caricamento differito, sito pensato prima per il telefono.</li>
+                <li><strong>Testi alternativi descrittivi</strong>, utili anche alla ricerca per immagini.</li>
+            </ul>
+            <p><strong>Cosa non abbiamo fatto, e perché.</strong> Mappa del sito XML, indirizzo canonico e metadati Open Graph richiedono indirizzi assoluti, mentre le specifiche chiedono link relativi per poter installare il sito in qualunque cartella. Abbiamo quindi preferito non inserirli.</p>
+            <p><mark class="da-fare">[Facoltativo: dopo la pubblicazione, riportare come il sito appare cercando "Home Pals" e qualche ricerca locale.]</mark></p>
+        </section>
+
+        <!-- ===================== 6. TEST ===================== -->
+        <section aria-labelledby="test">
+            <h2 id="test" class="nuova-pagina">6. Test</h2>
+            <h3>Test eseguiti</h3>
+            <table>
+                <caption class="nascosto">Test eseguiti con strumento e esito</caption>
+                <thead>
+                    <tr><th scope="col">Test</th><th scope="col">Strumento e modalità</th><th scope="col">Esito</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">Validità dell'HTML</th><td>W3C Nu Validator 26.11.9 su 51 pagine salvate in tutti gli stati: visitatore, utente, amministratore, moduli con errori, messaggi di conferma, pagine 403 e 404</td><td>0 errori, 0 avvisi</td></tr>
+                    <tr><th scope="row">Validità del CSS</th><td>W3C Nu Validator in modalità CSS su <code>style.css</code> e <code>print.css</code></td><td>0 errori</td></tr>
+                    <tr><th scope="row">Sintassi XML e struttura</th><td>Script <code>doc/strumenti/controlla-xml.php</code> sulle 51 pagine</td><td>Tutte ben formate, un solo <code>h1</code>, nessun id duplicato</td></tr>
+                    <tr><th scope="row">Testi alternativi</th><td>Controllo automatico delle 96 immagini delle 51 pagine e lettura dei testi</td><td>Nessuno mancante, vuoto o ripetuto nella stessa pagina</td></tr>
+                    <tr><th scope="row">Contrasto</th><td>Script <code>doc/strumenti/contrasti.js</code> su 34 coppie, nei due temi</td><td>Tutte sopra soglia</td></tr>
+                    <tr><th scope="row">Riflusso e spaziatura del testo</th><td>18 pagine a 320, 768 e 1280 px, con e senza le spaziature del criterio 1.4.12</td><td>Nessuno scorrimento orizzontale</td></tr>
+                    <tr><th scope="row">Senza CSS, senza JavaScript, in scala di grigi</th><td>Nel browser</td><td>Contenuto in ordine logico; moduli validati dal server; informazioni comprensibili senza colore</td></tr>
+                    <tr><th scope="row">Validazione dei moduli</th><td>Stessi dati errati inviati con e senza JavaScript</td><td>Stessi messaggi</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Test da completare</h3>
+            <table>
+                <caption class="nascosto">Test da completare a cura del gruppo, con l'esito</caption>
+                <thead>
+                    <tr><th scope="col">Test</th><th scope="col">Configurazione</th><th scope="col">Esito</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row"><span lang="en">Screen reader</span></th><td>NVDA <mark class="da-fare">[versione, browser]</mark>; VoiceOver su iPhone o TalkBack <mark class="da-fare">[modello]</mark></td><td><mark class="da-fare">[esito]</mark></td></tr>
+                    <tr><th scope="row">Solo tastiera, percorso completo</th><td>Tab, Maiusc+Tab, Invio, Spazio, Esc</td><td><mark class="da-fare">[esito]</mark></td></tr>
+                    <tr><th scope="row">Browser</th><td>Firefox, Chrome, Edge <mark class="da-fare">[versioni]</mark>; Safari su iPhone o Mac</td><td><mark class="da-fare">[differenze trovate]</mark></td></tr>
+                    <tr><th scope="row">Dispositivi</th><td><mark class="da-fare">[modelli di telefono e tablet]</mark></td><td><mark class="da-fare">[esito]</mark></td></tr>
+                    <tr><th scope="row">Ingrandimento al 200%</th><td>Zoom del browser</td><td><mark class="da-fare">[esito]</mark></td></tr>
+                    <tr><th scope="row">Daltonismo</th><td>Color Oracle</td><td><mark class="da-fare">[esito]</mark></td></tr>
+                    <tr><th scope="row">Contrasto elevato</th><td>Temi a contrasto elevato di Windows</td><td><mark class="da-fare">[esito]</mark></td></tr>
+                    <tr><th scope="row">Strumenti automatici</th><td>WAVE e Lighthouse (categorie Accessibilità e SEO)</td><td><mark class="da-fare">[punteggi ed eventuali segnalazioni]</mark></td></tr>
+                    <tr><th scope="row">Funzioni e permessi</th><td>Ogni operazione di creazione, modifica ed eliminazione; tentativi di modificare dati altrui cambiando l'id nell'indirizzo; id inesistenti</td><td><mark class="da-fare">[esito]</mark></td></tr>
+                    <tr><th scope="row">Server tecweb</th><td>Caricamento di una foto, pagine 403 e 404, accesso da più computer</td><td><mark class="da-fare">[esito]</mark></td></tr>
+                </tbody>
+            </table>
+
+            <h3>Problemi trovati e corretti</h3>
+            <ul>
+                <li>Link visitati e non visitati troppo simili (1,84:1): colori cambiati per superare 3:1 e sottolineatura estesa a tutti i link del contenuto.</li>
+                <li>Con la spaziatura del testo aumentata, a 320 px tre pagine scorrevano in orizzontale: indirizzi e etichette lunghe ora vanno a capo.</li>
+                <li>Tabelle senza descrizione: aggiunto un paragrafo collegato con <code>aria-describedby</code>.</li>
+                <li>Due inserzioni con la stessa foto e lo stesso testo alternativo: ora ogni foto è diversa.</li>
+                <li>Pulsanti di invio realizzati con <code>button</code>: sostituiti con <code>input type="submit"</code>, come indicato a lezione.</li>
+                <li><mark class="da-fare">[aggiungere i problemi emersi dai test da completare]</mark></li>
+            </ul>
+        </section>
+
+        <!-- ===================== 7. RUOLI ===================== -->
+        <section aria-labelledby="ruoli">
+            <h2 id="ruoli">7. Ruoli nel gruppo</h2>
+            <p><mark class="da-fare">[Descrivere chi ha fatto cosa. Una possibile divisione è per funzionalità, in cui ognuno lavora su HTML, CSS, JavaScript e PHP della propria parte; adattatela a com'è andata davvero.]</mark></p>
+            <table>
+                <caption class="nascosto">Componenti del gruppo e attività svolte</caption>
+                <thead>
+                    <tr><th scope="col">Componente</th><th scope="col">Attività principali</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">Francy</th><td><mark class="da-fare">[es. inserzioni e ricerca: pagine, moduli, foto, database]</mark></td></tr>
+                    <tr><th scope="row">Diana</th><td><mark class="da-fare">[es. account e profilo: registrazione, accesso, sessione, sicurezza]</mark></td></tr>
+                    <tr><th scope="row">Giorgia</th><td><mark class="da-fare">[es. prenotazioni e recensioni, area personale, palette e CSS]</mark></td></tr>
+                    <tr><th scope="row">Luca</th><td><mark class="da-fare">[es. amministrazione, accessibilità, test, relazione]</mark></td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- ===================== 8. INSTALLAZIONE ===================== -->
+        <section aria-labelledby="installazione">
+            <h2 id="installazione">8. Installazione</h2>
+            <p>Tutti i link sono relativi e tutte le pagine stanno nella stessa cartella, quindi il sito funziona in qualunque cartella del server. Le operazioni particolari sono:</p>
+            <ol>
+                <li>copiare il <strong>contenuto</strong> di <code>src/</code> in <code>public_html/</code>, compresi i due file nascosti <code>.htaccess</code>;</li>
+                <li>importare <code>db/struttura.sql</code> e poi <code>db/popolamento.sql</code> nel database già esistente (gli script non contengono <code>CREATE DATABASE</code>);</li>
+                <li>copiare <code>php/config.example.php</code> in <code>php/config.php</code> e scrivere i dati di accesso al database, con <code>debug</code> a <code>false</code>;</li>
+                <li>impostare i permessi: cartelle 755, file 644 (i file PHP non devono essere eseguibili), cartella <code>assets/upload</code> scrivibile dal server per le foto caricate;</li>
+                <li>serve PHP 8.1 o successivo.</li>
+            </ol>
+            <p>La guida completa, anche per l'installazione in locale con XAMPP, è in <code>doc/guida_installazione.md</code>, inclusa nell'archivio di consegna.</p>
+        </section>
+    </main>
+</body>
+</html>

@@ -139,7 +139,8 @@ function mostra_pagina(array $p): never
     echo compila('template/pagina.html', [
         'titolo'      => $titolo,
         'descrizione' => $p['descrizione'],
-        'keywords'    => $p['keywords'],
+        // Il nome del sito è la prima parola chiave di ogni pagina.
+        'keywords'    => NOME_SITO . ($p['keywords'] === '' ? '' : ', ' . $p['keywords']),
         'robots'      => ($p['indicizza'] ?? true) ? 'index, follow' : 'noindex, nofollow',
         'anno'        => date('Y'),
     ], [

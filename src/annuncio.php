@@ -60,7 +60,7 @@ mostra_pagina([
     'titolo'      => titolo_form(testo_breve($annuncio['titolo'] . ' a ' . $annuncio['citta'], 55), $errori),
     'descrizione' => testo_breve($annuncio['descrizione'], 145),
     'keywords'    => 'house sitting ' . $annuncio['citta'] . ', pet sitter ' . $annuncio['citta'] . ', '
-        . mb_strtolower($annuncio['tipo']) . ', ' . implode(', ', array_map(fn ($a) => mb_strtolower($a['specie']), $animali)),
+        . mb_strtolower($annuncio['tipo']) . ', ' . implode(', ', array_unique(array_map(fn ($a) => mb_strtolower($a['specie']), $animali))),
     'attiva'      => 'annunci',
     'briciole'    => [['Inserzioni', 'annunci.php'], [$annuncio['titolo'], null]],
     'contenuto'   => compila('pages/annuncio.html', [

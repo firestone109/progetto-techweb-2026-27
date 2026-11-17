@@ -43,7 +43,7 @@ function errore_http(int $codice): never
     mostra_pagina([
         'titolo'      => $titolo,
         'descrizione' => $testo,
-        'keywords'    => 'errore, Home Pals',
+        'keywords'    => 'errore',
         'indicizza'   => false,
         'contenuto'   => compila('pages/errore.html', [
             'titolo' => $titolo, 'testo' => $testo, 'codice' => $codice,
