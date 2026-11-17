@@ -54,9 +54,17 @@ form,
     display: none;
 }
 
-.logo img {
+.logo-disegno {
     height: 1.5cm;
     width: auto;
+}
+
+.logo-forma {
+    fill: #17707E;
+}
+
+.logo-riflesso {
+    fill: #FFFFFF;
 }
 
 img {

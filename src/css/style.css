@@ -40,6 +40,8 @@
     --colore-link: #1B6F9A;
     --colore-link-visitato: #2E0A3F;
     --colore-focus: #0F2A30;
+    --colore-logo: #17707E;
+    --colore-logo-riflesso: #FFFFFF;
 
     --colore-errore: #B3261E;
     --colore-errore-sfondo: #FDECEA;
@@ -95,6 +97,8 @@
     --colore-link: #1498B3;
     --colore-link-visitato: #FBEDFF;
     --colore-focus: #5AD1E5;
+    --colore-logo: #4CC7DE;
+    --colore-logo-riflesso: #FFFFFF;
 
     --colore-errore: #FFB4AB;
     --colore-errore-sfondo: #3A1D1B;
@@ -136,6 +140,8 @@
         --colore-link: #1498B3;
         --colore-link-visitato: #FBEDFF;
         --colore-focus: #5AD1E5;
+        --colore-logo: #4CC7DE;
+        --colore-logo-riflesso: #FFFFFF;
 
         --colore-errore: #FFB4AB;
         --colore-errore-sfondo: #3A1D1B;
@@ -319,9 +325,20 @@ b {
     border-radius: var(--raggio-piccolo);
 }
 
-.logo img {
+.logo-disegno {
+    display: block;
     width: auto;
     height: 3.75rem;
+    aspect-ratio: 896 / 414;
+}
+
+/* Il logo è disegnato nella pagina: i colori vengono dalla palette, così cambiano con il tema. */
+.logo-forma {
+    fill: var(--colore-logo);
+}
+
+.logo-riflesso {
+    fill: var(--colore-logo-riflesso);
 }
 
 .menu {
@@ -1739,7 +1756,7 @@ input[type="radio"] {
 }
 
 @media screen and (min-width: 64em) {
-    .logo img {
+    .logo-disegno {
         height: 4.5rem;
     }
 
@@ -1878,6 +1895,14 @@ input[type="radio"] {
 
 /* Stessa resa anche con i colori forzati di Windows (contrasto elevato). */
 @media (forced-colors: active) {
+    .logo-forma {
+        fill: CanvasText;
+    }
+
+    .logo-riflesso {
+        fill: Canvas;
+    }
+
     .pulsante,
     .stato,
     .chip,
