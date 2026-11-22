@@ -52,7 +52,6 @@ Tutte le pagine sono file PHP nella radice di `src/` (accanto a `index.php`): co
 | `profilo.php?id=` | Nome, città, biografia, iscritto dal, media "come host" e "come pet sitter" in testo ("4,5 su 5, 12 recensioni"), recensioni ricevute in due sezioni, inserzioni attive |
 | `come-funziona.php` | Domande frequenti in `dl` (testi dell'utente, pagina pensata per le ricerche informative) |
 | `accessibilita.php` | Dichiarazione di accessibilità con canale di segnalazione (richiamo AGID) |
-| `crediti.php` | Autori e licenze aperte delle foto dei dati di prova (aggiunta per il bando: nessuna violazione di copyright) |
 | `accedi.php`, `registrati.php` | Login e registrazione |
 | `404.php` | Errore con codice HTTP 404, tono cordiale e link utili |
 
@@ -239,7 +238,7 @@ Regole condivise client/server (estratto):
 
 ## 11. Dati di prova
 
-`admin`, `user` e altri 6 utenti; circa 12 inserzioni in città diverse con stati diversi (disponibili, assegnate, concluse); 15 animali; prenotazioni in ogni stato; recensioni in entrambe le direzioni (anche `user` ne ha come host e come pet sitter). Le foto vengono da Wikimedia Commons, tutte in pubblico dominio o con licenza CC BY / CC BY-SA, ritagliate e ridimensionate; autori e licenze sono nella pagina `crediti.php`.
+`admin`, `user` e altri 6 utenti; circa 12 inserzioni in città diverse con stati diversi (disponibili, assegnate, concluse); 15 animali; prenotazioni in ogni stato; recensioni in entrambe le direzioni (anche `user` ne ha come host e come pet sitter). Le foto saranno segnaposto neutri generati localmente, da sostituire con foto reali dagli archivi suggeriti (nappy.co, affecttheverb, ecc.).
 
 ---
 

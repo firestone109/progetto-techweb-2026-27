@@ -40,8 +40,6 @@
     --colore-link: #1B6F9A;
     --colore-link-visitato: #2E0A3F;
     --colore-focus: #0F2A30;
-    --colore-logo: #17707E;
-    --colore-logo-riflesso: #FFFFFF;
 
     --colore-errore: #B3261E;
     --colore-errore-sfondo: #FDECEA;
@@ -97,8 +95,6 @@
     --colore-link: #1498B3;
     --colore-link-visitato: #FBEDFF;
     --colore-focus: #5AD1E5;
-    --colore-logo: #4CC7DE;
-    --colore-logo-riflesso: #FFFFFF;
 
     --colore-errore: #FFB4AB;
     --colore-errore-sfondo: #3A1D1B;
@@ -140,8 +136,6 @@
         --colore-link: #1498B3;
         --colore-link-visitato: #FBEDFF;
         --colore-focus: #5AD1E5;
-        --colore-logo: #4CC7DE;
-        --colore-logo-riflesso: #FFFFFF;
 
         --colore-errore: #FFB4AB;
         --colore-errore-sfondo: #3A1D1B;
@@ -192,9 +186,6 @@ body {
     font-family: var(--font-testo);
     font-size: 1.0625rem;
     line-height: 1.55;
-    /* Le parole troppo lunghe (indirizzi email, link) vanno a capo invece di uscire
-       dallo schermo, anche con la spaziatura del testo aumentata (criterio 1.4.12). */
-    overflow-wrap: break-word;
 }
 
 h1,
@@ -325,20 +316,9 @@ b {
     border-radius: var(--raggio-piccolo);
 }
 
-.logo-disegno {
-    display: block;
+.logo img {
     width: auto;
     height: 3.75rem;
-    aspect-ratio: 896 / 414;
-}
-
-/* Il logo è disegnato nella pagina: i colori vengono dalla palette, così cambiano con il tema. */
-.logo-forma {
-    fill: var(--colore-logo);
-}
-
-.logo-riflesso {
-    fill: var(--colore-logo-riflesso);
 }
 
 .menu {
@@ -530,9 +510,14 @@ b {
 }
 
 .piede-menu {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    display: block;
     gap: 1.5rem;
+}
+@supports (display: grid) {
+    .piede-menu {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    }
 }
 
 .piede h2 {
@@ -692,10 +677,7 @@ b {
     list-style: none;
 }
 
-/* min-width e overflow-wrap: su schermi stretti una parola lunga va a capo dentro l'etichetta. */
 .chip {
-    min-width: 0;
-    overflow-wrap: anywhere;
     padding: 0.3rem 0.75rem;
     border-radius: var(--raggio-pillola);
     background-color: var(--colore-chip-sfondo);
@@ -727,12 +709,17 @@ b {
 }
 
 .griglia-card {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+    display: block;
     gap: 2rem 1.5rem;
     margin: 0;
     padding: 0;
     list-style: none;
+}
+@supports (display: grid) {
+    .griglia-card {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+    }
 }
 
 .card {
@@ -939,7 +926,7 @@ b {
 /* Coppie etichetta-valore (dl) */
 .dati {
     display: grid;
-    grid-template-columns: minmax(8rem, auto) minmax(0, 1fr);
+    grid-template-columns: minmax(8rem, auto) 1fr;
     gap: 0.5rem 1.5rem;
 }
 
@@ -1012,11 +999,9 @@ b {
 }
 
 /* Ricerca: filtri e risultati affiancati sugli schermi larghi */
-/* minmax(0, 1fr): la colonna non si allarga oltre lo schermo per far stare il contenuto. */
 .ricerca-layout,
 .dettaglio-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
     gap: 2.5rem;
 }
 
@@ -1103,8 +1088,6 @@ b {
 }
 
 .elenco-in-linea li {
-    min-width: 0;
-    overflow-wrap: anywhere;
     padding: 0.2rem 0.75rem;
     border-radius: var(--raggio-pillola);
     background-color: var(--colore-sfondo-tenue);
@@ -1756,7 +1739,7 @@ input[type="radio"] {
 }
 
 @media screen and (min-width: 64em) {
-    .logo-disegno {
+    .logo img {
         height: 4.5rem;
     }
 
@@ -1883,7 +1866,7 @@ input[type="radio"] {
     }
 
     .ricerca-layout {
-        grid-template-columns: 18rem minmax(0, 1fr);
+        grid-template-columns: 18rem 1fr;
         align-items: start;
     }
 
@@ -1895,14 +1878,6 @@ input[type="radio"] {
 
 /* Stessa resa anche con i colori forzati di Windows (contrasto elevato). */
 @media (forced-colors: active) {
-    .logo-forma {
-        fill: CanvasText;
-    }
-
-    .logo-riflesso {
-        fill: Canvas;
-    }
-
     .pulsante,
     .stato,
     .chip,
@@ -1935,4 +1910,18 @@ input[type="radio"] {
     .salta-contenuto {
         transition: transform 0.2s ease;
     }
+}
+
+/*da qua in poi*/
+.eroe-arco img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+.eroe-arco::before,
+.eroe-arco::after {
+    display: none;
 }

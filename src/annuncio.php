@@ -57,7 +57,7 @@ $servizi = array_column(annuncio_servizi($id), 'nome');
 $host = ['nome' => $annuncio['host_nome'], 'foto' => $annuncio['host_foto']];
 
 mostra_pagina([
-    'titolo'      => titolo_form(testo_breve($annuncio['titolo'] . ' a ' . $annuncio['citta'], 55), $errori),
+    'titolo'      => titolo_form(testo_breve($annuncio['titolo'] . ' a ' . $annuncio['citta'], 40), $errori),
     'descrizione' => testo_breve($annuncio['descrizione'], 145),
     'keywords'    => 'house sitting ' . $annuncio['citta'] . ', pet sitter ' . $annuncio['citta'] . ', '
         . mb_strtolower($annuncio['tipo']) . ', ' . implode(', ', array_unique(array_map(fn ($a) => mb_strtolower($a['specie']), $animali))),

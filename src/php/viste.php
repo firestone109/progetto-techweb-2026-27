@@ -13,15 +13,18 @@ function html_stato(string $classe, string $testo): string
     return componente('stato', ['classe' => $classe, 'testo' => $testo]);
 }
 
-function html_foto_card(?string $file, ?string $alt): string
+function html_foto_card(?string $file, ?string $alt, bool $subito = false): string
 {
-    return $file === null ? componente('foto-assente') : componente('foto-card', ['file' => $file, 'alt' => $alt ?? '']);
+    return $file === null ? componente('foto-assente') : componente('foto-card', [
+        'file' => $file, 'alt' => $alt ?? '', 'caricamento' => $subito ? 'eager' : 'lazy',
+    ]);
 }
 
 function html_card_annunci(array $annunci, bool $mostra_stato = false): string
 {
     $animali = riepilogo_animali(array_map(fn ($a) => (int) $a['id'], $annunci));
-    return compila_elenco('template/componenti/card-annuncio.html', $annunci, function (array $a) use ($animali, $mostra_stato): array {
+    $posizione = 0;
+    return compila_elenco('template/componenti/card-annuncio.html', $annunci, function (array $a) use ($animali, $mostra_stato, &$posizione): array {
         $chip = compila_elenco('template/componenti/chip.html', $animali[$a['id']] ?? ['Nessun animale'],
             fn (string $t) => [['testo' => $t]]);
         return [[
@@ -31,7 +34,7 @@ function html_card_annunci(array $annunci, bool $mostra_stato = false): string
             'tipo'   => $a['tipo'],
             'notti'  => testo_notti($a['data_inizio'], $a['data_fine']),
         ], [
-            'immagine' => html_foto_card($a['foto'], $a['foto_alt']),
+            'immagine' => html_foto_card($a['foto'], $a['foto_alt'], $posizione++ < 3),
             'stato'    => $mostra_stato ? html_stato($a['stato'], TESTI_STATO_ANNUNCIO[$a['stato']]) : '',
             'periodo'  => html_periodo($a['data_inizio'], $a['data_fine']),
             'animali'  => $chip,

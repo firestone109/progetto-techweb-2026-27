@@ -126,7 +126,7 @@ function briciole(array $briciole): string
 function mostra_pagina(array $p): never
 {
     $home = $p['home'] ?? false;
-    $titolo = $home ? $p['titolo'] : $p['titolo'] . ' | ' . NOME_SITO;
+    $titolo = $home ? $p['titolo'] : $p['titolo'] . ' - ' . NOME_SITO;
     $logo = $home ? componente('logo') : componente('logo-link');
 
     $messaggio = prendi_messaggio();
