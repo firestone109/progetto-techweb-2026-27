@@ -4,7 +4,7 @@
         <h1 id="titolo-pagina">Tu parti, a casa resta un <span class="evidenza" lang="en">Pal</span>.</h1>
         <p class="eroe-sottotitolo">Persone di fiducia si prendono cura della tua casa e dei tuoi animali mentre sei via. Tu offri un posto dove stare, loro tutte le coccole che servono.</p>
 
-        <form class="ricerca-rapida" action="annunci.php" method="get">
+        <form class="ricerca-rapida" role="search" action="annunci.php" method="get">
             <fieldset>
                 <legend>Cerca una casa da custodire</legend>
                 <div class="ricerca-campi">
@@ -84,13 +84,13 @@
     </div>
 </section>
 
-<section class="fascia fascia-inviti" aria-label="Inizia ora">
+<div class="fascia fascia-inviti">
     <div class="contenitore inviti">
         <article class="invito invito-primario">
             <p class="sopratitolo">Hai animali?</p>
             <h2>Trova chi li ama quanto te</h2>
             <p>Pubblica la tua inserzione e ricevi le richieste di <span lang="en">pet sitter</span> con recensioni.</p>
-            <a class="pulsante pulsante-scuro" href="annuncio-modifica.php">Pubblica un'inserzione</a>
+            <a class="pulsante pulsante-scuro" href="{{url_pubblica}}">Pubblica un'inserzione</a>
         </article>
         <article class="invito invito-scuro">
             <p class="sopratitolo">Ami viaggiare?</p>
@@ -99,4 +99,4 @@
             <a class="pulsante pulsante-primario" href="annunci.php">Trova una casa</a>
         </article>
     </div>
-</section>
+</div>

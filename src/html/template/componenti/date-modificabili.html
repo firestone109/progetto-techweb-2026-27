@@ -2,14 +2,14 @@
     <legend>Quando sei via</legend>
     <div class="campo">
         <label for="data_inizio">Data di inizio <span class="obbligatorio">(obbligatorio)</span></label>
-        <span class="aiuto" id="aiuto-data_inizio">Dal giorno successivo a oggi.</span>
-        <input type="date" id="data_inizio" name="data_inizio" value="{{data_inizio}}" required="required" min="{{domani}}" data-msg-min="la data deve essere successiva a oggi." aria-describedby="aiuto-data_inizio errore-data_inizio" aria-invalid="{{invalido_data_inizio}}" />
+        <span class="suggerimento" id="aiuto-data_inizio">Dal giorno successivo a oggi.</span>
+        <input type="date" id="data_inizio" name="data_inizio" value="{{data_inizio}}" required="required" min="{{domani}}" data-msg-required="Compila il campo Data di inizio." data-msg-invalid="Data di inizio: la data deve essere successiva a oggi." aria-describedby="aiuto-data_inizio errore-data_inizio" aria-invalid="{{invalido_data_inizio}}" />
         <span class="errore-campo" id="errore-data_inizio">{{errore_data_inizio}}</span>
     </div>
     <div class="campo">
         <label for="data_fine">Data di fine <span class="obbligatorio">(obbligatorio)</span></label>
-        <span class="aiuto" id="aiuto-data_fine">Il soggiorno può durare al massimo un anno.</span>
-        <input type="date" id="data_fine" name="data_fine" value="{{data_fine}}" required="required" min="{{domani}}" data-dopo="data_inizio" data-msg-min="la data deve essere successiva a oggi." aria-describedby="aiuto-data_fine errore-data_fine" aria-invalid="{{invalido_data_fine}}" />
+        <span class="suggerimento" id="aiuto-data_fine">Il soggiorno può durare al massimo un anno.</span>
+        <input type="date" id="data_fine" name="data_fine" value="{{data_fine}}" required="required" min="{{domani}}" data-dopo="data_inizio" data-max-notti="365" data-msg-required="Compila il campo Data di fine." data-msg-invalid="Data di fine: la data deve essere successiva a oggi." data-msg-dopo="Data di fine: deve essere uguale o successiva alla data di inizio." data-msg-durata="Data di fine: il soggiorno può durare al massimo un anno." aria-describedby="aiuto-data_fine errore-data_fine" aria-invalid="{{invalido_data_fine}}" />
         <span class="errore-campo" id="errore-data_fine">{{errore_data_fine}}</span>
     </div>
 </fieldset>

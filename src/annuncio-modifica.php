@@ -131,6 +131,7 @@ mostra_pagina([
         'citta'          => $dati['citta'],
         'descrizione'    => $dati['descrizione'],
         'foto_alt'       => $dati['foto_alt'],
+        'foto_richiesta' => $foto_esistenti === [] ? 'si' : 'no',
         'etichetta_foto' => $foto_esistenti === [] ? 'Foto della casa (obbligatoria)' : 'Aggiungi una foto',
         'testo_invio'    => $annuncio === null ? 'Pubblica l\'inserzione' : 'Salva le modifiche',
     ] + $stato, [

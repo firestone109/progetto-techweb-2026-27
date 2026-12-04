@@ -48,26 +48,6 @@
         document.documentElement.setAttribute("data-tema", temaSalvato());
     }
 
-    const MESSAGGI = {
-        obbligatorio: "Compila il campo {etichetta}.",
-        scelta: "Scegli un'opzione per il campo {etichetta}.",
-        minimo: "{etichetta}: scrivi almeno {n} caratteri.",
-        massimo: "{etichetta}: puoi scrivere al massimo {n} caratteri.",
-        email: "{etichetta}: inserisci un indirizzo valido, per esempio nome@esempio.it.",
-        data: "{etichetta}: inserisci una data valida.",
-        dopo: "{etichetta}: deve essere uguale o successiva alla data di inizio.",
-        numero: "{etichetta}: inserisci un numero intero da {min} a {max}.",
-        uguale: "Le due password non coincidono.",
-        fotoPeso: "La foto supera i 2 MB: scegline una più leggera.",
-        fotoTipo: "La foto deve essere in formato JPEG, PNG o WebP."
-    };
-
-    function testo(chiave, valori) {
-        return MESSAGGI[chiave].replace(/\{(\w+)\}/g, function (tutto, nome) {
-            return valori[nome];
-        });
-    }
-
     // Lunghezza in caratteri reali (come mb_strlen in PHP), non in unità UTF-16.
     function lunghezza(valore) {
         return Array.from(valore).length;
@@ -108,6 +88,31 @@
         });
     }
 
+    /* ---------- Filtri a scomparsa sugli schermi piccoli ----------
+     * Così su telefono i risultati si vedono subito. Se c'è un errore da correggere restano aperti. */
+    function preparaFiltri() {
+        const campi = document.getElementById("campi-filtri");
+        if (!campi) {
+            return;
+        }
+        const pulsante = document.createElement("button");
+        pulsante.type = "button";
+        pulsante.className = "pulsante pulsante-secondario filtri-pulsante";
+        pulsante.setAttribute("aria-controls", "campi-filtri");
+        pulsante.textContent = "Scegli i filtri";
+
+        function imposta(aperto) {
+            campi.classList.toggle("filtri-chiusi", !aperto);
+            pulsante.setAttribute("aria-expanded", aperto ? "true" : "false");
+        }
+
+        pulsante.addEventListener("click", function () {
+            imposta(pulsante.getAttribute("aria-expanded") !== "true");
+        });
+        imposta(campi.querySelector("[aria-invalid='true']") !== null);
+        campi.parentNode.insertBefore(pulsante, campi);
+    }
+
     // Pulsante nel menu, dopo le voci dell'account: l'etichetta dice cosa succede al clic.
     function preparaPulsanteTema() {
         const elenco = document.querySelector(".menu-account");
@@ -118,8 +123,15 @@
         const pulsante = document.createElement("button");
         pulsante.type = "button";
         pulsante.className = "pulsante-link pulsante-tema";
+        // "Passa al" è letto solo dagli screen reader.
+        const azione = document.createElement("span");
+        azione.className = "aiuti";
+        azione.textContent = "Passa al ";
+        const etichetta = document.createElement("span");
+        pulsante.appendChild(azione);
+        pulsante.appendChild(etichetta);
         const annuncio = document.createElement("span");
-        annuncio.className = "nascosto";
+        annuncio.className = "aiuti";
         annuncio.setAttribute("aria-live", "polite");
         voce.appendChild(pulsante);
         voce.appendChild(annuncio);
@@ -127,8 +139,7 @@
 
         function aggiorna() {
             const scuro = temaAttuale() === "scuro";
-            pulsante.textContent = scuro ? "Tema chiaro" : "Tema scuro";
-            pulsante.setAttribute("aria-label", scuro ? "Passa al tema chiaro" : "Passa al tema scuro");
+            etichetta.textContent = scuro ? "Tema chiaro" : "Tema scuro";
             pulsante.classList.toggle("tema-scuro-attivo", scuro);
         }
 
@@ -148,98 +159,67 @@
     }
 
     /* ---------- Validazione dei form ---------- */
-    function etichettaDi(campo) {
-        if (campo.dataset.etichetta) {
-            return campo.dataset.etichetta;
-        }
-        const label = document.querySelector("label[for='" + campo.id + "']");
-        if (!label) {
-            return campo.name;
-        }
-        const copia = label.cloneNode(true);
-        copia.querySelectorAll(".obbligatorio").forEach(function (nodo) {
-            nodo.remove();
-        });
-        return copia.textContent.trim();
-    }
-
     // Restituisce il messaggio di errore del campo, oppure una stringa vuota.
+    // I testi sono negli attributi data-msg-* dei campi: si cambiano senza toccare lo script.
+    // La lunghezza massima la fa già rispettare il browser (maxlength).
     function controlla(campo) {
-        const etichetta = etichettaDi(campo);
-        const valore = campo.type === "file" ? "" : campo.value.trim();
+        const dati = campo.dataset;
 
         if (campo.type === "file") {
             const file = campo.files && campo.files[0];
             if (!file) {
-                return campo.required ? testo("obbligatorio", { etichetta: etichetta }) : "";
+                return dati.obbligatorio === "si" ? dati.msgRequired : "";
             }
-            if (campo.dataset.maxByte && file.size > Number(campo.dataset.maxByte)) {
-                return testo("fotoPeso", {});
+            if (file.size > Number(dati.maxByte)) {
+                return dati.msgPeso;
             }
-            if (campo.accept && campo.accept.split(",").indexOf(file.type) === -1) {
-                return testo("fotoTipo", {});
-            }
-            return "";
+            return campo.accept.split(",").indexOf(file.type) === -1 ? dati.msgInvalid : "";
         }
 
-        const condizione = campo.dataset.obbligatorioSe && document.getElementById(campo.dataset.obbligatorioSe);
-        const richiesto = campo.required || Boolean(condizione && condizione.files && condizione.files.length > 0);
+        const valore = campo.value.trim();
         if (valore === "") {
-            if (!richiesto) {
-                return "";
-            }
-            return testo(campo.tagName === "SELECT" ? "scelta" : "obbligatorio", { etichetta: etichetta });
+            const condizione = dati.obbligatorioSe && document.getElementById(dati.obbligatorioSe);
+            const richiesto = campo.required || Boolean(condizione && condizione.files && condizione.files.length > 0);
+            return richiesto ? dati.msgRequired : "";
         }
-        const min = Number(campo.getAttribute("minlength"));
-        const max = Number(campo.getAttribute("maxlength"));
-        if (min && lunghezza(valore) < min) {
-            return testo("minimo", { etichetta: etichetta, n: min });
+        if (lunghezza(valore) < Number(campo.getAttribute("minlength"))) {
+            return dati.msgLunghezza;
         }
-        if (max && lunghezza(valore) > max) {
-            return testo("massimo", { etichetta: etichetta, n: max });
+        if (!formatoValido(campo, valore)) {
+            return dati.msgInvalid;
         }
+        const inizio = dati.dopo && document.getElementById(dati.dopo);
+        if (!inizio || !inizio.value) {
+            return "";
+        }
+        const notti = (Date.parse(valore) - Date.parse(inizio.value)) / 86400000;
+        if (notti < 0) {
+            return dati.msgDopo;
+        }
+        return notti > Number(dati.maxNotti) ? dati.msgDurata : "";
+    }
+
+    function formatoValido(campo, valore) {
         if (campo.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valore)) {
-            return testo("email", { etichetta: etichetta });
+            return false;
         }
-        if (campo.pattern) {
-            const regola = new RegExp("^(?:" + campo.pattern + ")$", "u");
-            if (!regola.test(valore)) {
-                return etichetta + ": " + campo.dataset.msgFormato;
-            }
+        if (campo.pattern && !new RegExp("^(?:" + campo.pattern + ")$", "u").test(valore)) {
+            return false;
         }
-        if (campo.type === "date") {
-            if (!/^\d{4}-\d{2}-\d{2}$/.test(valore) || isNaN(Date.parse(valore))) {
-                return testo("data", { etichetta: etichetta });
-            }
-            const inizio = campo.dataset.dopo && document.getElementById(campo.dataset.dopo);
-            if (inizio && inizio.value && valore < inizio.value) {
-                return testo("dopo", { etichetta: etichetta });
-            }
-            if (campo.min && campo.dataset.msgMin && valore < campo.min) {
-                return etichetta + ": " + campo.dataset.msgMin;
-            }
+        if (campo.type === "date" && campo.min && valore < campo.min) {
+            return false;
         }
         if (campo.type === "number") {
             const numero = Number(valore);
-            if (!Number.isInteger(numero) || numero < Number(campo.min) || numero > Number(campo.max)) {
-                return testo("numero", { etichetta: etichetta, min: campo.min, max: campo.max });
-            }
+            return Number.isInteger(numero) && numero >= Number(campo.min) && numero <= Number(campo.max);
         }
         const altro = campo.dataset.uguale && document.getElementById(campo.dataset.uguale);
-        if (altro && altro.value !== campo.value) {
-            return testo("uguale", {});
-        }
-        return "";
+        return !altro || altro.value === campo.value;
     }
 
-    // Gruppo di radio obbligatorio (fieldset con data-obbligatorio).
+    // Gruppo di radio obbligatorio: il messaggio è sul fieldset.
     function controllaGruppo(gruppo) {
-        const scelto = gruppo.querySelector("input:checked");
-        if (scelto) {
-            return "";
-        }
-        const legenda = gruppo.querySelector("legend");
-        return testo("scelta", { etichetta: legenda ? legenda.textContent.replace("(obbligatorio)", "").trim() : "" });
+        return gruppo.querySelector("input:checked") ? "" : gruppo.dataset.msgRequired;
     }
 
     function mostraErrore(campo, messaggio, idErrore) {
@@ -293,14 +273,7 @@
 
         form.addEventListener("submit", function (evento) {
             const errori = [];
-            campiDi(form).forEach(function (campo) {
-                const messaggio = controlla(campo);
-                mostraErrore(campo, messaggio, "errore-" + campo.id);
-                if (messaggio) {
-                    errori.push({ id: campo.id, messaggio: messaggio });
-                }
-            });
-            form.querySelectorAll("fieldset[data-obbligatorio]").forEach(function (gruppo) {
+            form.querySelectorAll("fieldset[data-msg-required]").forEach(function (gruppo) {
                 const messaggio = controllaGruppo(gruppo);
                 const primo = gruppo.querySelector("input");
                 const contenitore = document.getElementById("errore-" + gruppo.id);
@@ -309,6 +282,13 @@
                 }
                 if (messaggio && primo) {
                     errori.push({ id: primo.id, messaggio: messaggio });
+                }
+            });
+            campiDi(form).forEach(function (campo) {
+                const messaggio = controlla(campo);
+                mostraErrore(campo, messaggio, "errore-" + campo.id);
+                if (messaggio) {
+                    errori.push({ id: campo.id, messaggio: messaggio });
                 }
             });
             if (errori.length > 0) {
@@ -334,7 +314,7 @@
         visibile.setAttribute("aria-hidden", "true");
         // Lo screen reader viene avvisato solo quando lo spazio sta per finire.
         const annuncio = document.createElement("span");
-        annuncio.className = "nascosto";
+        annuncio.className = "aiuti";
         annuncio.setAttribute("aria-live", "polite");
         area.parentNode.insertBefore(visibile, area.nextSibling);
         area.parentNode.insertBefore(annuncio, visibile.nextSibling);
@@ -388,6 +368,7 @@
 
     document.addEventListener("DOMContentLoaded", function () {
         preparaMenu();
+        preparaFiltri();
         preparaPulsanteTema();
         document.querySelectorAll("form.modulo").forEach(preparaForm);
         document.querySelectorAll("textarea[maxlength]").forEach(preparaContatore);

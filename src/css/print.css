@@ -39,7 +39,7 @@ h3 {
 .salta-contenuto,
 .menu,
 .menu-pulsante,
-.briciole,
+.barra,
 .ricerca-rapida,
 .filtri,
 .indice-sezioni,
@@ -137,7 +137,7 @@ tr {
     text-align: left;
 }
 
-.nascosto {
+.aiuti {
     position: absolute;
     left: -999em;
     width: 1px;

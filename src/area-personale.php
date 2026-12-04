@@ -65,7 +65,7 @@ $da_recensire = recensioni_da_scrivere($id);
 $html_da_recensire = $da_recensire === [] ? '' : componente('sezione-da-recensire', [], [
     'voci' => compila_elenco('template/componenti/voce-da-recensire.html', $da_recensire, fn ($r) => [[
         'prenotazione_id' => $r['prenotazione_id'], 'altro_nome' => $r['altro_nome'], 'titolo' => $r['titolo'],
-        'ruolo' => $r['ruolo'] === 'host' ? 'come host' : 'come pet sitter',
+        'ruolo' => $r['ruolo'] === 'host' ? 'host' : 'pet sitter',
     ], [
         'data' => html_data($r['data_fine']),
     ]]),
@@ -79,6 +79,7 @@ mostra_pagina([
     'attiva'      => 'area',
     'briciole'    => [['Area personale', null]],
     'contenuto'   => compila('pages/area-personale.html', ['nome' => $utente['nome'], 'id' => $id], [
+        'voce_da_recensire' => $da_recensire === [] ? '' : componente('voce-indice-recensioni'),
         'da_recensire' => $html_da_recensire,
         'ricevute'     => $ricevute,
         'inviate'      => $inviate,

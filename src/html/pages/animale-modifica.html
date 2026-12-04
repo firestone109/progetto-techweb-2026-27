@@ -12,13 +12,13 @@
             <legend>Chi è</legend>
             <div class="campo">
                 <label for="nome">Nome <span class="obbligatorio">(obbligatorio)</span></label>
-                <span class="aiuto" id="aiuto-nome">Da 2 a 40 caratteri, per esempio: Luna.</span>
-                <input type="text" id="nome" name="nome" value="{{nome}}" required="required" minlength="2" maxlength="40" aria-describedby="aiuto-nome errore-nome" aria-invalid="{{invalido_nome}}" />
+                <span class="suggerimento" id="aiuto-nome">Da 2 a 40 caratteri, per esempio: Luna.</span>
+                <input type="text" id="nome" name="nome" value="{{nome}}" required="required" minlength="2" maxlength="40" data-msg-required="Compila il campo Nome." data-msg-lunghezza="Nome: scrivi da 2 a 40 caratteri." aria-describedby="aiuto-nome errore-nome" aria-invalid="{{invalido_nome}}" />
                 <span class="errore-campo" id="errore-nome">{{errore_nome}}</span>
             </div>
             <div class="campo">
                 <label for="specie">Specie <span class="obbligatorio">(obbligatorio)</span></label>
-                <select id="specie" name="specie" required="required" aria-describedby="errore-specie" aria-invalid="{{invalido_specie}}">
+                <select id="specie" name="specie" required="required" data-msg-required="Scegli un'opzione per il campo Specie." aria-describedby="errore-specie" aria-invalid="{{invalido_specie}}">
                     <option value="">Scegli una specie</option>
                     {{opzioni_specie}}
                 </select>
@@ -26,18 +26,18 @@
             </div>
             <div class="campo">
                 <label for="razza">Razza</label>
-                <input type="text" id="razza" name="razza" value="{{razza}}" minlength="2" maxlength="50" aria-describedby="errore-razza" aria-invalid="{{invalido_razza}}" />
+                <input type="text" id="razza" name="razza" value="{{razza}}" minlength="2" maxlength="50" data-msg-lunghezza="Razza: scrivi da 2 a 50 caratteri." aria-describedby="errore-razza" aria-invalid="{{invalido_razza}}" />
                 <span class="errore-campo" id="errore-razza">{{errore_razza}}</span>
             </div>
             <div class="campo">
                 <label for="eta">Età in anni</label>
-                <span class="aiuto" id="aiuto-eta">Un numero da 0 a 40. Lascia vuoto se non la conosci.</span>
-                <input type="number" id="eta" name="eta" value="{{eta}}" min="0" max="40" step="1" inputmode="numeric" aria-describedby="aiuto-eta errore-eta" aria-invalid="{{invalido_eta}}" />
+                <span class="suggerimento" id="aiuto-eta">Un numero da 0 a 40. Lascia vuoto se non la conosci.</span>
+                <input type="number" id="eta" name="eta" value="{{eta}}" min="0" max="40" step="1" inputmode="numeric" data-msg-invalid="Età in anni: inserisci un numero intero da 0 a 40." aria-describedby="aiuto-eta errore-eta" aria-invalid="{{invalido_eta}}" />
                 <span class="errore-campo" id="errore-eta">{{errore_eta}}</span>
             </div>
             <div class="campo">
                 <label for="note">Abitudini e cure</label>
-                <span class="aiuto" id="aiuto-note">Fino a 1000 caratteri: pasti, passeggiate, medicine, cosa gli piace e cosa no.</span>
+                <span class="suggerimento" id="aiuto-note">Fino a 1000 caratteri: pasti, passeggiate, medicine, cosa gli piace e cosa no.</span>
                 <textarea id="note" name="note" rows="6" cols="50" maxlength="1000" aria-describedby="aiuto-note errore-note" aria-invalid="{{invalido_note}}">{{note}}</textarea>
                 <span class="errore-campo" id="errore-note">{{errore_note}}</span>
             </div>
@@ -48,14 +48,14 @@
             {{foto_attuale}}
             <div class="campo">
                 <label for="foto">{{etichetta_foto}}</label>
-                <span class="aiuto" id="aiuto-foto">Facoltativa. Formati JPEG, PNG o WebP, fino a 2 MB.</span>
-                <input type="file" id="foto" name="foto" accept="image/jpeg,image/png,image/webp" data-max-byte="2097152" data-etichetta="Foto" aria-describedby="aiuto-foto errore-foto" aria-invalid="{{invalido_foto}}" />
+                <span class="suggerimento" id="aiuto-foto">Facoltativa. Formati JPEG, PNG o WebP, fino a 2 MB.</span>
+                <input type="file" id="foto" name="foto" accept="image/jpeg,image/png,image/webp" data-max-byte="2097152" data-msg-invalid="La foto deve essere in formato JPEG, PNG o WebP." data-msg-peso="La foto supera i 2 MB: scegline una più leggera." aria-describedby="aiuto-foto errore-foto" aria-invalid="{{invalido_foto}}" />
                 <span class="errore-campo" id="errore-foto">{{errore_foto}}</span>
             </div>
             <div class="campo">
                 <label for="foto_alt">Descrizione della foto <span class="obbligatorio">(obbligatoria se carichi una foto)</span></label>
-                <span class="aiuto" id="aiuto-foto_alt">Da 5 a 150 caratteri, per esempio: Gatta grigia acciambellata su una coperta.</span>
-                <input type="text" id="foto_alt" name="foto_alt" value="{{foto_alt}}" minlength="5" maxlength="150" data-obbligatorio-se="foto" data-etichetta="Descrizione della foto" aria-describedby="aiuto-foto_alt errore-foto_alt" aria-invalid="{{invalido_foto_alt}}" />
+                <span class="suggerimento" id="aiuto-foto_alt">Da 5 a 150 caratteri, per esempio: Gatta grigia acciambellata su una coperta.</span>
+                <input type="text" id="foto_alt" name="foto_alt" value="{{foto_alt}}" minlength="5" maxlength="150" data-obbligatorio-se="foto" data-msg-required="Compila il campo Descrizione della foto." data-msg-lunghezza="Descrizione della foto: scrivi da 5 a 150 caratteri." aria-describedby="aiuto-foto_alt errore-foto_alt" aria-invalid="{{invalido_foto_alt}}" />
                 <span class="errore-campo" id="errore-foto_alt">{{errore_foto_alt}}</span>
             </div>
         </fieldset>

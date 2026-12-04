@@ -59,8 +59,8 @@ $host = ['nome' => $annuncio['host_nome'], 'foto' => $annuncio['host_foto']];
 mostra_pagina([
     'titolo'      => titolo_form(testo_breve($annuncio['titolo'] . ' a ' . $annuncio['citta'], $errori === [] ? 55 : 40), $errori),
     'descrizione' => testo_breve($annuncio['descrizione'], 145),
-    'keywords'    => 'house sitting ' . $annuncio['citta'] . ', pet sitter ' . $annuncio['citta'] . ', '
-        . mb_strtolower($annuncio['tipo']) . ', ' . implode(', ', array_unique(array_map(fn ($a) => mb_strtolower($a['specie']), $animali))),
+    'keywords'    => implode(', ', [$annuncio['titolo'], 'house sitting ' . $annuncio['citta'], 'pet sitter ' . $annuncio['citta'],
+        mb_strtolower($annuncio['tipo']), ...array_unique(array_map(fn ($a) => mb_strtolower($a['specie']), $animali))]),
     'attiva'      => 'annunci',
     'briciole'    => [['Inserzioni', 'annunci.php'], [$annuncio['titolo'], null]],
     'contenuto'   => compila('pages/annuncio.html', [
@@ -83,8 +83,7 @@ mostra_pagina([
             'voci' => compila_elenco('template/componenti/voce.html', $servizi, fn ($s) => [['testo' => $s]]),
         ]),
         'animali'      => html_card_animali($animali, 'In questa casa non ci sono animali da accudire: solo piante e tanta tranquillità.'),
-        'recensioni'   => html_recensioni(recensioni_ricevute((int) $annuncio['host_id'], 'host'),
-            $annuncio['host_nome'] . ' non ha ancora ricevuto recensioni come host.'),
+        'recensioni'   => html_recensioni(recensioni_ricevute((int) $annuncio['host_id'], 'host'), $annuncio['host_nome'], 'host'),
         'host_foto'    => html_foto_profilo($host),
         'prenotazione' => $html_prenotazione,
         'gestione'     => $azioni === '' ? '' : componente('gestione', ['titolo' => "Gestisci l'inserzione"], ['voci' => $azioni]),

@@ -41,8 +41,8 @@ mostra_pagina([
         'inserzioni'        => $inserzioni === []
             ? componente('elenco-vuoto', ['testo' => $nome . ' non ha inserzioni attive.'])
             : componente('griglia-card', [], ['voci' => html_card_annunci($inserzioni, true)]),
-        'recensioni_host'   => html_recensioni(recensioni_ricevute($id, 'host'), $nome . ' non ha ancora ricevuto recensioni come host.'),
-        'recensioni_sitter' => html_recensioni(recensioni_ricevute($id, 'ospite'), $nome . ' non ha ancora ricevuto recensioni come pet sitter.'),
+        'recensioni_host'   => html_recensioni(recensioni_ricevute($id, 'host'), $nome, 'host'),
+        'recensioni_sitter' => html_recensioni(recensioni_ricevute($id, 'ospite'), $nome, 'pet sitter'),
         'gestione'          => $azioni === '' ? '' : componente('gestione', ['titolo' => 'Gestisci il profilo'], ['voci' => $azioni]),
     ]),
 ]);

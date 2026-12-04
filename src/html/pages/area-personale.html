@@ -10,8 +10,9 @@
         </ul>
     </div>
 
-    <nav class="indice-sezioni" aria-label="Sezioni dell'area personale">
+    <nav id="indice" class="indice-sezioni" aria-label="Sezioni dell'area personale">
         <ul>
+            {{voce_da_recensire}}
             <li><a href="#richieste-ricevute">Richieste ricevute</a></li>
             <li><a href="#richieste-inviate">Le tue richieste</a></li>
             <li><a href="#inserzioni">Le tue inserzioni</a></li>
@@ -26,25 +27,30 @@
         <h2 id="titolo-ricevute">Richieste ricevute</h2>
         <p>Le richieste dei <span lang="en">pet sitter</span> per le tue inserzioni non ancora concluse. Confermandone una, le altre per la stessa inserzione vengono rifiutate.</p>
         {{ricevute}}
+        <p><a href="#indice">Torna all'indice</a></p>
     </section>
 
     <section id="richieste-inviate" class="sezione" aria-labelledby="titolo-inviate">
         <h2 id="titolo-inviate">Le tue richieste</h2>
         {{inviate}}
+        <p><a href="#indice">Torna all'indice</a></p>
     </section>
 
     <section id="inserzioni" class="sezione" aria-labelledby="titolo-inserzioni">
         <h2 id="titolo-inserzioni">Le tue inserzioni</h2>
         {{inserzioni}}
+        <p><a href="#indice">Torna all'indice</a></p>
     </section>
 
     <section id="animali" class="sezione" aria-labelledby="titolo-animali">
         <h2 id="titolo-animali">I tuoi animali</h2>
         {{animali}}
+        <p><a href="#indice">Torna all'indice</a></p>
     </section>
 
     <section id="recensioni" class="sezione" aria-labelledby="titolo-recensioni">
         <h2 id="titolo-recensioni">Le recensioni che hai scritto</h2>
         {{recensioni}}
+        <p><a href="#indice">Torna all'indice</a></p>
     </section>
 </div>

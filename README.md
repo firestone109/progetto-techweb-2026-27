@@ -49,8 +49,8 @@ Le date dei dati di prova sono relative al giorno dell'importazione: reimportand
 1. Copiare il contenuto di `src/` nella cartella pubblica del proprio account (per esempio `~/public_html/`).
 2. Importare `db/struttura.sql` e poi `db/popolamento.sql` nel database che ha lo stesso nome della login (gli script non contengono `CREATE DATABASE`).
 3. Creare `php/config.php` da `config.example.php`: host `localhost`, database e utente uguali alla login, password presa dal file di testo nella home, `debug` a `false`.
-4. Permessi: cartelle `755`, file `644` (anche i `.php`), cartella `assets/upload/` scrivibile dal server web (`chmod 777 assets/upload` se il server non appartiene al gruppo dell'utente).
-5. I file `.htaccess` in `php/` e `html/` impediscono di aprire dal browser logica e template; se il server li ignora il sito funziona comunque.
+4. Permessi: cartelle `755`, file `644` (anche i `.php`), cartella `assets/upload/` scrivibile dal server web (`chgrp www-data assets/upload` e `chmod 775 assets/upload`; mai `777`. Se `chgrp` non è permesso, chiedere ai tecnici del laboratorio).
+5. I file `.htaccess` in `php/` e `html/` impediscono di aprire dal browser logica e template; quello nella cartella principale mostra la nostra pagina 404 per gli indirizzi inesistenti. Se il server li ignora il sito funziona comunque.
 
 ## Vincoli funzionali e consegna
 

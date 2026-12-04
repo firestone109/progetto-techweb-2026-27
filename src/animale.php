@@ -24,7 +24,7 @@ $eta = $animale['eta'] === null ? 'Non indicata' : ((int) $animale['eta'] === 1 
 mostra_pagina([
     'titolo'      => $animale['nome'] . ', ' . mb_strtolower($animale['specie']) . ' di ' . $animale['proprietario_nome'],
     'descrizione' => testo_breve($animale['nome'] . ': ' . ($animale['note'] ?? testo_dettagli_animale($animale)), 145),
-    'keywords'    => 'pet sitting ' . mb_strtolower($animale['specie']) . ', ' . mb_strtolower($animale['specie']) . ' da accudire, scheda animale',
+    'keywords'    => $animale['nome'] . ', pet sitting ' . mb_strtolower($animale['specie']) . ', ' . mb_strtolower($animale['specie']) . ' da accudire, scheda animale',
     'attiva'      => 'annunci',
     'briciole'    => [['Inserzioni', 'annunci.php'], [$animale['nome'], null]],
     'contenuto'   => compila('pages/animale.html', [

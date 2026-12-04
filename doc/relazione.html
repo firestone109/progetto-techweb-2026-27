@@ -325,7 +325,7 @@
             </ul>
 
             <h3>Immagini e contenuti</h3>
-            <p>I testi sono scritti dal gruppo. Le 18 foto dei dati di prova vengono da <span lang="en">Wikimedia Commons</span>, in pubblico dominio o con licenza CC BY o CC BY-SA, ritagliate e ridimensionate; la pagina Crediti delle immagini riporta autore, titolo originale e licenza di ciascuna. I caratteri Nunito e Fredoka hanno licenza <span lang="en">SIL Open Font License</span> e sono ospitati sul nostro server. Il logo e le icone decorative sono stati disegnati dal gruppo.</p>
+            <p>I testi sono scritti dal gruppo. Le 18 foto dei dati di prova vengono da <span lang="en">Wikimedia Commons</span>, in pubblico dominio o con licenza CC BY o CC BY-SA, ritagliate e ridimensionate; la pagina Crediti delle immagini riporta autore, titolo originale e licenza di ciascuna. I caratteri Nunito e Fredoka hanno licenza <span lang="en">SIL Open Font License</span> e sono ospitati sul nostro server. Il logo e le icone decorative sono stati disegnati dal gruppo. Il logo è un SVG scritto nella pagina: resta nitido a ogni ingrandimento e prende i colori dal CSS, quindi mantiene il contrasto nel tema chiaro e in quello scuro con un solo disegno; il suo testo alternativo è nell'elemento <code>title</code>.</p>
         </section>
 
         <!-- ===================== 4. ACCESSIBILITÀ ===================== -->
@@ -379,7 +379,7 @@
                 <li><strong>Velocità e telefono</strong>: un solo file CSS e un solo file JavaScript, foto ridimensionate (circa 960 × 720 px) con dimensioni dichiarate e caricamento differito, sito pensato prima per il telefono.</li>
                 <li><strong>Testi alternativi descrittivi</strong>, utili anche alla ricerca per immagini.</li>
             </ul>
-            <p><strong>Cosa non abbiamo fatto, e perché.</strong> Mappa del sito XML, indirizzo canonico e metadati Open Graph richiedono indirizzi assoluti, mentre le specifiche chiedono link relativi per poter installare il sito in qualunque cartella. Abbiamo quindi preferito non inserirli.</p>
+            <p><strong>Cosa non abbiamo fatto, e perché.</strong> Mappa del sito XML e metadati Open Graph richiedono indirizzi assoluti, mentre le specifiche chiedono link relativi per poter installare il sito in qualunque cartella. Abbiamo quindi preferito non inserirli. L'indirizzo canonico può essere relativo: lo usiamo nell'elenco delle inserzioni, dove i filtri creano più indirizzi per gli stessi contenuti.</p>
             <p><mark class="da-fare">[Facoltativo: dopo la pubblicazione, riportare come il sito appare cercando "Home Pals" e qualche ricerca locale.]</mark></p>
         </section>
 
@@ -458,7 +458,7 @@
             <h2 id="installazione">8. Installazione</h2>
             <p>Tutti i link sono relativi e tutte le pagine stanno nella stessa cartella, quindi il sito funziona in qualunque cartella del server. Le operazioni particolari sono:</p>
             <ol>
-                <li>copiare il <strong>contenuto</strong> di <code>src/</code> in <code>public_html/</code>, compresi i due file nascosti <code>.htaccess</code>;</li>
+                <li>copiare il <strong>contenuto</strong> di <code>src/</code> in <code>public_html/</code>, compresi i tre file nascosti <code>.htaccess</code>;</li>
                 <li>importare <code>db/struttura.sql</code> e poi <code>db/popolamento.sql</code> nel database già esistente (gli script non contengono <code>CREATE DATABASE</code>);</li>
                 <li>copiare <code>php/config.example.php</code> in <code>php/config.php</code> e scrivere i dati di accesso al database, con <code>debug</code> a <code>false</code>;</li>
                 <li>impostare i permessi: cartelle 755, file 644 (i file PHP non devono essere eseguibili), cartella <code>assets/upload</code> scrivibile dal server per le foto caricate;</li>

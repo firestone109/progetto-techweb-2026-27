@@ -1,0 +1,7 @@
+# Gli indirizzi che non esistono mostrano la nostra pagina 404. Vale anche per le cartelle
+# (assets/, css/…), così il server non ne elenca i file. Non serve indicare dove è installato il sito.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule . 404.php [L]
+</IfModule>

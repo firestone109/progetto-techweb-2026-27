@@ -21,7 +21,7 @@ function utente_corrente(): ?array
 {
     static $utente = false;
     if ($utente === false) {
-        if (!empty($GLOBALS['errore_grave'])) {
+        if (defined('ERRORE_GRAVE')) {
             return null;
         }
         $id = $_SESSION['utente_id'] ?? null;
@@ -69,6 +69,13 @@ function ritorno_valido(?string $url): ?string
     return null;
 }
 
+// Collegamento a una pagina riservata: chi non ha fatto l'accesso passa prima da accedi.php.
+function url_riservato(string $pagina): string
+{
+    return utente_corrente() === null ? 'accedi.php?ritorno=' . rawurlencode($pagina) : $pagina;
+}
+
+// Senza accesso mostra la pagina 401, che dopo il login riporta alla pagina richiesta.
 function richiedi_login(): array
 {
     $utente = utente_corrente();
@@ -76,8 +83,7 @@ function richiedi_login(): array
         $pagina = basename($_SERVER['SCRIPT_NAME']);
         $query = $_SERVER['QUERY_STRING'] ?? '';
         $ritorno = $pagina . ($query !== '' ? '?' . $query : '');
-        imposta_messaggio('info', 'Accedi per continuare.');
-        reindirizza('accedi.php?ritorno=' . rawurlencode($ritorno));
+        errore_http(401, $ritorno);
     }
     return $utente;
 }

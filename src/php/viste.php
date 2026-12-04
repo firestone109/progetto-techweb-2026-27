@@ -94,11 +94,11 @@ function html_foto_profilo(array $utente): string
     return componente('foto-profilo', ['file' => $utente['foto'], 'alt' => 'Foto profilo di ' . $utente['nome']]);
 }
 
-// Elenco di recensioni ricevute; $mostra_autore: link al profilo di chi l'ha scritta.
-function html_recensioni(array $recensioni, string $vuoto): string
+// Elenco di recensioni ricevute da $nome nel $ruolo di "host" o "pet sitter".
+function html_recensioni(array $recensioni, string $nome, string $ruolo): string
 {
     if ($recensioni === []) {
-        return componente('elenco-vuoto', ['testo' => $vuoto]);
+        return componente('recensioni-vuote', ['nome' => $nome, 'ruolo' => $ruolo]);
     }
     return componente('recensioni', [], [
         'voci' => compila_elenco('template/componenti/recensione.html', $recensioni, fn ($r) => [[

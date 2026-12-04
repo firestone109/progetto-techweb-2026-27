@@ -11,12 +11,12 @@
             <p class="nota-obbligatori">Tutti i campi sono obbligatori.</p>
             <div class="campo">
                 <label for="username">Nome utente</label>
-                <input type="text" id="username" name="username" value="{{username}}" required="required" maxlength="30" autocomplete="username" spellcheck="false" aria-describedby="errore-username" aria-invalid="{{invalido_username}}" />
+                <input type="text" id="username" name="username" value="{{username}}" required="required" maxlength="30" autocomplete="username" spellcheck="false" data-msg-required="Compila il campo Nome utente." aria-describedby="errore-username" aria-invalid="{{invalido_username}}" />
                 <span class="errore-campo" id="errore-username">{{errore_username}}</span>
             </div>
             <div class="campo">
                 <label for="password"><span lang="en">Password</span></label>
-                <input type="password" id="password" name="password" required="required" maxlength="72" autocomplete="current-password" data-mostra="si" aria-describedby="errore-password" aria-invalid="{{invalido_password}}" />
+                <input type="password" id="password" name="password" required="required" maxlength="72" autocomplete="current-password" data-mostra="si" data-msg-required="Compila il campo Password." aria-describedby="errore-password" aria-invalid="{{invalido_password}}" />
                 <span class="errore-campo" id="errore-password">{{errore_password}}</span>
             </div>
         </fieldset>

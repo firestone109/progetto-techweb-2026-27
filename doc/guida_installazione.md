@@ -97,7 +97,7 @@ Si carica **il contenuto di `src/`**, non le cartelle `db/` e `doc/`.
 
   Con il tunnel: `scp -P 8022 -r -p src/* nome_utente@localhost:public_html/` (e lo stesso per i file SQL).
 
-`src/*` non copia i file nascosti: controllare che sul server ci siano anche `php/.htaccess` e `html/.htaccess` (con FileZilla vanno copiati a mano se non compaiono).
+`src/*` non copia i file nascosti: controllare che sul server ci siano anche `.htaccess` (nella cartella principale), `php/.htaccess` e `html/.htaccess` (con FileZilla vanno copiati a mano se non compaiono).
 
 ### 2. Creare il database
 
@@ -131,10 +131,11 @@ Valori da inserire: `db_host` → `localhost`, `db_nome` → nome del database, 
 cd ~/public_html
 find . -type d -exec chmod 755 {} \;     # cartelle: leggibili e attraversabili
 find . -type f -exec chmod 644 {} \;     # file, compresi i .php: leggibili, non eseguibili
-chmod 777 assets/upload                  # le foto caricate dagli utenti vengono scritte qui
+chgrp www-data assets/upload             # gruppo del server web (il nome si vede con: ps aux | grep apache)
+chmod 775 assets/upload                  # le foto caricate dagli utenti vengono scritte qui
 ```
 
-I file PHP non devono essere eseguibili: li legge l'interprete del server. La cartella `assets/upload` deve essere scrivibile dal server web, che non è il proprietario dei file.
+I file PHP non devono essere eseguibili: li legge l'interprete del server. La cartella `assets/upload` deve essere scrivibile dal server web, che non è il proprietario dei file: per questo scrive tramite il gruppo. Non usare `777`, che permette la scrittura a tutti gli utenti del server; se `chgrp` non è permesso, chiedere ai tecnici del laboratorio.
 
 ---
 
@@ -160,7 +161,8 @@ Alla fine, reimportare `struttura.sql` e `popolamento.sql` per consegnare il sit
 | Pagina "Si è verificato un errore" | Dati di `php/config.php`; dettagli in `~/log/` |
 | Errore 403 su tutto il sito | Permessi delle cartelle (755) e dei file (644) |
 | Errore 500 solo dentro `php/` o `html/` | È il blocco dei `.htaccess`: è voluto |
-| Foto non salvate | `chmod 777 assets/upload` |
+| Errore 500 su tutto il sito | Il server non accetta il `.htaccess` della cartella principale: toglierlo, il sito funziona lo stesso |
+| Foto non salvate | Gruppo e permessi di `assets/upload` (`775`) |
 | Caratteri accentati sbagliati | Database e tabelle in `utf8mb4` (reimportare gli script SQL) |
 | Il sito non si apre da casa | Serve il tunnel della sezione 2, aperto in un terminale a parte |
 

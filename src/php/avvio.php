@@ -31,8 +31,13 @@ set_exception_handler(function (Throwable $e): void {
         exit;
     }
     // La pagina d'errore non deve interrogare di nuovo il database, che potrebbe essere la causa.
-    $GLOBALS['errore_grave'] = true;
+    define('ERRORE_GRAVE', true);
     errore_http(500);
 });
 
 avvia_sessione();
+
+// "index.php/qualcosa" non è un indirizzo del sito: senza questo controllo il server mostrerebbe index.php.
+if (($_SERVER['PATH_INFO'] ?? '') !== '') {
+    errore_http(404);
+}

@@ -1,6 +1,6 @@
 <?php
-// Validazione lato server. Le regole e i messaggi sono gli stessi di js/script.js,
-// che li legge dagli attributi dei campi (required, minlength, maxlength, pattern, data-*).
+// Validazione lato server. Le regole e i messaggi sono gli stessi dei campi nei template
+// (required, minlength, maxlength, pattern, data-msg-*), che js/script.js legge nel browser.
 // Il server rifà sempre tutti i controlli: il JavaScript si può disattivare o aggirare.
 
 // Lettere di qualunque alfabeto, spazi, apostrofi, punto e trattino ("Françoise", "D'Amico").
@@ -20,10 +20,8 @@ function controlla_testo(array &$errori, string $campo, string $valore, string $
         if ($obbligatorio) {
             $errori[$campo] = "Compila il campo $etichetta.";
         }
-    } elseif ($lunghezza < $min) {
-        $errori[$campo] = "$etichetta: scrivi almeno $min caratteri.";
-    } elseif ($lunghezza > $max) {
-        $errori[$campo] = "$etichetta: puoi scrivere al massimo $max caratteri.";
+    } elseif ($lunghezza < $min || $lunghezza > $max) {
+        $errori[$campo] = $etichetta . ': scrivi ' . ($min > 0 ? "da $min a $max" : "al massimo $max") . ' caratteri.';
     }
 }
 

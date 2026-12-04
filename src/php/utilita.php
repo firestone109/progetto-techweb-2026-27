@@ -29,24 +29,33 @@ function prendi_messaggio(): ?array
     return $messaggio;
 }
 
-function errore_http(int $codice): never
+// $ritorno serve solo per il codice 401: è la pagina a cui tornare dopo l'accesso.
+function errore_http(int $codice, ?string $ritorno = null): never
 {
     $testi = [
         400 => ['Richiesta non valida', 'La richiesta non è valida o la sessione è scaduta. Torna alla pagina precedente e riprova.'],
+        401 => ['Accedi per continuare', 'Questa pagina è riservata a chi ha un account. Dopo l\'accesso ci arrivi subito.'],
         403 => ['Accesso non consentito', 'Non hai i permessi per vedere questa pagina.'],
-        404 => ['Pagina non trovata', 'La pagina che cerchi non esiste o è stata eliminata.'],
+        404 => ['Pagina non trovata', 'Abbiamo seguito le impronte fin qui, ma questa pagina non c\'è: forse è stata eliminata, o l\'indirizzo contiene un errore.'],
         405 => ['Operazione non consentita', 'Questa pagina si usa solo inviando un modulo.'],
         500 => ['Si è verificato un errore', 'Qualcosa non ha funzionato da parte nostra. Riprova tra qualche minuto.'],
     ];
     [$titolo, $testo] = $testi[$codice] ?? $testi[500];
     http_response_code($codice);
+    $azioni = $codice === 401
+        ? componente('azioni-accesso', ['ritorno' => rawurlencode($ritorno ?? 'area-personale.php')])
+        : componente('azioni-errore');
     mostra_pagina([
         'titolo'      => $titolo,
         'descrizione' => $testo,
         'keywords'    => 'errore',
         'indicizza'   => false,
+        'inesistente' => $codice === 404,
         'contenuto'   => compila('pages/errore.html', [
             'titolo' => $titolo, 'testo' => $testo, 'codice' => $codice,
+        ], [
+            'illustrazione' => $codice === 404 ? componente('illustrazione-404') : '',
+            'azioni'        => $azioni,
         ]),
     ]);
 }
@@ -103,18 +112,19 @@ function data_italiana(string $data, bool $con_anno = true): string
 }
 
 // <time> leggibile dalle macchine, testo in italiano.
+// rtrim: la data può essere seguita da un punto o da una parentesi, senza spazi in mezzo.
 function html_data(string $data, bool $con_anno = true): string
 {
-    return componente('data', ['iso' => substr($data, 0, 10), 'testo' => data_italiana($data, $con_anno)]);
+    return rtrim(componente('data', ['iso' => substr($data, 0, 10), 'testo' => data_italiana($data, $con_anno)]));
 }
 
 function html_periodo(string $inizio, string $fine): string
 {
     $stesso_anno = substr($inizio, 0, 4) === substr($fine, 0, 4);
-    return componente('periodo', [], [
+    return rtrim(componente('periodo', [], [
         'inizio' => html_data($inizio, !$stesso_anno),
         'fine'   => html_data($fine),
-    ]);
+    ]));
 }
 
 function notti(string $inizio, string $fine): int

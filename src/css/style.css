@@ -1,8 +1,9 @@
 /* ==========================================================================
    Home Pals - foglio di stile per lo schermo (mobile first)
    Indice: 1. Palette e variabili  2. Base  3. Utilità e accessibilità
-   4. Struttura (testata, menu, briciole, piede)  5. Componenti
-   6. Pagine  7. Form  8. Tabelle  9. Punti di rottura  10. Movimento
+   4. Struttura (testata, menu, percorso e ricerca, piede)  5. Componenti
+   6. Pagine  7. Form  8. Tabelle  9. Griglie  10. Punti di rottura  11. Movimento
+   Misure in em: seguono la dimensione del testo dell'elemento in cui si trovano.
    ========================================================================== */
 
 /* 1. Palette e variabili ---------------------------------------------------
@@ -47,21 +48,19 @@
     --colore-errore-sfondo: #FDECEA;
     --colore-successo: #1E6B3A;
     --colore-successo-sfondo: #E6F4EA;
-    --colore-info-sfondo: #EAF8FB;
 
-    --ombra: 0 1rem 2.5rem rgba(15, 42, 48, 0.14);
-    --ombra-leggera: 0 1.25rem 3rem rgba(15, 42, 48, 0.08);
+    --ombra: 0 1.2em 2.8em rgba(15, 42, 48, 0.08);
 
     --font-testo: "Nunito", "Segoe UI", system-ui, -apple-system, Verdana, sans-serif;
     --font-titoli: "Fredoka", "Nunito", "Segoe UI", system-ui, sans-serif;
 
-    --raggio-piccolo: 1rem;
-    --raggio: 1.5rem;
-    --raggio-grande: 1.75rem;
-    --raggio-enorme: 2.5rem;
+    --raggio-piccolo: 0.95em;
+    --raggio: 1.4em;
+    --raggio-grande: 1.65em;
+    --raggio-enorme: 2.35em;
     --raggio-pillola: 999px;
-    --larghezza-massima: 75rem;
-    --margine-laterale: 1.25rem;
+    --larghezza-massima: 70.5em;
+    --margine-laterale: 1.2em;
 }
 
 /* Tema scuro. Si attiva con il pulsante del menu (data-tema="scuro" sull'elemento html,
@@ -104,10 +103,8 @@
     --colore-errore-sfondo: #3A1D1B;
     --colore-successo: #8FD9A8;
     --colore-successo-sfondo: #12301F;
-    --colore-info-sfondo: #10252A;
 
-    --ombra: 0 1rem 2.5rem rgba(0, 0, 0, 0.45);
-    --ombra-leggera: 0 1.25rem 3rem rgba(0, 0, 0, 0.35);
+    --ombra: 0 1.2em 2.8em rgba(0, 0, 0, 0.35);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -147,10 +144,8 @@
         --colore-errore-sfondo: #3A1D1B;
         --colore-successo: #8FD9A8;
         --colore-successo-sfondo: #12301F;
-        --colore-info-sfondo: #10252A;
 
-        --ombra: 0 1rem 2.5rem rgba(0, 0, 0, 0.45);
-        --ombra-leggera: 0 1.25rem 3rem rgba(0, 0, 0, 0.35);
+        --ombra: 0 1.2em 2.8em rgba(0, 0, 0, 0.35);
     }
 }
 
@@ -190,7 +185,7 @@ body {
     background-color: var(--colore-sfondo);
     color: var(--colore-testo);
     font-family: var(--font-testo);
-    font-size: 1.0625rem;
+    font-size: 1.0625em;
     line-height: 1.55;
     /* Le parole troppo lunghe (indirizzi email, link) vanno a capo invece di uscire
        dallo schermo, anche con la spaziatura del testo aumentata (criterio 1.4.12). */
@@ -208,15 +203,15 @@ h4 {
 }
 
 h1 {
-    font-size: clamp(2rem, 1.4rem + 2.6vw, 3rem);
+    font-size: clamp(1.9em, 1.3em + 2.6vw, 2.8em);
 }
 
 h2 {
-    font-size: clamp(1.75rem, 1.3rem + 2vw, 3rem);
+    font-size: clamp(1.65em, 1.2em + 2vw, 2.8em);
 }
 
 h3 {
-    font-size: 1.375rem;
+    font-size: 1.3em;
     line-height: 1.2;
 }
 
@@ -226,7 +221,7 @@ ol,
 dl,
 blockquote,
 figure {
-    margin: 0 0 1rem;
+    margin: 0 0 0.95em;
 }
 
 img {
@@ -272,7 +267,7 @@ b {
 
 /* Nascosto alla vista ma letto dagli screen reader: l'elemento viene spostato fuori
    dallo schermo, come nelle slide del corso (mai display: none o visibility: hidden). */
-.nascosto {
+.aiuti {
     position: absolute;
     left: -999em;
     width: 1px;
@@ -283,10 +278,10 @@ b {
 /* Fuori dallo schermo finché non riceve il focus, poi compare in alto a sinistra. */
 .salta-contenuto {
     position: fixed;
-    top: 0.5rem;
+    top: 0.45em;
     left: -999em;
     z-index: 10;
-    padding: 0.75rem 1.25rem;
+    padding: 0.7em 1.2em;
     border-radius: var(--raggio-pillola);
     background-color: var(--colore-scuro);
     color: var(--colore-su-scuro);
@@ -299,7 +294,7 @@ b {
 }
 
 .salta-contenuto:focus {
-    left: 0.5rem;
+    left: 0.45em;
 }
 
 .contenitore {
@@ -315,9 +310,9 @@ b {
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem 1.5rem;
-    padding-top: 1rem;
-    padding-bottom: 1rem;
+    gap: 0.7em 1.4em;
+    padding-top: 0.95em;
+    padding-bottom: 0.95em;
 }
 
 .logo {
@@ -328,7 +323,7 @@ b {
 .logo-disegno {
     display: block;
     width: auto;
-    height: 3.75rem;
+    height: 3.5em;
     aspect-ratio: 896 / 414;
 }
 
@@ -348,15 +343,15 @@ b {
 .menu ul {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: 0.25em;
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
 .menu-account {
-    margin-top: 0.75rem;
-    padding-top: 0.75rem;
+    margin-top: 0.7em;
+    padding-top: 0.7em;
     border-top: 2px solid var(--colore-bordo);
 }
 
@@ -365,8 +360,8 @@ b {
 .pulsante-link {
     display: flex;
     align-items: center;
-    min-height: 3rem;
-    padding: 0 1rem;
+    min-height: 2.8em;
+    padding: 0 0.95em;
     border-radius: var(--raggio-pillola);
     font-weight: 800;
     text-decoration: none;
@@ -413,9 +408,9 @@ b {
 .pulsante-tema::before {
     content: "";
     flex: 0 0 auto;
-    width: 1.125rem;
-    height: 1.125rem;
-    margin-right: 0.5rem;
+    width: 1.05em;
+    height: 1.05em;
+    margin-right: 0.45em;
     border: 2px solid currentColor;
     border-radius: 50%;
     background-image: linear-gradient(90deg, currentColor 50%, transparent 50%);
@@ -429,14 +424,14 @@ b {
 .menu-pulsante {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.45em;
 }
 
 .menu-pulsante-icona,
 .menu-pulsante-icona::before,
 .menu-pulsante-icona::after {
     display: block;
-    width: 1.25rem;
+    width: 1.2em;
     height: 3px;
     border-radius: 3px;
     background-color: currentColor;
@@ -454,30 +449,57 @@ b {
 }
 
 .menu-pulsante-icona::before {
-    top: -0.4rem;
+    top: -0.4em;
 }
 
 .menu-pulsante-icona::after {
-    top: 0.4rem;
+    top: 0.4em;
 }
 
 .js .menu.menu-chiuso {
     display: none;
 }
 
-.briciole {
+/* Sotto il menu: percorso a sinistra e ricerca a destra. */
+.barra {
     border-top: 2px solid var(--colore-bordo);
     border-bottom: 2px solid var(--colore-bordo);
-    font-size: 0.9375rem;
 }
 
-.briciole .contenitore {
+.barra-interno {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0 0.5rem;
-    padding-top: 0.5rem;
-    padding-bottom: 0.5rem;
+    justify-content: space-between;
+    gap: 0.45em 1.4em;
+    padding-top: 0.45em;
+    padding-bottom: 0.45em;
+}
+
+.briciole {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 0.55em;
+    font-size: 0.9em;
+}
+
+.briciole a {
+    padding: 0.2em 0;
+}
+
+.ricerca-barra {
+    display: flex;
+    flex: 0 1 19em;
+    gap: 0.45em;
+    margin: 0;
+}
+
+.ricerca-barra input[type="search"] {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 2.6em;
+    padding: 0.25em 0.8em;
 }
 
 .briciole p,
@@ -498,7 +520,7 @@ b {
 
 .briciole li + li::before {
     content: "›";
-    margin: 0 0.5rem;
+    margin: 0 0.55em;
     color: var(--colore-testo-tenue);
 }
 
@@ -507,43 +529,35 @@ b {
 }
 
 .piede {
-    margin-top: 4rem;
-    padding: 3.5rem 0 2rem;
+    margin-top: 3.8em;
+    padding: 3.3em 0 1.9em;
     background-color: var(--colore-sfondo-tenue);
 }
 
 .piede-colonne {
-    display: grid;
-    gap: 2rem;
+    gap: 1.9em;
 }
 
 .piede-marchio {
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.3em;
     font-family: var(--font-titoli);
-    font-size: 1.75rem;
+    font-size: 1.65em;
     font-weight: 600;
 }
 
 .piede-presentazione p:last-child {
-    max-width: 24rem;
+    max-width: 22.5em;
     color: var(--colore-testo-tenue);
 }
 
 .piede-menu {
-    gap: 1.5rem;
-}
-
-@supports (display: grid) {
-    .piede-menu {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
-    }
+    gap: 1.4em;
 }
 
 .piede h2 {
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.85em;
     font-family: var(--font-testo);
-    font-size: 0.875rem;
+    font-size: 0.85em;
     font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -556,16 +570,21 @@ b {
     list-style: none;
 }
 
-.piede li a {
+.piede li a,
+.piede .corrente span {
     display: inline-block;
-    padding: 0.35rem 0;
+    padding: 0.35em 0;
+}
+
+.piede .corrente span {
+    font-weight: 800;
 }
 
 .piede-note {
-    margin: 2rem 0 0;
-    padding-top: 1.5rem;
+    margin: 2.3em 0 0;
+    padding-top: 1.7em;
     border-top: 2px solid var(--colore-bordo);
-    font-size: 0.875rem;
+    font-size: 0.85em;
     color: var(--colore-testo-tenue);
 }
 
@@ -574,9 +593,9 @@ b {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    min-height: 3rem;
-    padding: 0.5rem 1.5rem;
+    gap: 0.45em;
+    min-height: 2.8em;
+    padding: 0.45em 1.4em;
     border: 2px solid transparent;
     border-radius: var(--raggio-pillola);
     font: inherit;
@@ -584,6 +603,7 @@ b {
     line-height: 1.2;
     text-align: center;
     text-decoration: none;
+    white-space: normal;
     cursor: pointer;
 }
 
@@ -619,8 +639,8 @@ b {
 }
 
 .pulsante-grande {
-    min-height: 3.5rem;
-    padding: 0.5rem 1.75rem;
+    min-height: 3.3em;
+    padding: 0.45em 1.65em;
     border-radius: var(--raggio);
 }
 
@@ -628,10 +648,18 @@ b {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.75rem;
-    margin: 1.5rem 0 0;
+    gap: 0.7em;
+    margin: 1.4em 0 0;
     padding: 0;
     list-style: none;
+}
+
+.azioni li {
+    max-width: 100%;
+}
+
+.azioni li .pulsante {
+    max-width: 100%;
 }
 
 .azioni form {
@@ -641,18 +669,18 @@ b {
 .link-freccia {
     display: inline-flex;
     align-items: center;
-    min-height: 2.75rem;
+    min-height: 2.6em;
     font-weight: 800;
 }
 
 .link-freccia::after {
     content: "→";
-    margin-left: 0.5rem;
+    margin-left: 0.45em;
 }
 
 .sopratitolo {
-    margin-bottom: 0.75rem;
-    font-size: 0.875rem;
+    margin-bottom: 0.85em;
+    font-size: 0.85em;
     font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -662,21 +690,22 @@ b {
 .pillola-sopra {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.5rem 1rem;
+    gap: 0.55em;
+    padding: 0.55em 1.15em;
     border-radius: var(--raggio-pillola);
     background-color: var(--colore-accento-chiaro);
     color: var(--colore-chip-testo);
-    font-size: 0.875rem;
+    font-size: 0.85em;
     font-weight: 800;
 }
 
 .pillola-sopra::before,
-.punti-fiducia li::before {
+.punti-fiducia li::before,
+.numero-zampa::before {
     content: "";
     flex: 0 0 auto;
-    width: 1.125rem;
-    height: 1.125rem;
+    width: 1.2em;
+    height: 1.2em;
     background-color: var(--colore-accento);
     -webkit-mask-image: url("../assets/img/zampa.svg");
     -webkit-mask-position: center;
@@ -691,8 +720,8 @@ b {
 .chip-lista {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.375rem;
-    margin: 0.5rem 0 0;
+    gap: 0.35em;
+    margin: 0.45em 0 0;
     padding: 0;
     list-style: none;
 }
@@ -701,23 +730,23 @@ b {
 .chip {
     min-width: 0;
     overflow-wrap: anywhere;
-    padding: 0.3rem 0.75rem;
+    padding: 0.35em 0.85em;
     border-radius: var(--raggio-pillola);
     background-color: var(--colore-chip-sfondo);
     color: var(--colore-chip-testo);
-    font-size: 0.875rem;
+    font-size: 0.85em;
     font-weight: 700;
 }
 
 /* Lo stato è scritto in parole; il colore è solo un aiuto in più. */
 .stato {
     display: inline-block;
-    padding: 0.3rem 0.75rem;
+    padding: 0.35em 0.85em;
     border: 2px solid currentColor;
     border-radius: var(--raggio-pillola);
     background-color: var(--colore-superficie);
     color: var(--colore-testo);
-    font-size: 0.875rem;
+    font-size: 0.85em;
     font-weight: 800;
 }
 
@@ -732,24 +761,17 @@ b {
 }
 
 .griglia-card {
-    gap: 2rem 1.5rem;
+    gap: 1.9em 1.4em;
     margin: 0;
     padding: 0;
     list-style: none;
-}
-
-@supports (display: grid) {
-    .griglia-card {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
-    }
 }
 
 .card {
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 0.875rem;
+    gap: 0.8em;
     height: 100%;
 }
 
@@ -772,21 +794,21 @@ b {
 
 .card-immagine .stato {
     position: absolute;
-    top: 0.75rem;
-    left: 0.75rem;
+    top: 0.85em;
+    left: 0.85em;
 }
 
 .foto-assente {
-    font-size: 0.875rem;
+    font-size: 0.85em;
     font-weight: 700;
 }
 
 .card-corpo {
-    padding: 0 0.25rem;
+    padding: 0 0.25em;
 }
 
 .card-titolo {
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.2em;
 }
 
 /* Tutta la card è cliccabile, ma il link resta solo sul titolo. */
@@ -794,7 +816,7 @@ b {
     content: "";
     position: absolute;
     inset: 0;
-    border-radius: var(--raggio);
+    border-radius: 1.1em;
 }
 
 .card-titolo a:focus-visible {
@@ -808,20 +830,20 @@ b {
 
 .card-dettaglio {
     margin: 0;
-    font-size: 0.9375rem;
+    font-size: 0.9em;
     color: var(--colore-testo-tenue);
 }
 
 .elenco-vuoto {
-    padding: 1.5rem;
+    padding: 1.4em;
     border: 2px dashed var(--colore-bordo-campo);
     border-radius: var(--raggio);
     color: var(--colore-testo-tenue);
 }
 
 .avviso {
-    margin: 1.5rem 0 0;
-    padding: 1rem 1.25rem;
+    margin: 1.4em 0 0;
+    padding: 0.95em 1.2em;
     border-left: 6px solid currentColor;
     border-radius: var(--raggio-piccolo);
     font-weight: 700;
@@ -837,13 +859,8 @@ b {
     color: var(--colore-errore);
 }
 
-.avviso-info {
-    background-color: var(--colore-info-sfondo);
-    color: var(--colore-testo);
-}
-
 .paginazione {
-    margin-top: 2.5rem;
+    margin-top: 2.35em;
     text-align: center;
 }
 
@@ -851,7 +868,7 @@ b {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.5rem;
+    gap: 0.45em;
     padding: 0;
     list-style: none;
 }
@@ -861,9 +878,9 @@ b {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 3rem;
-    min-height: 3rem;
-    padding: 0 1rem;
+    min-width: 2.8em;
+    min-height: 2.8em;
+    padding: 0 0.95em;
     border: 2px solid var(--colore-bordo-campo);
     border-radius: var(--raggio-pillola);
     font-weight: 800;
@@ -879,46 +896,45 @@ b {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 4rem;
-    height: 4rem;
+    width: 2.3em;
+    height: 2.3em;
     border-radius: 50%;
     background-color: var(--colore-accento);
     color: var(--colore-su-accento);
     font-family: var(--font-titoli);
-    font-size: 1.75rem;
+    font-size: 1.65em;
     font-weight: 600;
 }
 
 .foto-profilo {
-    width: 4rem;
-    height: 4rem;
+    width: 3.8em;
+    height: 3.8em;
     border-radius: 50%;
     object-fit: cover;
 }
 
 .recensioni {
-    display: grid;
-    gap: 1rem;
+    gap: 0.95em;
     padding: 0;
     list-style: none;
 }
 
 .recensione {
-    padding: 1.5rem;
+    padding: 1.4em;
     border: 2px solid var(--colore-bordo);
     border-radius: var(--raggio);
     background-color: var(--colore-superficie);
 }
 
 .recensione-autore {
-    margin-bottom: 0.25rem;
-    font-size: 1.25rem;
+    margin-bottom: 0.2em;
+    font-size: 1.2em;
 }
 
 .recensione-voto,
 .recensione-contesto {
-    margin-bottom: 0.5rem;
-    font-size: 0.9375rem;
+    margin-bottom: 0.55em;
+    font-size: 0.9em;
     color: var(--colore-testo-tenue);
 }
 
@@ -948,9 +964,7 @@ b {
 
 /* Coppie etichetta-valore (dl) */
 .dati {
-    display: grid;
-    grid-template-columns: minmax(8rem, auto) minmax(0, 1fr);
-    gap: 0.5rem 1.5rem;
+    gap: 0.45em 1.4em;
 }
 
 .dati dt {
@@ -962,7 +976,7 @@ b {
 }
 
 .riquadro {
-    padding: 1.5rem;
+    padding: 1.4em;
     border: 2px solid var(--colore-bordo);
     border-radius: var(--raggio-grande);
     background-color: var(--colore-superficie);
@@ -970,22 +984,22 @@ b {
 
 /* 6. Pagine ------------------------------------------------------------------ */
 .intestazione-pagina {
-    padding-top: 2.5rem;
-    padding-bottom: 1.5rem;
+    padding-top: 2.35em;
+    padding-bottom: 1.4em;
 }
 
 .intestazione-pagina p {
-    max-width: 40rem;
+    max-width: 35.5em;
     color: var(--colore-testo-tenue);
-    font-size: 1.125rem;
+    font-size: 1.05em;
 }
 
 .sezione {
-    margin-top: 3rem;
+    margin-top: 2.8em;
 }
 
 .testo-lungo {
-    max-width: 44rem;
+    max-width: 41.5em;
 }
 
 .sezione-prima {
@@ -996,25 +1010,25 @@ b {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem 1rem;
+    gap: 0.45em 0.9em;
 }
 
 .intestazione-profilo {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 1.5rem;
+    gap: 1.4em;
 }
 
 .intestazione-profilo .avatar,
 .intestazione-profilo .foto-profilo {
-    width: 6rem;
-    height: 6rem;
-    font-size: 2.5rem;
+    width: 2.4em;
+    height: 2.4em;
+    font-size: 2.35em;
 }
 
 .intestazione-profilo h1 {
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.1em;
 }
 
 .intestazione-profilo p {
@@ -1022,57 +1036,65 @@ b {
 }
 
 /* Ricerca: filtri e risultati affiancati sugli schermi larghi */
-/* minmax(0, 1fr): la colonna non si allarga oltre lo schermo per far stare il contenuto. */
 .ricerca-layout,
 .dettaglio-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2.5rem;
+    gap: 2.35em;
 }
 
 .titolo-riquadro {
-    font-size: 1.375rem;
+    font-size: 1.3em;
 }
 
 .gruppo-campi {
     min-width: 0;
-    margin: 0 0 1.25rem;
+    margin: 0 0 1.2em;
     padding: 0;
     border: 0;
 }
 
 .gruppo-campi legend {
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.45em;
     padding: 0;
     font-weight: 800;
 }
 
 .filtri .azioni {
-    margin-top: 0.5rem;
+    margin-top: 0.45em;
+}
+
+/* Filtri a scomparsa su schermi piccoli: attivi solo se il JavaScript ha creato il pulsante. */
+.filtri-pulsante::after {
+    content: "▾";
+}
+
+.filtri-pulsante[aria-expanded="true"]::after {
+    content: "▴";
+}
+
+.filtri-pulsante + div {
+    margin-top: 1.2em;
+}
+
+.js .filtri-chiusi {
+    display: none;
 }
 
 .risultati h2 {
-    font-size: 1.5rem;
+    font-size: 1.4em;
 }
 
 /* Dettaglio di inserzioni, animali e profili */
 .dettaglio-laterale {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: 1.4em;
 }
 
 .galleria {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
-    gap: 0.75rem;
+    gap: 0.7em;
     margin: 0;
     padding: 0;
     list-style: none;
-}
-
-.galleria li:first-child {
-    grid-column: 1 / -1;
 }
 
 .galleria img,
@@ -1084,15 +1106,15 @@ b {
 }
 
 .foto-dettaglio {
-    max-width: 30rem;
+    max-width: 28em;
     aspect-ratio: 1 / 1;
 }
 
 .persona {
     display: flex;
     align-items: center;
-    gap: 1rem;
-    margin-bottom: 1rem;
+    gap: 0.95em;
+    margin-bottom: 0.95em;
 }
 
 .persona p {
@@ -1106,7 +1128,7 @@ b {
 .elenco-in-linea {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.375rem;
+    gap: 0.35em;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -1115,39 +1137,38 @@ b {
 .elenco-in-linea li {
     min-width: 0;
     overflow-wrap: anywhere;
-    padding: 0.2rem 0.75rem;
+    padding: 0.2em 0.8em;
     border-radius: var(--raggio-pillola);
     background-color: var(--colore-sfondo-tenue);
-    font-size: 0.9375rem;
+    font-size: 0.9em;
     font-weight: 700;
 }
 
 .elenco-link {
-    padding-left: 1.25rem;
+    padding-left: 1.2em;
 }
 
 .elenco-link li {
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.45em;
 }
 
 .dati-impilati {
-    grid-template-columns: 1fr;
-    gap: 0.25rem;
+    gap: 0.25em;
 }
 
 .dati-impilati dd {
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.7em;
 }
 
 .domande dt {
-    margin-top: 1.5rem;
+    margin-top: 1.2em;
     font-family: var(--font-titoli);
-    font-size: 1.25rem;
+    font-size: 1.2em;
     font-weight: 600;
 }
 
 .domande dd {
-    margin: 0.5rem 0 0;
+    margin: 0.45em 0 0;
 }
 
 .riquadro-evidenza {
@@ -1163,7 +1184,7 @@ b {
 .indice-sezioni ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.45em;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -1172,34 +1193,47 @@ b {
 .indice-sezioni a {
     display: inline-flex;
     align-items: center;
-    min-height: 2.75rem;
-    padding: 0 1rem;
+    min-height: 2.6em;
+    padding: 0 0.95em;
     border-radius: var(--raggio-pillola);
     background-color: var(--colore-sfondo-tenue);
     font-weight: 700;
 }
 
 .pulsante-piccolo {
-    min-height: 2.75rem;
-    padding: 0.25rem 1rem;
-    font-size: 0.9375rem;
+    min-height: 2.95em;
+    padding: 0.25em 1.05em;
+    font-size: 0.9em;
 }
 
 .azioni-tabella {
-    gap: 0.5rem;
+    gap: 0.45em;
+}
+
+/* Link isolati alti almeno 24px (criterio 2.5.8), senza spostare il testo intorno. */
+.azioni a:not(.pulsante),
+.riepilogo-errori a,
+.tabella a:not(.pulsante),
+.elenco-link a,
+.recensione a,
+.persona a,
+.dati a,
+.sezione > p > a:not(.pulsante),
+.modulo > p > a {
+    padding: 0.2em 0;
 }
 
 .foto-attuale {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 1rem;
-    margin-bottom: 1.25rem;
+    gap: 0.95em;
+    margin-bottom: 1.2em;
 }
 
 .foto-attuale img {
-    width: 8rem;
-    height: 8rem;
+    width: 7.5em;
+    height: 7.5em;
     object-fit: cover;
     border-radius: var(--raggio-piccolo);
 }
@@ -1207,18 +1241,52 @@ b {
 .casella-singola {
     display: flex;
     align-items: center;
-    gap: 0.625rem;
+    gap: 0.6em;
     margin: 0;
     font-weight: 700;
 }
 
 .pagina-modulo .intestazione-pagina,
 .pagina-modulo .modulo {
-    max-width: 44rem;
+    max-width: 41.5em;
 }
 
 .pagina-modulo h2 {
-    font-size: 1.75rem;
+    font-size: 1.65em;
+}
+
+/* Pagina 404: lo zero è l'impronta di una zampa */
+.numero-404 {
+    display: flex;
+    align-items: center;
+    gap: 0.1em;
+    margin: 0 0 0.15em;
+    font-family: var(--font-titoli);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--colore-evidenza-testo);
+}
+
+.pagina-errore .numero-404 {
+    font-size: clamp(4.7em, 3.8em + 6vw, 8.5em);
+    color: var(--colore-evidenza-testo);
+}
+
+.numero-zampa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1em;
+    height: 1em;
+    border-radius: 50%;
+    background-color: var(--colore-accento);
+    transform: rotate(12deg);
+}
+
+.numero-zampa::before {
+    width: 0.62em;
+    height: 0.62em;
+    background-color: var(--colore-su-accento);
 }
 
 /* Home: sezione introduttiva */
@@ -1226,23 +1294,23 @@ b {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 3.5rem;
-    padding-top: 2rem;
-    padding-bottom: 4rem;
+    gap: 3.3em;
+    padding-top: 1.9em;
+    padding-bottom: 3.8em;
 }
 
 .eroe-testo {
-    flex: 1 1 32rem;
+    flex: 1 1 30em;
     min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 1.5rem;
+    gap: 1.4em;
 }
 
 .eroe h1 {
     margin: 0;
-    font-size: clamp(2.5rem, 1.6rem + 4vw, 4.5rem);
+    font-size: clamp(2.35em, 1.5em + 4vw, 4.2em);
     line-height: 1.02;
     letter-spacing: -0.01em;
 }
@@ -1257,9 +1325,9 @@ b {
 }
 
 .eroe-sottotitolo {
-    max-width: 34rem;
+    max-width: 27em;
     margin: 0;
-    font-size: 1.25rem;
+    font-size: 1.2em;
     color: var(--colore-testo-tenue);
 }
 
@@ -1270,18 +1338,18 @@ b {
 .punti-fiducia {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem 1.75rem;
+    gap: 0.8em 1.85em;
     margin: 0;
     padding: 0;
     list-style: none;
-    font-size: 0.9375rem;
+    font-size: 0.9em;
     font-weight: 700;
 }
 
 .punti-fiducia li {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.55em;
 }
 
 .punti-fiducia li::before {
@@ -1290,12 +1358,12 @@ b {
 
 .ricerca-rapida {
     width: 100%;
-    max-width: 40rem;
-    padding: 1rem;
+    max-width: 37.5em;
+    padding: 0.95em;
     border: 2px solid var(--colore-bordo);
     border-radius: var(--raggio-grande);
     background-color: var(--colore-superficie);
-    box-shadow: var(--ombra-leggera);
+    box-shadow: var(--ombra);
 }
 
 .ricerca-rapida fieldset {
@@ -1306,27 +1374,27 @@ b {
 }
 
 .ricerca-rapida legend {
-    padding: 0 0.25rem 0.75rem;
+    padding: 0 0.25em 0.7em;
     font-weight: 800;
 }
 
 .ricerca-campi {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.45em;
 }
 
 .ricerca-campo {
-    flex: 1 1 9rem;
+    flex: 1 1 8.5em;
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: 0.25em;
     margin: 0;
 }
 
 .ricerca-campo label {
-    font-size: 0.75rem;
+    font-size: 0.75em;
     font-weight: 800;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -1345,7 +1413,7 @@ b {
 
 /* Fasce a tutta larghezza */
 .fascia {
-    padding: 3.5rem 0;
+    padding: 3.3em 0;
 }
 
 .fascia-tenue {
@@ -1357,8 +1425,8 @@ b {
     flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 2rem;
+    gap: 0.95em;
+    margin-bottom: 1.9em;
 }
 
 .fascia-intestazione h2 {
@@ -1366,10 +1434,8 @@ b {
 }
 
 .passi {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-    gap: 1.5rem;
-    margin: 2rem 0;
+    gap: 1.4em;
+    margin: 1.9em 0;
     padding: 0;
     list-style: none;
 }
@@ -1377,15 +1443,15 @@ b {
 .passo {
     display: flex;
     flex-direction: column;
-    gap: 0.875rem;
-    padding: 2rem;
+    gap: 0.8em;
+    padding: 1.9em;
     border-radius: var(--raggio-grande);
     background-color: var(--colore-superficie);
 }
 
 .passo h3 {
     margin: 0;
-    font-size: 1.625rem;
+    font-size: 1.55em;
 }
 
 .passo p {
@@ -1397,13 +1463,13 @@ b {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 3.5rem;
-    height: 3.5rem;
+    width: 2.15em;
+    height: 2.15em;
     border-radius: 50%;
     background-color: var(--colore-accento);
     color: var(--colore-su-accento);
     font-family: var(--font-titoli);
-    font-size: 1.625rem;
+    font-size: 1.55em;
     font-weight: 600;
 }
 
@@ -1418,30 +1484,28 @@ b {
 }
 
 .inviti {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-    gap: 1.5rem;
+    gap: 1.4em;
 }
 
 .invito {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 1rem;
-    min-height: 18rem;
-    padding: 2.5rem 2rem;
+    gap: 0.95em;
+    min-height: 17em;
+    padding: 2.35em 1.9em;
     border-radius: var(--raggio-enorme);
 }
 
 .invito h2 {
     margin: 0;
-    max-width: 22rem;
-    font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+    max-width: 10.5em;
+    font-size: clamp(1.65em, 1.3em + 1.5vw, 2.35em);
 }
 
 .invito p {
     margin: 0;
-    max-width: 22rem;
+    max-width: 20.5em;
 }
 
 .invito .pulsante {
@@ -1473,22 +1537,22 @@ b {
 
 /* 7. Form -------------------------------------------------------------------- */
 .modulo {
-    max-width: 44rem;
+    max-width: 41.5em;
 }
 
 .modulo fieldset {
     min-width: 0;
-    margin: 0 0 2rem;
-    padding: 1.5rem;
+    margin: 0 0 1.9em;
+    padding: 1.4em;
     border: 2px solid var(--colore-bordo);
     border-radius: var(--raggio-grande);
     background-color: var(--colore-superficie);
 }
 
 .modulo legend {
-    padding: 0 0.5rem;
+    padding: 0 0.35em;
     font-family: var(--font-titoli);
-    font-size: 1.375rem;
+    font-size: 1.3em;
     font-weight: 600;
 }
 
@@ -1499,12 +1563,11 @@ b {
 .campo {
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
-    margin: 0 0 1.25rem;
+    gap: 0.35em;
+    margin: 0 0 1.2em;
 }
 
-.campo label,
-.etichetta-gruppo {
+.campo label {
     font-weight: 800;
 }
 
@@ -1513,8 +1576,8 @@ b {
     color: var(--colore-testo-tenue);
 }
 
-.aiuto {
-    font-size: 0.9375rem;
+.suggerimento {
+    font-size: 0.9em;
     color: var(--colore-testo-tenue);
 }
 
@@ -1535,8 +1598,8 @@ input[type="file"],
 select,
 textarea {
     width: 100%;
-    min-height: 3rem;
-    padding: 0.625rem 0.875rem;
+    min-height: 2.8em;
+    padding: 0.6em 0.8em;
     border: 2px solid var(--colore-bordo-campo);
     border-radius: var(--raggio-piccolo);
     background-color: var(--colore-sfondo-campo);
@@ -1544,7 +1607,7 @@ textarea {
 }
 
 textarea {
-    min-height: 8rem;
+    min-height: 7.5em;
     resize: vertical;
 }
 
@@ -1568,13 +1631,13 @@ textarea {
 }
 
 .contatore {
-    font-size: 0.875rem;
+    font-size: 0.85em;
     color: var(--colore-testo-tenue);
 }
 
 .riepilogo-errori {
-    margin: 0 0 2rem;
-    padding: 1.25rem 1.5rem;
+    margin: 0 0 1.9em;
+    padding: 1.2em 1.4em;
     border: 3px solid var(--colore-errore);
     border-radius: var(--raggio);
     background-color: var(--colore-errore-sfondo);
@@ -1599,9 +1662,7 @@ textarea {
 }
 
 .caselle {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
-    gap: 0.25rem 1rem;
+    gap: 0.25em 0.95em;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -1611,15 +1672,15 @@ textarea {
 .scelte-voto li {
     display: flex;
     align-items: center;
-    gap: 0.625rem;
-    min-height: 2.75rem;
+    gap: 0.6em;
+    min-height: 2.6em;
 }
 
 input[type="checkbox"],
 input[type="radio"] {
     flex: 0 0 auto;
-    width: 1.375rem;
-    height: 1.375rem;
+    width: 1.45em;
+    height: 1.45em;
     margin: 0;
     accent-color: var(--colore-evidenza-testo);
 }
@@ -1627,7 +1688,7 @@ input[type="radio"] {
 .scelte-voto {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem 1.5rem;
+    gap: 0.25em 1.4em;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -1635,8 +1696,8 @@ input[type="radio"] {
 
 .mostra-password {
     align-self: flex-start;
-    min-height: 2.75rem;
-    padding: 0.25rem 1rem;
+    min-height: 2.6em;
+    padding: 0.25em 0.95em;
     border: 2px solid var(--colore-bordo-campo);
     border-radius: var(--raggio-pillola);
     background-color: transparent;
@@ -1646,10 +1707,8 @@ input[type="radio"] {
 }
 
 .foto-esistenti {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
-    gap: 1rem;
-    margin: 0 0 1.25rem;
+    gap: 0.95em;
+    margin: 0 0 1.2em;
     padding: 0;
     list-style: none;
 }
@@ -1664,8 +1723,8 @@ input[type="radio"] {
 .foto-esistenti label {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    margin-top: 0.5rem;
+    gap: 0.45em;
+    margin-top: 0.45em;
     font-weight: 700;
 }
 
@@ -1682,16 +1741,16 @@ input[type="radio"] {
 }
 
 .tabella caption {
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.55em;
     font-family: var(--font-titoli);
-    font-size: 1.375rem;
+    font-size: 1.3em;
     font-weight: 600;
     text-align: left;
 }
 
 .tabella th,
 .tabella td {
-    padding: 0.75rem;
+    padding: 0.7em;
     border-bottom: 2px solid var(--colore-bordo);
     text-align: left;
     vertical-align: top;
@@ -1723,15 +1782,15 @@ input[type="radio"] {
     }
 
     .tabella tr {
-        margin-bottom: 1rem;
-        padding: 0.75rem 1rem;
+        margin-bottom: 0.95em;
+        padding: 0.7em 0.95em;
         border: 2px solid var(--colore-bordo);
         border-radius: var(--raggio);
     }
 
     .tabella th,
     .tabella td {
-        padding: 0.375rem 0;
+        padding: 0.35em 0;
         border: 0;
     }
 
@@ -1741,10 +1800,73 @@ input[type="radio"] {
     }
 }
 
-/* 9. Punti di rottura ------------------------------------------------------------- */
+/* 9. Griglie: chi non conosce display: grid vede gli stessi contenuti in colonna. ------------- */
+@supports (display: grid) {
+    .piede-menu {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.4em), 1fr));
+    }
+
+    .griglia-card {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 14.5em), 1fr));
+    }
+
+    .piede-colonne,
+    .recensioni {
+        display: grid;
+    }
+
+    .dati {
+        display: grid;
+        grid-template-columns: minmax(7.5em, auto) minmax(0, 1fr);
+    }
+
+    /* minmax(0, 1fr): la colonna non si allarga oltre lo schermo per far stare il contenuto. */
+    .ricerca-layout,
+    .dettaglio-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .galleria {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5em), 1fr));
+    }
+
+    .galleria li:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .dati-impilati {
+        grid-template-columns: 1fr;
+    }
+
+    .passi {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 15em), 1fr));
+    }
+
+    .inviti {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 19em), 1fr));
+    }
+
+    .caselle {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 12em), 1fr));
+    }
+
+    .foto-esistenti {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.4em), 1fr));
+    }
+}
+
+/* 10. Punti di rottura ------------------------------------------------------------- */
 @media screen and (min-width: 40em) {
     :root {
-        --margine-laterale: 2rem;
+        --margine-laterale: 1.9em;
     }
 
     .ricerca-invio {
@@ -1752,22 +1874,22 @@ input[type="radio"] {
     }
 
     .fascia {
-        padding: 6rem 0;
+        padding: 5.6em 0;
     }
 
     .invito {
-        padding: 3rem;
-        min-height: 21rem;
+        padding: 2.8em;
+        min-height: 20em;
     }
 
     .modulo fieldset {
-        padding: 2rem;
+        padding: 1.9em;
     }
 }
 
 @media screen and (min-width: 64em) {
     .logo-disegno {
-        height: 4.5rem;
+        height: 4.2em;
     }
 
     .menu {
@@ -1775,7 +1897,7 @@ input[type="radio"] {
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 1rem;
+        gap: 0.95em;
         width: auto;
         flex: 1 1 auto;
     }
@@ -1791,7 +1913,7 @@ input[type="radio"] {
     }
 
     .menu-voci {
-        margin-left: 1rem;
+        margin-left: 0.95em;
     }
 
     .menu-account {
@@ -1800,8 +1922,17 @@ input[type="radio"] {
         border-top: 0;
     }
 
-    .menu-pulsante {
+    .menu-pulsante,
+    .filtri-pulsante {
         display: none;
+    }
+
+    .js .filtri-chiusi {
+        display: block;
+    }
+
+    .filtri-pulsante + div {
+        margin-top: 0;
     }
 
     .pulsante-link {
@@ -1809,33 +1940,33 @@ input[type="radio"] {
     }
 
     .eroe {
-        padding-bottom: 6rem;
+        padding-bottom: 5.6em;
     }
 
     .eroe-illustrazione {
         position: relative;
         display: block;
-        flex: 1 1 22rem;
+        flex: 1 1 20.5em;
         min-width: 0;
-        height: 32rem;
+        height: 30em;
     }
 
     .eroe-macchia {
         position: absolute;
         top: 0;
         right: 0;
-        width: 17rem;
-        height: 17rem;
+        width: 16em;
+        height: 16em;
         border-radius: 58% 42% 55% 45% / 48% 56% 44% 52%;
         background-color: var(--colore-accento);
     }
 
     .eroe-cerchio {
         position: absolute;
-        left: 0.5rem;
-        bottom: 6rem;
-        width: 7rem;
-        height: 7rem;
+        left: 0.45em;
+        bottom: 5.6em;
+        width: 6.6em;
+        height: 6.6em;
         border-radius: 50%;
         background-color: var(--colore-sfondo-tenue);
     }
@@ -1843,11 +1974,11 @@ input[type="radio"] {
     .eroe-arco {
         position: absolute;
         left: 50%;
-        top: 2rem;
-        width: 21rem;
-        height: 28rem;
-        margin-left: -10.5rem;
-        border-radius: 11rem 11rem 2.5rem 2.5rem;
+        top: 1.9em;
+        width: 20em;
+        height: 26.5em;
+        margin-left: -9.9em;
+        border-radius: 10.5em 10.5em 2.35em 2.35em;
         background-color: var(--colore-primario-chiaro);
     }
 
@@ -1864,12 +1995,12 @@ input[type="radio"] {
     }
 
     .ricerca-layout {
-        grid-template-columns: 18rem minmax(0, 1fr);
+        grid-template-columns: 17em minmax(0, 1fr);
         align-items: start;
     }
 
     .dettaglio-layout {
-        grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+        grid-template-columns: minmax(0, 2fr) minmax(15em, 1fr);
         align-items: start;
     }
 }
@@ -1896,7 +2027,7 @@ input[type="radio"] {
     }
 }
 
-/* 10. Movimento: transizioni solo se l'utente non ha chiesto di ridurle. ---------------- */
+/* 11. Movimento: transizioni solo se l'utente non ha chiesto di ridurle. ---------------- */
 @media (prefers-reduced-motion: no-preference) {
     html {
         scroll-behavior: smooth;
@@ -1911,9 +2042,5 @@ input[type="radio"] {
 
     .card:hover .card-immagine img {
         transform: scale(1.03);
-    }
-
-    .salta-contenuto {
-        transition: transform 0.2s ease;
     }
 }

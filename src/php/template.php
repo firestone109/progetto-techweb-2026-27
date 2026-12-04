@@ -98,6 +98,18 @@ function menu_principale(?string $attiva): string
     ]);
 }
 
+// Voci del piè di pagina: [url => etichetta]. La pagina corrente non è un link (niente link circolari).
+function voci_piede(array $voci): string
+{
+    $corrente = $_GET === [] ? basename($_SERVER['SCRIPT_NAME']) : '';
+    $html = '';
+    foreach ($voci as $url => $etichetta) {
+        $testo = ['url' => $url, 'etichetta' => $etichetta, 'lingua' => 'it'];
+        $html .= componente($url === $corrente ? 'voce-menu-corrente' : 'voce-menu', $testo);
+    }
+    return $html;
+}
+
 // $briciole: elenco di [etichetta, url] dopo "Home"; l'ultima è la pagina corrente (url null).
 function briciole(array $briciole): string
 {
@@ -115,13 +127,23 @@ function briciole(array $briciole): string
             $html .= componente('briciola', $testo + ['url' => $b[1]]);
         }
     }
-    return componente('briciole', [], ['voci' => $html]);
+    return $html;
+}
+
+// Con un indirizzo inesistente in una sottocartella i collegamenti relativi devono risalire ("../").
+function risali(string $html): string
+{
+    $richiesto = explode('?', $_SERVER['REQUEST_URI'])[0];
+    $livelli = substr_count($richiesto, '/') - substr_count($_SERVER['SCRIPT_NAME'], '/');
+    return $livelli <= 0 ? $html
+        : preg_replace('/ (href|src|action)="(?!#|[a-z]+:)/', '$0' . str_repeat('../', $livelli), $html);
 }
 
 /**
  * Stampa la pagina completa e termina lo script.
  * Chiavi di $p: titolo, descrizione, keywords, contenuto (html), attiva (voce di menu),
- * briciole (array), indicizza (bool, default true), home (bool).
+ * briciole (array), indicizza (bool, default true), home (bool), canonico (URL, se la pagina ha più indirizzi),
+ * ricerca (bool, default true: campo di ricerca in alto), inesistente (bool: pagina 404).
  */
 function mostra_pagina(array $p): never
 {
@@ -132,23 +154,37 @@ function mostra_pagina(array $p): never
     $messaggio = prendi_messaggio();
     $html_messaggio = $messaggio === null ? '' : componente('messaggio', $messaggio);
 
+    // La home ha già la ricerca in primo piano e non ha il percorso.
+    $html_barra = $home ? '' : componente('barra', [], [
+        'briciole' => briciole($p['briciole'] ?? [[$p['titolo'], null]]),
+        'ricerca'  => ($p['ricerca'] ?? true) ? componente('ricerca') : '',
+    ]);
+
     header('Content-Type: text/html; charset=utf-8');
     header('X-Content-Type-Options: nosniff');
     header('Referrer-Policy: same-origin');
 
-    echo compila('template/pagina.html', [
-        'titolo'      => $titolo,
-        'descrizione' => $p['descrizione'],
+    $html = compila('template/pagina.html', [
+        'titolo'       => $titolo,
+        'descrizione'  => $p['descrizione'],
         // Il nome del sito è la prima parola chiave di ogni pagina.
-        'keywords'    => NOME_SITO . ($p['keywords'] === '' ? '' : ', ' . $p['keywords']),
-        'robots'      => ($p['indicizza'] ?? true) ? 'index, follow' : 'noindex, nofollow',
-        'anno'        => date('Y'),
+        'keywords'     => NOME_SITO . ($p['keywords'] === '' ? '' : ', ' . $p['keywords']),
+        'robots'       => ($p['indicizza'] ?? true) ? 'index, follow' : 'noindex, nofollow',
+        'anno'         => date('Y'),
     ], [
+        'canonico'  => isset($p['canonico']) ? componente('canonico', ['url' => $p['canonico']]) : '',
         'logo'      => $logo,
         'menu'      => menu_principale($p['attiva'] ?? null),
-        'briciole'  => $home ? '' : briciole($p['briciole'] ?? [[$p['titolo'], null]]),
+        'barra'     => $html_barra,
         'messaggio' => $html_messaggio,
         'contenuto' => $p['contenuto'],
+        'piede_esplora' => voci_piede(['annunci.php' => 'Inserzioni', 'come-funziona.php' => 'Come funziona']),
+        'piede_account' => voci_piede([
+            url_riservato('area-personale.php')    => 'Area personale',
+            url_riservato('annuncio-modifica.php') => "Pubblica un'inserzione",
+        ]),
+        'piede_informazioni' => voci_piede(['accessibilita.php' => 'Accessibilità', 'crediti.php' => 'Crediti delle immagini']),
     ]);
+    echo ($p['inesistente'] ?? false) ? risali($html) : $html;
     exit;
 }

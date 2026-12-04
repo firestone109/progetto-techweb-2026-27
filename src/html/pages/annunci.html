@@ -5,44 +5,46 @@
     </div>
 
     <div class="ricerca-layout">
-        <form class="filtri riquadro" action="annunci.php" method="get" aria-labelledby="titolo-filtri">
+        <form class="filtri riquadro" role="search" action="annunci.php" method="get" aria-labelledby="titolo-filtri">
             <h2 id="titolo-filtri" class="titolo-riquadro">Filtra le inserzioni</h2>
-            <div class="campo">
-                <label for="citta">Città</label>
-                <input type="text" id="citta" name="citta" value="{{citta}}" maxlength="50" list="elenco-citta" autocomplete="address-level2" />
-                <datalist id="elenco-citta">{{opzioni_citta}}</datalist>
-            </div>
-            <fieldset class="gruppo-campi">
-                <legend>Periodo in cui sei disponibile</legend>
+            <div id="campi-filtri">
                 <div class="campo">
-                    <label for="dal">Dal</label>
-                    <input type="date" id="dal" name="dal" value="{{dal}}" aria-describedby="errore-dal" aria-invalid="{{invalido_dal}}" />
-                    <span class="errore-campo" id="errore-dal">{{errore_dal}}</span>
+                    <label for="citta">Città</label>
+                    <input type="text" id="citta" name="citta" value="{{citta}}" maxlength="50" list="elenco-citta" autocomplete="address-level2" />
+                    <datalist id="elenco-citta">{{opzioni_citta}}</datalist>
+                </div>
+                <fieldset class="gruppo-campi">
+                    <legend>Periodo in cui sei disponibile</legend>
+                    <div class="campo">
+                        <label for="dal">Dal</label>
+                        <input type="date" id="dal" name="dal" value="{{dal}}" aria-describedby="errore-dal" aria-invalid="{{invalido_dal}}" />
+                        <span class="errore-campo" id="errore-dal">{{errore_dal}}</span>
+                    </div>
+                    <div class="campo">
+                        <label for="al">Al</label>
+                        <input type="date" id="al" name="al" value="{{al}}" aria-describedby="errore-al" aria-invalid="{{invalido_al}}" />
+                        <span class="errore-campo" id="errore-al">{{errore_al}}</span>
+                    </div>
+                </fieldset>
+                <div class="campo">
+                    <label for="specie">Animali</label>
+                    <select id="specie" name="specie">
+                        <option value="">Tutti</option>
+                        {{opzioni_specie}}
+                    </select>
                 </div>
                 <div class="campo">
-                    <label for="al">Al</label>
-                    <input type="date" id="al" name="al" value="{{al}}" aria-describedby="errore-al" aria-invalid="{{invalido_al}}" />
-                    <span class="errore-campo" id="errore-al">{{errore_al}}</span>
+                    <label for="tipo">Tipo di alloggio</label>
+                    <select id="tipo" name="tipo">
+                        <option value="">Tutti</option>
+                        {{opzioni_tipo}}
+                    </select>
                 </div>
-            </fieldset>
-            <div class="campo">
-                <label for="specie">Animali</label>
-                <select id="specie" name="specie">
-                    <option value="">Tutti</option>
-                    {{opzioni_specie}}
-                </select>
+                <ul class="azioni">
+                    <li><input type="submit" class="pulsante pulsante-primario" value="Applica i filtri" /></li>
+                    {{azzera}}
+                </ul>
             </div>
-            <div class="campo">
-                <label for="tipo">Tipo di alloggio</label>
-                <select id="tipo" name="tipo">
-                    <option value="">Tutti</option>
-                    {{opzioni_tipo}}
-                </select>
-            </div>
-            <ul class="azioni">
-                <li><input type="submit" class="pulsante pulsante-primario" value="Applica i filtri" /></li>
-                <li><a href="annunci.php">Azzera i filtri</a></li>
-            </ul>
         </form>
 
         <section class="risultati" aria-labelledby="titolo-risultati">

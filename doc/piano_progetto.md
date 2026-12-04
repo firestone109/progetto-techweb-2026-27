@@ -170,7 +170,7 @@ Perché questa forma e non un MVC "completo" con front controller unico (`index.
 **HTML**: landmark `header`, `nav` (con `aria-label` per menu e breadcrumb), `main id="contenuto"`, `footer`; un `h1` per pagina, `h2` per le sezioni, `h3` per gli elementi delle liste; inserzioni come `article` in una `ul`; `dl` per i dati; `time datetime` per le date; tabelle solo in area personale e admin.
 
 **CSS**
-- Mobile first; breakpoint `min-width: 40em` e `64em`; unità relative (`rem`, `em`, `%`, `fr`); righe di testo massimo 40em; interlinea 1,5.
+- Mobile first; breakpoint `min-width: 40em` e `64em`; unità relative (`em`, `%`, `fr`); righe di testo massimo 40em; interlinea 1,5.
 - Card: `grid-template-columns: repeat(auto-fill, minmax(17em, 1fr))`; immagini con `aspect-ratio` e `object-fit`.
 - **Palette modificabile**: tutti i colori in variabili su `:root` all'inizio di `style.css` (circa 12 token: sfondo, superficie, testo, testo secondario, primario, accento, link, link visitato, focus, errore, successo, avviso). Cambiando quei valori cambia tutto il sito. Una seconda serie per `prefers-color-scheme: dark`. Ogni coppia testo/sfondo sarà verificata con uno script (rapporto ≥ 4,5:1) e documentata in relazione.
 - Proposta di base: crema caldo come sfondo (niente bianco puro), testo quasi nero caldo, verde petrolio come primario, terracotta come accento per le azioni principali.
@@ -207,7 +207,7 @@ Perché questa forma e non un MVC "completo" con front controller unico (`index.
 - `noindex, nofollow` su accesso, registrazione, area personale, form e admin.
 - Ricerca in GET (URL indicizzabili e salvabili), breadcrumb, menu come lista di link, 404 vera, nomi di file e URL leggibili.
 - Codice valido ovunque, immagini leggere con `loading="lazy"` sotto la piega, CSS e JS in un file ciascuno.
-- `doc/analisi_seo.txt`: utenti, ricerche tipiche ("pet sitter a domicilio Padova", "chi accudisce il gatto in vacanza", "house sitting Italia"), mappa parole chiave → pagine. Niente sitemap, canonical o Open Graph: richiedono URL assoluti, in conflitto con i link relativi richiesti (motivato in relazione).
+- `doc/analisi_seo.txt`: utenti, ricerche tipiche ("pet sitter a domicilio Padova", "chi accudisce il gatto in vacanza", "house sitting Italia"), mappa parole chiave → pagine. Il canonical c'è solo sull'elenco delle inserzioni, con indirizzo relativo, perché i filtri creano più indirizzi per la stessa pagina. Niente sitemap o Open Graph: richiedono URL assoluti, in conflitto con i link relativi richiesti (motivato in relazione).
 
 ---
 
