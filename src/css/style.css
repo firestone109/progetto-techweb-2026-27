@@ -40,6 +40,8 @@
     --colore-link: #1B6F9A;
     --colore-link-visitato: #2E0A3F;
     --colore-focus: #0F2A30;
+    --colore-logo: #17707E;
+    --colore-logo-riflesso: #FFFFFF;
 
     --colore-errore: #B3261E;
     --colore-errore-sfondo: #FDECEA;
@@ -95,6 +97,8 @@
     --colore-link: #1498B3;
     --colore-link-visitato: #FBEDFF;
     --colore-focus: #5AD1E5;
+    --colore-logo: #4CC7DE;
+    --colore-logo-riflesso: #FFFFFF;
 
     --colore-errore: #FFB4AB;
     --colore-errore-sfondo: #3A1D1B;
@@ -136,6 +140,8 @@
         --colore-link: #1498B3;
         --colore-link-visitato: #FBEDFF;
         --colore-focus: #5AD1E5;
+        --colore-logo: #4CC7DE;
+        --colore-logo-riflesso: #FFFFFF;
 
         --colore-errore: #FFB4AB;
         --colore-errore-sfondo: #3A1D1B;
@@ -186,6 +192,9 @@ body {
     font-family: var(--font-testo);
     font-size: 1.0625rem;
     line-height: 1.55;
+    /* Le parole troppo lunghe (indirizzi email, link) vanno a capo invece di uscire
+       dallo schermo, anche con la spaziatura del testo aumentata (criterio 1.4.12). */
+    overflow-wrap: break-word;
 }
 
 h1,
@@ -316,9 +325,20 @@ b {
     border-radius: var(--raggio-piccolo);
 }
 
-.logo img {
+.logo-disegno {
+    display: block;
     width: auto;
     height: 3.75rem;
+    aspect-ratio: 896 / 414;
+}
+
+/* Il logo è disegnato nella pagina: i colori vengono dalla palette, così cambiano con il tema. */
+.logo-forma {
+    fill: var(--colore-logo);
+}
+
+.logo-riflesso {
+    fill: var(--colore-logo-riflesso);
 }
 
 .menu {
@@ -510,9 +530,9 @@ b {
 }
 
 .piede-menu {
-    display: block;
     gap: 1.5rem;
 }
+
 @supports (display: grid) {
     .piede-menu {
         display: grid;
@@ -677,7 +697,10 @@ b {
     list-style: none;
 }
 
+/* min-width e overflow-wrap: su schermi stretti una parola lunga va a capo dentro l'etichetta. */
 .chip {
+    min-width: 0;
+    overflow-wrap: anywhere;
     padding: 0.3rem 0.75rem;
     border-radius: var(--raggio-pillola);
     background-color: var(--colore-chip-sfondo);
@@ -709,12 +732,12 @@ b {
 }
 
 .griglia-card {
-    display: block;
     gap: 2rem 1.5rem;
     margin: 0;
     padding: 0;
     list-style: none;
 }
+
 @supports (display: grid) {
     .griglia-card {
         display: grid;
@@ -926,7 +949,7 @@ b {
 /* Coppie etichetta-valore (dl) */
 .dati {
     display: grid;
-    grid-template-columns: minmax(8rem, auto) 1fr;
+    grid-template-columns: minmax(8rem, auto) minmax(0, 1fr);
     gap: 0.5rem 1.5rem;
 }
 
@@ -999,9 +1022,11 @@ b {
 }
 
 /* Ricerca: filtri e risultati affiancati sugli schermi larghi */
+/* minmax(0, 1fr): la colonna non si allarga oltre lo schermo per far stare il contenuto. */
 .ricerca-layout,
 .dettaglio-layout {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2.5rem;
 }
 
@@ -1088,6 +1113,8 @@ b {
 }
 
 .elenco-in-linea li {
+    min-width: 0;
+    overflow-wrap: anywhere;
     padding: 0.2rem 0.75rem;
     border-radius: var(--raggio-pillola);
     background-color: var(--colore-sfondo-tenue);
@@ -1739,7 +1766,7 @@ input[type="radio"] {
 }
 
 @media screen and (min-width: 64em) {
-    .logo img {
+    .logo-disegno {
         height: 4.5rem;
     }
 
@@ -1824,41 +1851,12 @@ input[type="radio"] {
         background-color: var(--colore-primario-chiaro);
     }
 
-    .eroe-arco::after {
-        content: "";
-        position: absolute;
-        left: 15%;
-        bottom: 12%;
-        width: 70%;
-        height: 50%;
-        background-color: var(--colore-sfondo);
-        -webkit-mask-image: url("../assets/img/casa.svg");
-        -webkit-mask-position: center bottom;
-        -webkit-mask-size: contain;
-        -webkit-mask-repeat: no-repeat;
-        mask-image: url("../assets/img/casa.svg");
-        mask-position: center bottom;
-        mask-size: contain;
-        mask-repeat: no-repeat;
-    }
-
-    .eroe-arco::before {
-        content: "";
-        position: absolute;
-        right: 12%;
-        top: 14%;
-        width: 4.5rem;
-        height: 4.5rem;
-        background-color: var(--colore-sfondo);
-        -webkit-mask-image: url("../assets/img/zampa.svg");
-        -webkit-mask-position: center;
-        -webkit-mask-size: contain;
-        -webkit-mask-repeat: no-repeat;
-        mask-image: url("../assets/img/zampa.svg");
-        mask-position: center;
-        mask-size: contain;
-        mask-repeat: no-repeat;
-        transform: rotate(18deg);
+    .eroe-arco img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        object-fit: cover;
     }
 
     .piede-colonne {
@@ -1866,7 +1864,7 @@ input[type="radio"] {
     }
 
     .ricerca-layout {
-        grid-template-columns: 18rem 1fr;
+        grid-template-columns: 18rem minmax(0, 1fr);
         align-items: start;
     }
 
@@ -1878,6 +1876,14 @@ input[type="radio"] {
 
 /* Stessa resa anche con i colori forzati di Windows (contrasto elevato). */
 @media (forced-colors: active) {
+    .logo-forma {
+        fill: CanvasText;
+    }
+
+    .logo-riflesso {
+        fill: Canvas;
+    }
+
     .pulsante,
     .stato,
     .chip,
@@ -1910,18 +1916,4 @@ input[type="radio"] {
     .salta-contenuto {
         transition: transform 0.2s ease;
     }
-}
-
-/*da qua in poi*/
-.eroe-arco img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: inherit;
-}
-
-.eroe-arco::before,
-.eroe-arco::after {
-    display: none;
 }

@@ -11,7 +11,7 @@ post() { local n="$1" url="$2"; shift 2; local t; t=$(tok "$url"); curl -s -c "$
 esci
 for p in index.php annunci.php "annunci.php?citta=Bologna&specie=2&tipo=1" "annunci.php?citta=zzz" "annunci.php?dal=2099-13-01&al=2000-01-01" \
     annuncio.php?id=1 annuncio.php?id=5 annuncio.php?id=10 animale.php?id=1 animale.php?id=9 profilo.php?id=2 profilo.php?id=1 \
-    come-funziona.php accessibilita.php accedi.php registrati.php 404.php annuncio.php?id=999; do salva anon "$p"; done
+    come-funziona.php accessibilita.php crediti.php accedi.php registrati.php 404.php annuncio.php?id=999; do salva anon "$p"; done
 post anon_registrati_errori registrati.php --data-urlencode "nome=   " --data-urlencode "email=x" --data-urlencode "username=user" \
     --data-urlencode "password=abc" --data-urlencode "conferma=abd" --data-urlencode "citta=P4dova"
 post anon_accedi_errori accedi.php --data-urlencode "username=user" --data-urlencode "password=sbagliata"
