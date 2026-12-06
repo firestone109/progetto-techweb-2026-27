@@ -27,6 +27,7 @@ mostra_pagina([
     'keywords'    => $animale['nome'] . ', pet sitting ' . mb_strtolower($animale['specie']) . ', ' . mb_strtolower($animale['specie']) . ' da accudire, scheda animale',
     'attiva'      => 'annunci',
     'briciole'    => [['Inserzioni', 'annunci.php'], [$animale['nome'], null]],
+    'ricerca'     => false,
     'contenuto'   => compila('pages/animale.html', [
         'nome'              => $animale['nome'],
         'specie'            => $animale['specie'],

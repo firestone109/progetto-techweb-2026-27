@@ -51,6 +51,7 @@ mostra_pagina([
     'indicizza'   => false,
     'attiva'      => 'area',
     'briciole'    => [['Area personale', 'area-personale.php'], [$titolo_pagina, null]],
+    'ricerca'     => false,
     'contenuto'   => compila('pages/recensione-modifica.html', [
         'titolo_pagina'   => $titolo_pagina,
         'annuncio_id'     => $prenotazione['annuncio_id'],

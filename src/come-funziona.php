@@ -9,5 +9,6 @@ mostra_pagina([
     'keywords'    => 'come funziona house sitting, chi accudisce il gatto in vacanza, pet sitter gratis, domande frequenti',
     'attiva'      => 'come',
     'briciole'    => [['Come funziona', null]],
+    'ricerca'     => false,
     'contenuto'   => compila('pages/come-funziona.html'),
 ]);

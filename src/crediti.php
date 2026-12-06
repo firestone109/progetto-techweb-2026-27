@@ -8,5 +8,6 @@ mostra_pagina([
     'descrizione' => 'Autori e licenze aperte delle foto usate su Home Pals: inserzioni, animali e profili di prova.',
     'keywords'    => 'crediti, licenze, Creative Commons, Wikimedia Commons',
     'briciole'    => [['Crediti delle immagini', null]],
+    'ricerca'     => false,
     'contenuto'   => compila('pages/crediti.html'),
 ]);

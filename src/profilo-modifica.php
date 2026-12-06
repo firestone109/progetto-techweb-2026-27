@@ -86,6 +86,7 @@ mostra_pagina([
     'indicizza'   => false,
     'attiva'      => 'area',
     'briciole'    => [['Area personale', 'area-personale.php'], ['Modifica il profilo', null]],
+    'ricerca'     => false,
     'contenuto'   => compila('pages/profilo-modifica.html', [
         'id'    => $id,
         'csrf'  => token_csrf(),
