@@ -65,18 +65,18 @@ INSERT INTO annuncio_servizio (annuncio_id, servizio_id) VALUES
 -- ritagliate e ridimensionate: autori e licenze nella pagina crediti.php.
 -- Se si cambia una foto, aggiornare anche il testo alternativo e la pagina dei crediti.
 INSERT INTO foto_annuncio (annuncio_id, file, alt, ordine) VALUES
-(1, 'casa-padova.jpg', 'Soggiorno con divano angolare grigio, tavolino basso e una grande finestra luminosa', 0),
-(2, 'casa-torino.jpg', 'Terrazzo pieno di piante in vaso con fiori rossi e arancioni', 0),
-(3, 'casa-bellagio.jpg', 'Giardino della villa con alberi dalle foglie colorate e un laghetto', 0),
-(4, 'casa-bologna.jpg', 'Camera con letto matrimoniale bianco, comodini e cassettiera', 0),
-(5, 'casa-lecce.jpg', 'Masseria in pietra con una torre, un prato e un ulivo in primo piano', 0),
-(6, 'casa-milano.jpg', 'Conigliera azzurra a due piani con un coniglio nella cuccia', 0),
-(7, 'casa-lessinia.jpg', 'Prati e colline verdi della Lessinia sotto un cielo azzurro', 0),
-(8, 'casa-firenze.jpg', 'Acquario con pesci colorati che nuotano tra le foglie di una pianta', 0),
-(9, 'casa-bologna-2.jpg', 'Balcone in legno con scaffali di fiori e piante in vaso', 0),
-(10, 'casa-padova-2.jpg', 'Cucina con tavolo e sedie in legno davanti a una finestra', 0),
-(11, 'casa-torino-2.jpg', 'Cane che riposa nella sua cuccia imbottita con un giocattolo', 0),
-(12, 'casa-firenze-2.jpg', 'Pesciolino rosa che nuota tra le piante scure dell''acquario', 0);
+(1, 'casa-padova.jpg', 'Soggiorno con divano angolare grigio scuro e tavolino basso, rettangolare in legno, con una ciotola e una candela; sullo sfondo una grande finestra è schermata da tende scure', 0),
+(2, 'casa-torino.jpg', 'Terrazzo pieno di vasi con piante verdi e fiori rossi e arancioni; sullo sfondo sono presenti palme e tetti di altre case', 0),
+(3, 'casa-bellagio.jpg', 'Giardino con grandi alberi dalle foglie verdi, gialle e arancioni accanto a un laghetto; in primo piano un sentiero costeggia l''acqua', 0),
+(4, 'casa-bologna.jpg', 'Camera da letto con letto matrimoniale dalla struttura bianca e copriletto grigio a fantasia chiara; ai lati sono presenti comodini e una cassettiera bianchi', 0),
+(5, 'casa-lecce.jpg', 'Masseria in pietra chiara con archi e una scala esterna che sale al piano superiore; davanti ci sono un prato e una grande pianta di ulivo', 0),
+(6, 'casa-milano.jpg', 'Coniglio marrone e bianco riposa in una cuccia nera dentro una conigliera azzurra a più livelli, con pareti in rete, fieno e beverini', 0),
+(7, 'casa-lessinia.jpg', 'Colline erbose della Lessinia sotto un cielo azzurro con una grande nuvola bianca; sulla cresta è presente una piccola baita', 0),
+(8, 'casa-firenze.jpg', 'Acquario con numerosi pesci gialli, rosa, arancioni e bianchi che nuotano attorno a grandi foglie verdi', 0),
+(9, 'casa-bologna-2.jpg', 'Veranda luminosa con pavimento in legno, scaffali e numerosi vasi di piante e fiori; dalle vetrate si vedono giardini e altre case', 0),
+(10, 'casa-padova-2.jpg', 'Sala da pranzo con tavolo rettangolare e sedie in legno; accanto c''è una poltrona scura e dietro il tavolo una finestra affacciata sul verde', 0),
+(11, 'casa-torino-2.jpg', 'Cane dal muso grigio e marrone sdraiato su una cuccia imbottita azzurra con un peluche; indossa una pettorina gialla', 0),
+(12, 'casa-firenze-2.jpg', 'Pesce rosa acceso con pinne scure nuota davanti a piante acquatiche verde scuro in un acquario', 0);
 
 INSERT INTO animale (id, proprietario_id, specie_id, nome, razza, eta, note, foto, foto_alt) VALUES
 (1, 2, 2, 'Luna', 'Europeo', 6, 'Mangia crocchette al mattino e alla sera. Le piace dormire sul davanzale e non ama i rumori forti.', 'animale-luna.jpg', 'Gatta grigia tigrata che dorme acciambellata su un cuscino'),
