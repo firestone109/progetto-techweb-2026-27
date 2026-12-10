@@ -78,6 +78,7 @@ mostra_pagina([
     'indicizza'   => false,
     'attiva'      => 'area',
     'briciole'    => [['Area personale', null]],
+    'ricerca'     => false,
     'contenuto'   => compila('pages/area-personale.html', ['nome' => $utente['nome'], 'id' => $id], [
         'voce_da_recensire' => $da_recensire === [] ? '' : componente('voce-indice-recensioni'),
         'da_recensire' => $html_da_recensire,

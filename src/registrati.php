@@ -59,6 +59,7 @@ mostra_pagina([
     'indicizza'   => false,
     'attiva'      => 'registrati',
     'briciole'    => [['Registrati', null]],
+    'ricerca'     => false,
     'contenuto'   => compila('pages/registrati.html', [
         'csrf'     => token_csrf(),
         'nome'     => $dati['nome'],

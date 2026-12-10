@@ -41,6 +41,7 @@ mostra_pagina([
     'indicizza'   => false,
     'attiva'      => 'accedi',
     'briciole'    => [['Accedi', null]],
+    'ricerca'     => false,
     'contenuto'   => compila('pages/accedi.html', [
         'azione_query' => $ritorno === null ? '' : '?ritorno=' . rawurlencode($ritorno),
         'csrf'         => token_csrf(),

@@ -27,6 +27,7 @@ mostra_pagina([
     'descrizione' => testo_breve('Profilo utente di ' . $nome . ' su Home Pals: inserzioni e recensioni ricevute come host e come pet sitter.', 145),
     'keywords'    => 'profilo utente, recensioni host, recensioni pet sitter, ' . $nome,
     'briciole'    => [['Profilo di ' . $nome, null]],
+    'ricerca'     => false,
     'contenuto'   => compila('pages/profilo.html', [
         'nome'         => $nome,
         'citta'        => $profilo['citta'],

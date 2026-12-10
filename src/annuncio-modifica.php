@@ -122,6 +122,7 @@ mostra_pagina([
     'indicizza'   => false,
     'attiva'      => 'area',
     'briciole'    => [['Area personale', 'area-personale.php'], [$titolo_pagina, null]],
+    'ricerca'     => false,
     'contenuto'   => compila('pages/annuncio-modifica.html', [
         'titolo_pagina'  => $titolo_pagina,
         'azione'         => $id === null ? 'annuncio-modifica.php' : 'annuncio-modifica.php?id=' . $id,
