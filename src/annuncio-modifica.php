@@ -1,5 +1,5 @@
 <?php
-// Crea (senza id) o modifica (con id) un'inserzione: dati della casa, date, servizi, animali e foto.
+// Crea (senza id) o modifica (con id) un annuncio: dati della casa, date, servizi, animali e foto.
 
 require_once __DIR__ . '/php/avvio.php';
 
@@ -88,7 +88,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($file !== null) {
             foto_aggiungi($id, salva_foto($file, 'annuncio'), $dati['foto_alt']);
         }
-        imposta_messaggio('successo', $annuncio === null ? 'Inserzione pubblicata.' : 'Modifiche salvate.');
+        imposta_messaggio('successo', $annuncio === null ? 'Annuncio pubblicato.' : 'Modifiche salvate.');
         reindirizza('annuncio.php?id=' . $id);
     }
     if ($file !== null && !isset($errori['foto'])) {
@@ -98,7 +98,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $campi = ['titolo', 'citta', 'tipo', 'descrizione', 'data_inizio', 'data_fine', 'foto', 'foto_alt'];
 $stato = stato_campi($campi, $errori);
-$titolo_pagina = $annuncio === null ? 'Pubblica un\'inserzione' : 'Modifica l\'inserzione';
+$titolo_pagina = $annuncio === null ? 'Pubblica un annuncio' : 'Modifica l\'annuncio';
 
 $html_date = $date_bloccate
     ? componente('date-bloccate', [], ['periodo' => html_periodo($annuncio['data_inizio'], $annuncio['data_fine'])])
@@ -117,8 +117,8 @@ $html_foto = $foto_esistenti === [] ? '' : componente('foto-esistenti', [], [
 
 mostra_pagina([
     'titolo'      => titolo_form($titolo_pagina, $errori),
-    'descrizione' => 'Pubblica o modifica la tua inserzione: casa, periodo, servizi, animali e foto.',
-    'keywords'    => 'pubblica inserzione, cerco pet sitter, house sitting',
+    'descrizione' => 'Pubblica o modifica il tuo annuncio: casa, periodo, servizi, animali e foto.',
+    'keywords'    => 'pubblica annuncio, cerco pet sitter, house sitting',
     'indicizza'   => false,
     'attiva'      => 'area',
     'briciole'    => [['Area personale', 'area-personale.php'], [$titolo_pagina, null]],
@@ -134,7 +134,7 @@ mostra_pagina([
         'foto_alt'       => $dati['foto_alt'],
         'foto_richiesta' => $foto_esistenti === [] ? 'si' : 'no',
         'etichetta_foto' => $foto_esistenti === [] ? 'Foto della casa (obbligatoria)' : 'Aggiungi una foto',
-        'testo_invio'    => $annuncio === null ? 'Pubblica l\'inserzione' : 'Salva le modifiche',
+        'testo_invio'    => $annuncio === null ? 'Pubblica l\'annuncio' : 'Salva le modifiche',
     ] + $stato, [
         'riepilogo'       => riepilogo_errori($errori),
         'opzioni_tipo'    => html_opzioni($tipi, $dati['tipo']),

@@ -1,9 +1,9 @@
 <div class="contenitore">
     <div class="intestazione-pagina">
         <h1>Ciao {{nome}}</h1>
-        <p>Qui gestisci le tue inserzioni, i tuoi animali, le richieste e le recensioni.</p>
+        <p>Qui gestisci i tuoi annunci, i tuoi animali, le richieste e le recensioni.</p>
         <ul class="azioni">
-            <li><a class="pulsante pulsante-primario" href="annuncio-modifica.php">Pubblica un'inserzione</a></li>
+            <li><a class="pulsante pulsante-primario" href="annuncio-modifica.php">Pubblica un annuncio</a></li>
             <li><a class="pulsante pulsante-secondario" href="animale-modifica.php">Aggiungi un animale</a></li>
             <li><a class="pulsante pulsante-secondario" href="profilo-modifica.php">Modifica il profilo</a></li>
             <li><a href="profilo.php?id={{id}}">Vedi il tuo profilo pubblico</a></li>
@@ -15,7 +15,7 @@
             {{voce_da_recensire}}
             <li><a href="#richieste-ricevute">Richieste ricevute</a></li>
             <li><a href="#richieste-inviate">Le tue richieste</a></li>
-            <li><a href="#inserzioni">Le tue inserzioni</a></li>
+            <li><a href="#inserzioni">I tuoi annunci</a></li>
             <li><a href="#animali">I tuoi animali</a></li>
             <li><a href="#recensioni">Le recensioni che hai scritto</a></li>
         </ul>
@@ -25,7 +25,7 @@
 
     <section id="richieste-ricevute" class="sezione" aria-labelledby="titolo-ricevute">
         <h2 id="titolo-ricevute">Richieste ricevute</h2>
-        <p>Le richieste dei <span lang="en">pet sitter</span> per le tue inserzioni non ancora concluse. Confermandone una, le altre per la stessa inserzione vengono rifiutate.</p>
+        <p>Le richieste dei <span lang="en">pet sitter</span> per i tuoi annunci non ancora conclusi. Confermandone una, le altre per lo stesso annuncio vengono rifiutate.</p>
         {{ricevute}}
         <p><a href="#indice">Torna all'indice</a></p>
     </section>
@@ -37,7 +37,7 @@
     </section>
 
     <section id="inserzioni" class="sezione" aria-labelledby="titolo-inserzioni">
-        <h2 id="titolo-inserzioni">Le tue inserzioni</h2>
+        <h2 id="titolo-inserzioni">I tuoi annunci</h2>
         {{inserzioni}}
         <p><a href="#indice">Torna all'indice</a></p>
     </section>

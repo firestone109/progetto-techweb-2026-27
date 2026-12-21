@@ -1,16 +1,35 @@
 # Validazione
 
-Esito del 4 dicembre 2026, dopo le correzioni della revisione, da riportare nella sezione Test della relazione.
+Esito del 21 dicembre 2026, dopo le modifiche per la SEO. Gli stessi dati sono nella sezione Test della relazione.
 
 | Controllo | Strumento | Pagine | Esito |
 | --- | --- | --- | --- |
-| HTML5 | W3C Nu validator 26.11.28 (`vnu.jar`, in locale) | 53 | 0 errori, 0 avvisi |
+| HTML5 | W3C Nu validator 26.12.17 (`vnu.jar`, in locale) | 54 | 0 errori, 0 avvisi |
 | CSS | W3C Nu validator, modalità `--css` | `style.css`, `print.css` | 0 errori |
-| Sintassi XML | `doc/strumenti/controlla-xml.php` (libxml) | 51 | tutte ben formate, un solo `h1`, nessun id duplicato, nessuna `img` senza `alt` |
+| Sintassi XML | `doc/strumenti/controlla-xml.php` (libxml) | 54 | tutte ben formate, un solo `h1`, nessun id duplicato, nessuna `img` senza `alt` |
 | Riflusso e spaziatura del testo | prova nel browser a 320, 768 e 1280 px, con e senza la spaziatura del criterio 1.4.12 (interlinea 1,5, spaziatura lettere 0,12 em, parole 0,16 em, paragrafi 2 em) | 18 pagine pubbliche | nessuno scorrimento orizzontale, nessun testo tagliato |
 | Contrasti | `doc/strumenti/contrasti.js` | palette chiara e scura | tutte le coppie sopra soglia (vedi `contrasti.md`) |
+| Accessibilità automatica | axe-core, tema chiaro e scuro, 320 e 1280 px, visitatore e `user` | 21 | 84 prove, 0 problemi |
+| Ingrandimento al 200% | larghezza utile dimezzata (640 px), Chrome 159 | 15 | nessuno scorrimento orizzontale |
+| Ordine di Tab | prova automatica in Chrome 159 | 15 | ogni elemento attivo raggiunto con focus visibile, nessun blocco |
+| Permessi | 25 richieste non consentite (visitatore, dati altrui, id inesistenti, senza token) | - | codici 400, 401, 403, 404 e 405 corretti, nessun dato modificato |
+| Leggibilità | indice Gulpease | 7 | da 60 (Accessibilità) a 86 (annuncio) |
+| SEO e link interni | scansione automatica | 61 indirizzi | titoli entro 55 e descrizioni entro 145 caratteri, nessun doppione indicizzabile, 0 link rotti, al massimo 4 clic dalla home |
 
-Le 53 pagine sono le 51 salvate dallo script più la 401 e la 404 in una sottocartella. Coprono ogni pagina del sito nei vari stati: visitatore, `user`, `admin`, form con errori lato server, messaggio di conferma dopo un salvataggio, pagine 401, 403 e 404.
+## Lighthouse (telefono simulato, connessione lenta)
+
+| Pagina | Prestazioni | Accessibilità | Buone pratiche | SEO | LCP |
+| --- | --- | --- | --- | --- | --- |
+| `index.php` | 100 | 100 | 100 | 100 | 1,3 s |
+| `annunci.php` | 82 | 100 | 100 | 92 | 5,0 s |
+| `annuncio.php?id=1` | 98 | 100 | 100 | 100 | 2,3 s |
+| `come-funziona.php` | 100 | 100 | 100 | 100 | 1,2 s |
+
+Il 92 dipende da `rel="canonical"` con indirizzo relativo: è una scelta, perché il sito deve funzionare in qualunque cartella.
+
+**Da provare sul server:** `php/config.php` e `html/pages/home.html` non devono aprirsi dal browser. Li blocca `.htaccess`, che il server integrato di PHP ignora, quindi in locale questo controllo non vale.
+
+Le 54 pagine sono quelle salvate dallo script `salva-pagine.sh`. Coprono ogni pagina del sito nei vari stati: visitatore, `user`, `admin`, form con errori lato server, messaggio di conferma dopo un salvataggio, pagine 401, 403 e 404.
 
 Il validatore segnala solo note di tipo "Info" sulla barra finale degli elementi vuoti (`<br />`, `<img ... />`): è la sintassi XML richiesta dalle specifiche del progetto, non un errore.
 

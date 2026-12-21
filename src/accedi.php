@@ -36,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 mostra_pagina([
     'titolo'      => titolo_form('Accedi', $errori),
-    'descrizione' => 'Accedi a Home Pals per gestire le tue inserzioni, i tuoi animali e le tue richieste.',
+    'descrizione' => 'Accedi a Home Pals per gestire i tuoi annunci, i tuoi animali e le tue richieste.',
     'keywords'    => 'accedi, login, area personale',
     'indicizza'   => false,
     'attiva'      => 'accedi',

@@ -87,8 +87,8 @@
                 <tr><th scope="col">Tipo di utente</th><th scope="col">Nome utente</th><th scope="col"><span lang="en">Password</span></th><th scope="col">Cosa può fare</th></tr>
             </thead>
             <tbody>
-                <tr><th scope="row">Amministratore</th><td><code>admin</code></td><td><code>admin</code></td><td>Tutto ciò che fa l'utente semplice, più la moderazione di account, inserzioni e recensioni.</td></tr>
-                <tr><th scope="row">Utente semplice</th><td><code>user</code></td><td><code>user</code></td><td>Pubblica inserzioni e schede degli animali, prenota case, gestisce le richieste ricevute, scrive recensioni.</td></tr>
+                <tr><th scope="row">Amministratore</th><td><code>admin</code></td><td><code>admin</code></td><td>Tutto ciò che fa l'utente semplice, più la moderazione di account, annunci e recensioni.</td></tr>
+                <tr><th scope="row">Utente semplice</th><td><code>user</code></td><td><code>user</code></td><td>Pubblica annunci e schede degli animali, prenota case, gestisce le richieste ricevute, scrive recensioni.</td></tr>
             </tbody>
         </table>
         <p class="nota">Altri sette utenti di prova (<code>marco</code>, <code>sara</code>, <code>ahmed</code>, <code>chiara</code>, <code>tommaso</code>, <code>mei</code>, <code>francoise</code>) hanno la <span lang="en">password</span> <code>homepals1</code>.</p>
@@ -107,7 +107,7 @@
         </table>
 
         <h2>Il sito in breve</h2>
-        <p>Chi parte cerca qualcuno che si prenda cura della casa e degli animali; chi viaggia trova un alloggio gratuito in cambio delle cure. Su <span lang="en">Home Pals</span> l'host pubblica un'inserzione con foto, periodo e animali; il <span lang="en">pet sitter</span> invia una richiesta; l'host la conferma; a soggiorno concluso ciascuno recensisce l'altro. Le recensioni sono visibili nei profili, divise per ruolo.</p>
+        <p>Chi parte cerca qualcuno che si prenda cura della casa e degli animali; chi viaggia trova un alloggio gratuito in cambio delle cure. Su <span lang="en">Home Pals</span> l'host pubblica un annuncio con foto, periodo e animali; il <span lang="en">pet sitter</span> invia una richiesta; l'host la conferma; a soggiorno concluso ciascuno recensisce l'altro. Le recensioni sono visibili nei profili, divise per ruolo.</p>
 
         <!-- ===================== PAGINA 2: requisiti del bando ===================== -->
         <h2 class="nuova-pagina">1. Come il sito rispetta i requisiti del bando</h2>
@@ -120,13 +120,13 @@
                 <tr><th scope="row">HTML5 che degrada in modo elegante</th><td>HTML5 con sintassi XML, validato con il W3C Nu Validator. Il sito si usa per intero anche senza JavaScript (menu sempre aperto, validazione fatta dal server) e senza CSS (contenuto in ordine logico).</td></tr>
                 <tr><th scope="row">Layout con CSS puri</th><td>Un foglio di stile per lo schermo e uno per la stampa, solo CSS3: <span lang="en">Flexbox</span>, <span lang="en">Grid</span>, variabili per la palette, <span lang="en">media query</span> in em. Nessuna tabella usata per impaginare, nessun <span lang="en">framework</span>.</td></tr>
                 <tr><th scope="row">Separazione tra contenuto, presentazione e comportamento</th><td>HTML nei <span lang="en">template</span>, CSS e JavaScript in file esterni. Nessun attributo <code>style</code> o <code>onclick</code>; il JavaScript cambia solo classi e attributi ARIA; il PHP non stampa HTML ma riempie i <span lang="en">template</span>.</td></tr>
-                <tr><th scope="row"><span lang="en">Homepage</span> e almeno 7 pagine foglia</th><td>Oltre alla <span lang="en">homepage</span>: 12 pagine di inserzione, 13 schede di animali, 9 profili, le pagine Come funziona, Accessibilità e Crediti delle immagini, più le pagine dell'area personale.</td></tr>
+                <tr><th scope="row"><span lang="en">Homepage</span> e almeno 7 pagine foglia</th><td>Oltre alla <span lang="en">homepage</span>: 12 pagine di annuncio, 13 schede di animali, 9 profili, le pagine Come funziona, Accessibilità e Crediti delle immagini, più le pagine dell'area personale.</td></tr>
                 <tr><th scope="row">Almeno 7 immagini, esclusi icone e loghi</th><td>18 foto: 12 case, 5 animali e una foto profilo, ognuna con un testo alternativo che la descrive. Altre foto si aggiungono dai moduli, con testo alternativo obbligatorio.</td></tr>
                 <tr><th scope="row">Accessibilità WCAG livello AA</th><td>Progettato per le WCAG 2.2 AA, che comprendono tutti i criteri AA della versione precedente. Le scelte sono nella sezione 2, i test nelle sezioni 3 e 4.</td></tr>
                 <tr><th scope="row">Qualsiasi browser e dimensione dello schermo</th><td>Impostazione <span lang="en">mobile first</span>, provata da 320 px a 1280 px; tema chiaro e scuro; foglio di stile per la stampa. Browser provati: sezione 4.</td></tr>
-                <tr><th scope="row">Contenuti facili da trovare</th><td>Menu principale con la voce corrente segnalata, percorso di navigazione in ogni pagina, ricerca delle inserzioni per città, periodo, specie e tipo di alloggio, collegamenti nel piè di pagina.</td></tr>
-                <tr><th scope="row">PHP per inserire, pubblicare, modificare e cancellare dati</th><td>Inserzioni (con foto), schede degli animali, profilo, prenotazioni e recensioni si creano, modificano ed eliminano. Validazione nel browser e sul server con gli stessi messaggi; database MariaDB (compatibile MySQL).</td></tr>
-                <tr><th scope="row">Nessuna violazione del <span lang="en">copyright</span></th><td>Testi scritti dal gruppo. Foto da <span lang="en">Wikimedia Commons</span> in pubblico dominio o con licenza CC BY e CC BY-SA, con autore e licenza nella pagina Crediti. Caratteri Nunito e Fredoka con licenza <span lang="en">SIL Open Font License</span>. Logo e icone disegnati dal gruppo.</td></tr>
+                <tr><th scope="row">Contenuti facili da trovare</th><td>Menu principale con la voce corrente segnalata, percorso di navigazione in ogni pagina, ricerca degli annunci per città, periodo, specie e tipo di alloggio, collegamenti nel piè di pagina.</td></tr>
+                <tr><th scope="row">PHP per inserire, pubblicare, modificare e cancellare dati</th><td>Annunci (con foto), schede degli animali, profilo, prenotazioni e recensioni si creano, modificano ed eliminano. Validazione nel browser e sul server con gli stessi messaggi; database MariaDB (compatibile MySQL).</td></tr>
+                <tr><th scope="row">Nessuna violazione del <span lang="en">copyright</span></th><td>Testi scritti dal gruppo. Foto da <span lang="en">Wikimedia Commons</span> in pubblico dominio o con licenza CC BY e CC BY-SA, con autore e licenza nella pagina Crediti. Caratteri Nunito e Fredoka con licenza <span lang="en">SIL Open Font License</span>. Logo e icone disegnati dal gruppo <mark class="da-fare">[confermare autore e licenza del logo]</mark>. Foto della <span lang="en">homepage</span>: <mark class="da-fare">[fonte e licenza]</mark>.</td></tr>
             </tbody>
         </table>
 
@@ -137,7 +137,7 @@
             <li>Ogni foto ha un testo alternativo che descrive ciò che mostra; le icone decorative sono nel CSS, quindi gli <span lang="en">screen reader</span> le ignorano.</li>
             <li>Contrasto di almeno 4,5:1 per tutti i testi e 3:1 per bordi dei campi e indicatore del <span lang="en">focus</span>, nel tema chiaro e in quello scuro.</li>
             <li>I link sono sempre sottolineati; i link visitati hanno un colore diverso, con contrasto di almeno 3:1 rispetto ai non visitati.</li>
-            <li>Stati di inserzioni e prenotazioni, voti ed errori sono scritti a parole: il colore non è mai l'unica informazione.</li>
+            <li>Stati di annunci e prenotazioni, voti ed errori sono scritti a parole: il colore non è mai l'unica informazione.</li>
             <li>Le tabelle hanno didascalia, intestazioni con <code>scope</code> e una descrizione collegata con <code>aria-describedby</code>; sugli schermi stretti ogni riga diventa una scheda con le etichette davanti ai valori.</li>
             <li>Il testo si adatta a 320 px di larghezza senza scorrimento orizzontale, anche aumentando interlinea e spaziatura.</li>
         </ul>
@@ -164,24 +164,26 @@
 
         <!-- ===================== PAGINA 4: test eseguiti ===================== -->
         <h2 class="nuova-pagina">3. Test eseguiti</h2>
-        <p>Controlli fatti il 17 novembre 2026 sulla versione in locale, con i dati di prova.</p>
+        <p>Controlli ripetuti il 21 dicembre 2026 sulla versione in locale, con i dati di prova.</p>
         <table>
             <caption class="nascosto">Test eseguiti: cosa abbiamo controllato, con quale strumento e con quale esito</caption>
             <thead>
                 <tr><th scope="col">Test</th><th scope="col">Strumento e modalità</th><th scope="col">Esito</th></tr>
             </thead>
             <tbody>
-                <tr><th scope="row">Validità dell'HTML</th><td>W3C Nu Validator 26.11.9 su 51 pagine: visitatore, utente, amministratore, moduli con errori, pagine 403 e 404</td><td class="esito-ok">0 errori, 0 avvisi</td></tr>
+                <tr><th scope="row">Validità dell'HTML</th><td>W3C Nu Validator 26.12.17 su 54 pagine: visitatore, utente, amministratore, moduli con errori, pagine di errore; sintassi XML controllata</td><td class="esito-ok">0 errori, 0 avvisi</td></tr>
                 <tr><th scope="row">Validità del CSS</th><td>W3C Nu Validator in modalità CSS su <code>style.css</code> e <code>print.css</code></td><td class="esito-ok">0 errori</td></tr>
-                <tr><th scope="row">Sintassi XML e struttura</th><td>Analisi automatica delle 51 pagine: documento ben formato, un solo <code>h1</code>, nessun id duplicato</td><td class="esito-ok">Tutte corrette</td></tr>
-                <tr><th scope="row">Testi alternativi</th><td>Controllo automatico delle 96 immagini presenti nelle 51 pagine, poi lettura dei testi uno per uno</td><td class="esito-ok">Nessun <code>alt</code> mancante, vuoto o ripetuto nella stessa pagina</td></tr>
+                <tr><th scope="row">Testi alternativi</th><td>Controllo automatico delle immagini delle 54 pagine, poi lettura dei testi uno per uno</td><td class="esito-ok">Nessun <code>alt</code> mancante, vuoto o ripetuto nella stessa pagina</td></tr>
                 <tr><th scope="row">Contrasto dei colori</th><td>Formula WCAG su 34 coppie di colori (testo, link, bordi, focus), in entrambi i temi</td><td class="esito-ok">Tutte sopra soglia: testo 15,06:1 (chiaro) e 16,10:1 (scuro); link almeno 4,57:1; visitati contro non visitati 3,08:1 e 3,02:1</td></tr>
                 <tr><th scope="row">Riflusso e spaziatura del testo (1.4.10, 1.4.12)</th><td>18 pagine a 320, 768 e 1280 px, con e senza interlinea 1,5, spaziatura delle lettere 0,12 em, delle parole 0,16 em, paragrafi 2 em</td><td class="esito-ok">Nessuno scorrimento orizzontale, nessun testo tagliato</td></tr>
                 <tr><th scope="row">Senza CSS</th><td>Fogli di stile disattivati nel browser</td><td class="esito-ok">Contenuto leggibile e in ordine logico</td></tr>
                 <tr><th scope="row">Senza JavaScript</th><td>JavaScript disattivato: navigazione, ricerca e invio dei moduli</td><td class="esito-ok">Tutto funziona; gli errori arrivano dalla validazione del server</td></tr>
                 <tr><th scope="row">Scala di grigi</th><td>Filtro in scala di grigi sull'intera pagina</td><td class="esito-ok">Stati, voti ed errori restano comprensibili</td></tr>
-                <tr><th scope="row">Tastiera (prima prova)</th><td>"Salta al contenuto", menu con Esc, riepilogo degli errori, pulsanti delle tabelle</td><td class="esito-ok">Corretto; prova completa nella sezione 4</td></tr>
+                <tr><th scope="row">Tastiera</th><td>"Salta al contenuto", menu con Esc, riepilogo degli errori; ordine di Tab verificato in automatico su 15 pagine</td><td class="esito-ok">Ogni elemento attivo si raggiunge, con <span lang="en">focus</span> visibile; nessun blocco</td></tr>
                 <tr><th scope="row">Validazione dei moduli</th><td>Stessi dati errati inviati con e senza JavaScript</td><td class="esito-ok">Stessi messaggi, accanto ai campi e nel riepilogo</td></tr>
+                <tr><th scope="row">Accessibilità automatica</th><td>axe-core su 21 pagine, nei due temi, a 320 e 1280 px; Lighthouse su 4 pagine</td><td class="esito-ok">0 problemi; Lighthouse 100</td></tr>
+                <tr><th scope="row">Ingrandimento al 200%</th><td>15 pagine con la larghezza utile dimezzata, in Chrome 159</td><td class="esito-ok">Nessuno scorrimento orizzontale</td></tr>
+                <tr><th scope="row">Leggibilità</th><td>Indice Gulpease su 7 pagine</td><td class="esito-ok">Da 60 a 86: facile con la licenza media</td></tr>
             </tbody>
         </table>
 
@@ -190,13 +192,13 @@
             <li>Link visitati e non visitati troppo simili (1,84:1): colori cambiati per superare 3:1, sottolineatura su tutti i link del contenuto.</li>
             <li>Con la spaziatura del testo aumentata, a 320 px tre pagine scorrevano in orizzontale: indirizzi lunghi ed etichette ora vanno a capo.</li>
             <li>Tabelle senza descrizione: aggiunto il paragrafo collegato con <code>aria-describedby</code>.</li>
-            <li>Due inserzioni avevano la stessa foto con lo stesso testo alternativo: ora ogni foto è diversa.</li>
+            <li>Due annunci avevano la stessa foto con lo stesso testo alternativo: ora ogni foto è diversa.</li>
             <li><mark class="da-fare">[aggiungere i problemi trovati con i test della sezione 4 e come sono stati risolti]</mark></li>
         </ul>
 
         <!-- ===================== PAGINA 5: test con persone, tecnologie assistive e browser ===================== -->
         <h2 class="nuova-pagina">4. Test con tecnologie assistive, browser e dispositivi</h2>
-        <p>Percorso usato in tutte le prove: cercare un'inserzione a Bologna, aprirla, accedere come <code>user</code>, inviare una richiesta con il messaggio vuoto (errore) e poi corretta, aprire l'area personale, scrivere una recensione, uscire.</p>
+        <p>Percorso usato in tutte le prove: cercare un annuncio a Bologna, aprirlo, accedere come <code>user</code>, inviare una richiesta con il messaggio vuoto (errore) e poi corretta, aprire l'area personale, scrivere una recensione, uscire.</p>
         <table>
             <caption class="nascosto">Test con tecnologie assistive, browser e dispositivi, con l'esito di ciascuno</caption>
             <thead>
@@ -205,14 +207,12 @@
             <tbody>
                 <tr><th scope="row"><span lang="en">Screen reader</span> su computer</th><td>NVDA <mark class="da-fare">[versione]</mark> con <mark class="da-fare">[browser]</mark>, Windows</td><td><mark class="da-fare">[titoli e link letti bene? errori dei moduli annunciati? tabelle comprensibili?]</mark></td></tr>
                 <tr><th scope="row"><span lang="en">Screen reader</span> su telefono</th><td>VoiceOver, iPhone <mark class="da-fare">[modello, versione iOS]</mark>, oppure TalkBack su Android</td><td><mark class="da-fare">[esito]</mark></td></tr>
-                <tr><th scope="row">Solo tastiera, percorso completo</th><td>Tab, Maiusc+Tab, Invio, Spazio, Esc</td><td><mark class="da-fare">[ordine del focus logico? nessun punto bloccato?]</mark></td></tr>
+                <tr><th scope="row">Solo tastiera, a mano</th><td>Tab, Maiusc+Tab, Invio, Spazio, Esc</td><td><mark class="da-fare">[ordine del focus logico? nessun punto bloccato?]</mark></td></tr>
                 <tr><th scope="row">Browser per computer</th><td>Firefox <mark class="da-fare">[versione]</mark>, Chrome <mark class="da-fare">[versione]</mark>, Edge <mark class="da-fare">[versione]</mark></td><td><mark class="da-fare">[differenze di aspetto o funzionamento]</mark></td></tr>
                 <tr><th scope="row">Browser per telefono</th><td>Safari su iPhone, Chrome su Android <mark class="da-fare">[modelli]</mark></td><td><mark class="da-fare">[menu, moduli, foto, tabelle]</mark></td></tr>
-                <tr><th scope="row">Ingrandimento al 200%</th><td>Zoom del browser (Ctrl e +)</td><td><mark class="da-fare">[testo tagliato o sovrapposto?]</mark></td></tr>
                 <tr><th scope="row">Daltonismo</th><td>Color Oracle: deuteranopia, protanopia, tritanopia</td><td><mark class="da-fare">[esito]</mark></td></tr>
                 <tr><th scope="row">Contrasto elevato</th><td>Temi a contrasto elevato di Windows</td><td><mark class="da-fare">[pulsanti, focus e bordi dei campi visibili?]</mark></td></tr>
                 <tr><th scope="row">Controllo automatico</th><td>WAVE su <mark class="da-fare">[pagine]</mark></td><td><mark class="da-fare">[errori e avvisi segnalati]</mark></td></tr>
-                <tr><th scope="row">Controllo automatico</th><td>Lighthouse, categoria Accessibilità, su <span lang="en">homepage</span>, ricerca e inserzione</td><td><mark class="da-fare">[punteggi]</mark></td></tr>
                 <tr><th scope="row">Sito sul server</th><td><code>caa.studenti.math.unipd.it</code>: caricamento di una foto, pagine 403 e 404</td><td><mark class="da-fare">[esito]</mark></td></tr>
             </tbody>
         </table>

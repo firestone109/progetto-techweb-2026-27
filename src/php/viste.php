@@ -3,9 +3,9 @@
 
 const TESTI_STATO_ANNUNCIO = [
     'disponibile' => 'Disponibile',
-    'assegnata'   => 'Assegnata',
+    'assegnata'   => 'Assegnato',
     'chiusa'      => 'Non più prenotabile',
-    'conclusa'    => 'Conclusa',
+    'conclusa'    => 'Concluso',
 ];
 
 function html_stato(string $classe, string $testo): string
@@ -40,6 +40,18 @@ function html_card_annunci(array $annunci, bool $mostra_stato = false): string
             'animali'  => $chip,
         ]];
     });
+}
+
+// Collegamenti alle pagine delle città e delle specie con annunci disponibili.
+function html_esplora(array $citta, array $specie): string
+{
+    return $citta === [] ? '' : componente('esplora', [], [
+        'citta'  => compila_elenco('template/componenti/voce-citta.html', $citta, fn (string $c) => [['url' => urlencode($c), 'citta' => $c]]),
+        'specie' => compila_elenco('template/componenti/voce-specie.html', $specie, function (array $s): array {
+            [$sitter, $dettaglio] = sitter_per_specie($s['nome']);
+            return [['id' => $s['id'], 'sitter' => $sitter, 'dettaglio' => $dettaglio]];
+        }),
+    ]);
 }
 
 // Opzioni di una select; $scelto è il valore da preselezionare.

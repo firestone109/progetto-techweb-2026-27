@@ -1,5 +1,5 @@
 <?php
-// Dettaglio di un'inserzione e invio di una richiesta di prenotazione (POST sulla stessa pagina).
+// Dettaglio di un annuncio e invio di una richiesta di prenotazione (POST sulla stessa pagina).
 
 require_once __DIR__ . '/php/avvio.php';
 
@@ -56,13 +56,20 @@ $servizi = array_column(annuncio_servizi($id), 'nome');
 [$media, $numero] = media_ricevuta((int) $annuncio['host_id'], 'host');
 $host = ['nome' => $annuncio['host_nome'], 'foto' => $annuncio['host_foto']];
 
+// Title e descrizione per i motori di ricerca: la città si aggiunge solo se il titolo non la contiene già.
+$titolo = $annuncio['titolo'] . (mb_stripos($annuncio['titolo'], $annuncio['citta']) === false ? ' a ' . $annuncio['citta'] : '');
+$inizio = 'House sitting a ' . $annuncio['citta'] . '. ';
+$invito = $annuncio['stato'] === 'disponibile' ? ' Candidati!' : '';
+$estratto = testo_breve(preg_replace('/\s+/u', ' ', $annuncio['descrizione']), 145 - mb_strlen($inizio . $invito));
+$ricerche = array_unique(['house sitting', 'pet sitter', ...array_map(fn ($a) => sitter_per_specie($a['specie'])[0], $animali)]);
+
 mostra_pagina([
-    'titolo'      => titolo_form(testo_breve($annuncio['titolo'] . ' a ' . $annuncio['citta'], $errori === [] ? 55 : 40), $errori),
-    'descrizione' => testo_breve($annuncio['descrizione'], 145),
-    'keywords'    => implode(', ', [$annuncio['titolo'], 'house sitting ' . $annuncio['citta'], 'pet sitter ' . $annuncio['citta'],
+    'titolo'      => titolo_form(testo_breve($titolo, $errori === [] ? MAX_TITLE : MAX_TITLE - mb_strlen('Errore: ')), $errori),
+    'descrizione' => $inizio . $estratto . $invito,
+    'keywords'    => implode(', ', [$annuncio['titolo'], ...array_map(fn ($r) => $r . ' ' . $annuncio['citta'], $ricerche),
         mb_strtolower($annuncio['tipo']), ...array_unique(array_map(fn ($a) => mb_strtolower($a['specie']), $animali))]),
     'attiva'      => 'annunci',
-    'briciole'    => [['Inserzioni', 'annunci.php'], [$annuncio['titolo'], null]],
+    'briciole'    => [['Annunci', 'annunci.php'], [$annuncio['titolo'], null]],
     'contenuto'   => compila('pages/annuncio.html', [
         'titolo'     => $annuncio['titolo'],
         'citta'      => $annuncio['citta'],
@@ -86,6 +93,6 @@ mostra_pagina([
         'recensioni'   => html_recensioni(recensioni_ricevute((int) $annuncio['host_id'], 'host'), $annuncio['host_nome'], 'host'),
         'host_foto'    => html_foto_profilo($host),
         'prenotazione' => $html_prenotazione,
-        'gestione'     => $azioni === '' ? '' : componente('gestione', ['titolo' => "Gestisci l'inserzione"], ['voci' => $azioni]),
+        'gestione'     => $azioni === '' ? '' : componente('gestione', ['titolo' => "Gestisci l'annuncio"], ['voci' => $azioni]),
     ]),
 ]);

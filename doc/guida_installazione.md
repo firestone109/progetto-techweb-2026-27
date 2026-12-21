@@ -143,9 +143,9 @@ I file PHP non devono essere eseguibili: li legge l'interprete del server. La ca
 
 Dopo ogni installazione, aprire `http://tecweb.studenti.math.unipd.it/nome_utente/` e controllare:
 
-1. la **home** mostra le inserzioni in evidenza: la connessione al database funziona;
-2. **Accedi** con `user`/`user`: l'area personale mostra richieste, inserzioni e animali;
-3. **Pubblica un'inserzione** con una foto: se la foto non si salva, rivedere i permessi di `assets/upload`;
+1. la **home** mostra gli annunci in evidenza: la connessione al database funziona;
+2. **Accedi** con `user`/`user`: l'area personale mostra richieste, annunci e animali;
+3. **Pubblica un annuncio** con una foto: se la foto non si salva, rivedere i permessi di `assets/upload`;
 4. dall'area personale, **conferma** una richiesta ricevuta e **scrivi** una recensione;
 5. **Esci**, accedi con `admin`/`admin` e apri **Amministrazione**;
 6. apri un indirizzo inesistente, per esempio `annuncio.php?id=99999`: deve comparire la pagina "Pagina non trovata";

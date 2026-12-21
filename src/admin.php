@@ -1,5 +1,5 @@
 <?php
-// Amministrazione: elenco di account, inserzioni e recensioni con le azioni di moderazione.
+// Amministrazione: elenco di account, annunci e recensioni con le azioni di moderazione.
 
 require_once __DIR__ . '/php/avvio.php';
 
@@ -10,7 +10,7 @@ $recensioni = recensioni_tutte();
 
 mostra_pagina([
     'titolo'      => 'Amministrazione',
-    'descrizione' => 'Moderazione di account, inserzioni e recensioni di Home Pals.',
+    'descrizione' => 'Moderazione di account, annunci e recensioni di Home Pals.',
     'keywords'    => 'amministrazione, moderazione',
     'indicizza'   => false,
     'attiva'      => 'admin',
@@ -33,7 +33,7 @@ mostra_pagina([
             'periodo' => html_periodo($a['data_inizio'], $a['data_fine']),
             'stato'   => html_stato($a['stato'], TESTI_STATO_ANNUNCIO[$a['stato']]),
             'azioni'  => azioni([link_azione('elimina.php?tipo=annuncio&id=' . $a['id'], 'Elimina', 'pulsante-pericolo', $a['titolo'])]),
-        ]], 'Nessuna inserzione pubblicata.'),
+        ]], 'Nessun annuncio pubblicato.'),
         'recensioni' => tabella_o_vuoto($recensioni, 'tabella-admin-recensioni', 'riga-admin-recensione', fn ($r) => [[
             'autore_id' => $r['autore_id'], 'autore_nome' => $r['autore_nome'],
             'destinatario_id' => $r['destinatario_id'], 'destinatario_nome' => $r['destinatario_nome'],

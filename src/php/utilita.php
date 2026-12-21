@@ -154,7 +154,13 @@ function testo_breve(string $testo, int $lunghezza = 140): string
     if (mb_strlen($testo) <= $lunghezza) {
         return $testo;
     }
-    return rtrim(mb_substr($testo, 0, $lunghezza - 1)) . '…';
+    $taglio = mb_substr($testo, 0, $lunghezza - 1);
+    // Se il taglio cade dentro una parola, si torna allo spazio precedente.
+    $spazio = mb_strrpos($taglio, ' ');
+    if ($spazio !== false && !preg_match('/^\s/u', mb_substr($testo, $lunghezza - 1, 1))) {
+        $taglio = mb_substr($taglio, 0, $spazio);
+    }
+    return preg_replace('/[\s,;:.]+$/u', '', $taglio) . '…';
 }
 
 // File inviato con un campo type="file", oppure null se l'utente non ne ha scelto uno.

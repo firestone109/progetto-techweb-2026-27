@@ -367,6 +367,8 @@
     }
 
     document.addEventListener("DOMContentLoaded", function () {
+        // Per prima cosa: anche se qualcosa va storto più avanti, il menu resta raggiungibile.
+        document.documentElement.classList.add("js-pronto");
         preparaMenu();
         preparaFiltri();
         preparaPulsanteTema();

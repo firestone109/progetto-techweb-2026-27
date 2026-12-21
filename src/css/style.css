@@ -456,6 +456,8 @@ b {
     top: 0.4em;
 }
 
+/* Finché lo script non è pronto il menu è già chiuso: così il contenuto non si sposta durante il caricamento. */
+.js:not(.js-pronto) .menu,
 .js .menu.menu-chiuso {
     display: none;
 }
@@ -1083,7 +1085,7 @@ b {
     font-size: 1.4em;
 }
 
-/* Dettaglio di inserzioni, animali e profili */
+/* Dettaglio di annunci, animali e profili */
 .dettaglio-laterale {
     display: flex;
     flex-direction: column;
@@ -1324,6 +1326,11 @@ b {
     transform: rotate(-2deg);
 }
 
+/* La parola evidenziata e il punto che la segue restano sulla stessa riga. */
+.evidenza-unita {
+    white-space: nowrap;
+}
+
 .eroe-sottotitolo {
     max-width: 27em;
     margin: 0;
@@ -1481,6 +1488,15 @@ b {
 .passo:nth-child(3) .passo-numero {
     background-color: var(--colore-primario);
     color: var(--colore-su-primario);
+}
+
+/* Collegamenti alle pagine per città e per animale */
+.esplora {
+    gap: 1.4em 3.3em;
+}
+
+.esplora h3 {
+    margin: 0 0 0.45em;
 }
 
 .inviti {
@@ -1847,6 +1863,11 @@ input[type="radio"] {
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 15em), 1fr));
     }
 
+    .esplora {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 15em), 1fr));
+    }
+
     .inviti {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 19em), 1fr));
@@ -1902,6 +1923,7 @@ input[type="radio"] {
         flex: 1 1 auto;
     }
 
+    .js:not(.js-pronto) .menu,
     .js .menu.menu-chiuso {
         display: flex;
     }

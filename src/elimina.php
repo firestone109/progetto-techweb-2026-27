@@ -16,20 +16,20 @@ switch ($tipo) {
         if ($annuncio === null) {
             errore_http(404);
         }
-        // Un'inserzione con un soggiorno confermato contiene recensioni di altre persone: solo l'admin la elimina.
+        // Un annuncio con un soggiorno confermato contiene recensioni di altre persone: solo l'admin lo elimina.
         if (!$admin && ((int) $annuncio['host_id'] !== $id_utente || $annuncio['assegnato'])) {
             errore_http(403);
         }
         $pagina = [
-            'titolo'      => 'Eliminare l\'inserzione "' . $annuncio['titolo'] . '"?',
-            'descrizione' => 'Inserzione a ' . $annuncio['citta'] . ', di ' . $annuncio['host_nome'] . '.',
+            'titolo'      => 'Eliminare l\'annuncio "' . $annuncio['titolo'] . '"?',
+            'descrizione' => 'Annuncio a ' . $annuncio['citta'] . ', di ' . $annuncio['host_nome'] . '.',
             'conseguenze' => 'Verranno cancellate anche le foto, le richieste ricevute e le recensioni dei soggiorni collegati.',
-            'pulsante'    => 'Sì, elimina l\'inserzione',
+            'pulsante'    => 'Sì, elimina l\'annuncio',
             'annulla'     => 'annuncio.php?id=' . $id,
         ];
         $elimina = fn () => annuncio_elimina($id);
         $ritorno = $admin && (int) $annuncio['host_id'] !== $id_utente ? 'admin.php#annunci' : 'area-personale.php#inserzioni';
-        $fatto = 'Inserzione eliminata.';
+        $fatto = 'Annuncio eliminato.';
         break;
 
     case 'animale':
@@ -43,7 +43,7 @@ switch ($tipo) {
         $pagina = [
             'titolo'      => 'Eliminare la scheda di ' . $animale['nome'] . '?',
             'descrizione' => $animale['specie'] . ' di ' . $animale['proprietario_nome'] . '.',
-            'conseguenze' => $animale['nome'] . ' verrà tolto da tutte le inserzioni in cui compare.',
+            'conseguenze' => $animale['nome'] . ' verrà tolto da tutti gli annunci in cui compare.',
             'pulsante'    => 'Sì, elimina la scheda',
             'annulla'     => 'animale.php?id=' . $id,
         ];
@@ -76,7 +76,7 @@ switch ($tipo) {
         $pagina = [
             'titolo'      => 'Eliminare il tuo account?',
             'descrizione' => 'Account "' . $utente['username'] . '" di ' . $utente['nome'] . '.',
-            'conseguenze' => 'Verranno cancellati profilo, inserzioni, animali, richieste e le recensioni legate ai tuoi soggiorni.',
+            'conseguenze' => 'Verranno cancellati profilo, annunci, animali, richieste e le recensioni legate ai tuoi soggiorni.',
             'pulsante'    => 'Sì, elimina il mio account',
             'annulla'     => 'profilo-modifica.php',
         ];
@@ -100,7 +100,7 @@ switch ($tipo) {
         $pagina = [
             'titolo'      => 'Eliminare l\'account di ' . $altro['nome'] . '?',
             'descrizione' => 'Account "' . $altro['username'] . '", ' . $altro['citta'] . '.',
-            'conseguenze' => 'Verranno cancellati profilo, inserzioni, animali, richieste e le recensioni legate ai suoi soggiorni.',
+            'conseguenze' => 'Verranno cancellati profilo, annunci, animali, richieste e le recensioni legate ai suoi soggiorni.',
             'pulsante'    => 'Sì, elimina l\'account',
             'annulla'     => 'admin.php#utenti',
         ];

@@ -1,5 +1,5 @@
 <?php
-// Model: prenotazioni. Un pet sitter chiede l'intero periodo di un'inserzione,
+// Model: prenotazioni. Un pet sitter chiede l'intero periodo di un annuncio,
 // l'host ne conferma una e le altre richieste in attesa vengono rifiutate.
 
 const STATI_PRENOTAZIONE = [
@@ -24,22 +24,22 @@ function prenotazione_di_utente(int $annuncio_id, int $ospite_id): ?array
 }
 
 /**
- * Motivo per cui l'utente non può prenotare l'inserzione, oppure null se può.
+ * Motivo per cui l'utente non può prenotare l'annuncio, oppure null se può.
  * Le stesse regole valgono per il form (pagina annuncio) e per il salvataggio.
  */
 function motivo_non_prenotabile(array $annuncio, ?array $utente): ?string
 {
     if ($annuncio['stato'] !== 'disponibile') {
-        return 'Questa inserzione non accetta più richieste.';
+        return 'Questo annuncio non accetta più richieste.';
     }
     if ($utente === null) {
         return null; // il form invita ad accedere
     }
     if ((int) $annuncio['host_id'] === (int) $utente['id']) {
-        return 'Questa è una tua inserzione: le richieste ricevute sono nella tua area personale.';
+        return 'Questo è un tuo annuncio: le richieste ricevute sono nella tua area personale.';
     }
     if (prenotazione_di_utente((int) $annuncio['id'], (int) $utente['id']) !== null) {
-        return 'Hai già inviato una richiesta per questa inserzione: trovi lo stato nella tua area personale.';
+        return 'Hai già inviato una richiesta per questo annuncio: trovi lo stato nella tua area personale.';
     }
     return null;
 }
@@ -64,7 +64,7 @@ function prenotazione_imposta_stato(int $id, string $stato): void
     db_esegui('UPDATE prenotazione SET stato = ? WHERE id = ?', 'si', [$stato, $id]);
 }
 
-// Richieste ricevute dall'host sulle proprie inserzioni non ancora concluse.
+// Richieste ricevute dall'host sui propri annunci non ancora conclusi.
 function prenotazioni_ricevute(int $host_id): array
 {
     return db_righe(
