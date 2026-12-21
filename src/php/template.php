@@ -149,6 +149,17 @@ function url_canonico(string $pagina): string
     return $sito === '' ? $pagina : $sito . '/' . $pagina;
 }
 
+// Riga che compare solo su carta. Serve l'indirizzo completo: senza url_sito in config.php non si scrive.
+function indirizzo_stampa(): string
+{
+    if ((configurazione()['url_sito'] ?? '') === '') {
+        return '';
+    }
+    $query = $_SERVER['QUERY_STRING'] ?? '';
+    $pagina = basename($_SERVER['SCRIPT_NAME']) . ($query === '' ? '' : '?' . $query);
+    return componente('indirizzo-stampa', ['url' => url_canonico($pagina)]);
+}
+
 /**
  * Stampa la pagina completa e termina lo script.
  * Chiavi di $p: titolo, descrizione, keywords, contenuto (html), attiva (voce di menu),
@@ -192,6 +203,7 @@ function mostra_pagina(array $p): never
         'barra'     => $html_barra,
         'messaggio' => $html_messaggio,
         'contenuto' => $p['contenuto'],
+        'indirizzo_stampa' => ($p['inesistente'] ?? false) ? '' : indirizzo_stampa(),
         'piede_esplora' => voci_piede(['annunci.php' => 'Annunci', 'come-funziona.php' => 'Come funziona']),
         'piede_account' => voci_piede([
             url_riservato('area-personale.php')    => 'Area personale',

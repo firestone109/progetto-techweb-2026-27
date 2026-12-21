@@ -157,7 +157,7 @@ Perché questa forma e non un MVC "completo" con front controller unico (`index.
 1. `css/print.css` in più rispetto a `style.css`: richiesto dalle slide sulla stampa e scaricato dal browser solo per la stampa.
 2. Sottocartelle `assets/img/` e `assets/upload/`: separare file statici e caricamenti semplifica permessi e `.gitignore`.
 3. `php/config.example.php`: modello versionato del file di configurazione ignorato da git.
-4. `.htaccess` con `Require all denied` in `src/php/` e `src/html/`: impedisce di aprire direttamente logica e template; se il server lo ignora non succede nulla.
+4. `.htaccess` in `src/php/` e `src/html/`: a chi apre direttamente logica e template risponde la nostra pagina 404 (con `Require all denied` di riserva se manca `mod_rewrite`); se il server lo ignora non succede nulla.
 5. `.gitignore`: il percorso `/public_html/php/config.php` va corretto in `/src/php/config.php`.
 6. Sottocartella `html/template/componenti/`: i circa 70 frammenti ripetuti (card, righe di tabella, voci di menu, opzioni) separati dallo scheletro di pagina, così `html/template/` resta leggibile. Ogni frammento è HTML puro: nel PHP non c'è markup.
 7. `php/viste.php`: funzioni della View che compongono i frammenti (card, tabelle, paginazione), separate dal Model.
@@ -176,7 +176,7 @@ Perché questa forma e non un MVC "completo" con front controller unico (`index.
 - Proposta di base: crema caldo come sfondo (niente bianco puro), testo quasi nero caldo, verde petrolio come primario, terracotta come accento per le azioni principali.
 - Effetti sobri: angoli arrotondati, ombra leggera sulle card, transizioni brevi solo dentro `prefers-reduced-motion: no-preference`.
 - Focus: contorno spesso con `outline` (resta visibile anche con i colori forzati di Windows).
-- Stampa: niente menu, form e skip link; testo scuro su bianco; URL stampato dopo i link del contenuto.
+- Stampa: niente menu, ricerca, pulsanti e skip link; testo scuro su bianco con titoli nel colore del logo; schede su due colonne, mai tagliate tra due pagine; moduli stampati con i campi; URL dopo i link del contenuto e indirizzo della pagina nel piede.
 - Tabelle responsive con `data-title` (tecnica delle slide).
 
 **JavaScript** (`script.js`, miglioramento progressivo, regole della guida JS)

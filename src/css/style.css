@@ -275,6 +275,11 @@ b {
     white-space: nowrap;
 }
 
+/* Testi utili solo su carta (vedi print.css). */
+.solo-stampa {
+    display: none;
+}
+
 /* Fuori dallo schermo finché non riceve il focus, poi compare in alto a sinistra. */
 .salta-contenuto {
     position: fixed;

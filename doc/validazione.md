@@ -31,7 +31,9 @@ Prima delle miniature e dei filtri già chiusi, `annunci.php` aveva 81 di presta
 
 **Miniature**, provate con `gd` ed `exif` attivi: foto ruotate dal telefono, PNG e WebP trasparenti, foto piccola, foto oltre 16 milioni di pixel, caricamento ed eliminazione dal sito. Senza `gd` le schede usano la foto originale.
 
-**Da provare sul server:** `php/config.php` e `html/pages/home.html` non devono aprirsi dal browser. Li blocca `.htaccess`, che il server integrato di PHP ignora, quindi in locale questo controllo non vale.
+**Da provare sul server:** `php/config.php` e `html/pages/home.html` devono mostrare la nostra pagina 404. Lo fa `.htaccess`, che il server integrato di PHP ignora: la prova in locale è stata fatta con l'Apache di XAMPP, con il sito in una sottocartella e con un indirizzo del tipo `/~gruppo`. Senza `mod_rewrite` le cartelle restano chiuse con il 403 di Apache.
+
+**Stampa**, provata salvando in PDF da Chrome 14 pagine in formato A4 (home, elenco, annuncio, animale, profilo, testi, moduli, area personale, amministrazione, 404), più una prova in A5 e una con il tema scuro: nessuna colonna tagliata, nessun titolo o piede da solo in una pagina.
 
 Le 54 pagine sono quelle salvate dallo script `salva-pagine.sh`. Coprono ogni pagina del sito nei vari stati: visitatore, `user`, `admin`, form con errori lato server, messaggio di conferma dopo un salvataggio, pagine 401, 403 e 404.
 
