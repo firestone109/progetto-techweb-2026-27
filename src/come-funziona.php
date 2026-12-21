@@ -4,9 +4,9 @@
 require_once __DIR__ . '/php/avvio.php';
 
 mostra_pagina([
-    'titolo'      => 'Come funziona: domande frequenti',
-    'descrizione' => 'Come pubblicare un\'inserzione, trovare una casa da custodire, scegliere un pet sitter e lasciare una recensione su Home Pals.',
-    'keywords'    => 'come funziona house sitting, chi accudisce il gatto in vacanza, pet sitter gratis, domande frequenti',
+    'titolo'      => 'House sitting: come funziona e quanto costa',
+    'descrizione' => 'Cos\'è l\'house sitting, quanto costa e dove lasciare cane e gatto in vacanza: leggi le risposte e pubblica il tuo annuncio!',
+    'keywords'    => 'house sitting come funziona, house sitting cos\'è, pet sitter significato, dove lasciare il cane in vacanza, dove lasciare il gatto in vacanza',
     'attiva'      => 'come',
     'briciole'    => [['Come funziona', null]],
     'ricerca'     => false,

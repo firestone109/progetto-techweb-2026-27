@@ -13,8 +13,8 @@ Piano di realizzazione del progetto di Tecnologie Web 2026-27. Ogni scelta riman
 | Separazione contenuto / presentazione / comportamento | HTML solo nei template `src/html/`, stile solo in `src/css/`, comportamento solo in `src/js/`, PHP solo logica in `src/php/` e pagine; nessuno `style=""`, nessun `onclick=""`, nessun `echo` di HTML |
 | Accessibile a tutte le categorie | WCAG 2.2 livello AA come obiettivo: vedi sezione 8 |
 | Contenuti facilmente reperibili | Menu identico ovunque (meno di 7 voci), breadcrumb, ricerca a faccette, area personale con elenchi "i miei...", footer con link utili |
-| PHP che raccoglie e pubblica dati, con modifica e cancellazione | CRUD completo su inserzioni, foto, animali, prenotazioni, recensioni, profilo; moderazione admin |
-| Almeno un campo di testo libero | Descrizione inserzione, note animale, messaggio di prenotazione, testo recensione, biografia |
+| PHP che raccoglie e pubblica dati, con modifica e cancellazione | CRUD completo su annunci, foto, animali, prenotazioni, recensioni, profilo; moderazione admin |
+| Almeno un campo di testo libero | Descrizione annuncio, note animale, messaggio di prenotazione, testo recensione, biografia |
 | Controllo input lato client e server | Stesse regole (stesse regex con `u`, stesse lunghezze) in `src/js/script.js` e `src/php/validazione.php`; il server non si fida mai del client |
 | Dati in database, preferibilmente normalizzato | MariaDB, 10 tabelle in 3FN (sezione 5) |
 | Relazione con analisi utenti, ricerche, azioni SEO | Scaletta in sezione 14, bozza tecnica in `doc/` |
@@ -29,9 +29,9 @@ Errori del progetto da 27/30 da non ripetere: gerarchia dei titoli imprecisa, me
 
 | Classe | Cosa può fare | Credenziali per la correzione |
 | --- | --- | --- |
-| Visitatore | Cercare e leggere inserzioni, animali, profili e recensioni; registrarsi | nessuna |
-| Utente registrato | Tutto il precedente; come **host** pubblica inserzioni e animali e gestisce le prenotazioni ricevute; come **pet sitter** prenota case; recensisce dopo la fine del soggiorno; modifica/cancella i propri dati e il proprio account | `user` / `user` |
-| Amministratore | Tutto il precedente più moderazione: elimina qualunque inserzione, recensione o utente | `admin` / `admin` |
+| Visitatore | Cercare e leggere annunci, animali, profili e recensioni; registrarsi | nessuna |
+| Utente registrato | Tutto il precedente; come **host** pubblica annunci e animali e gestisce le prenotazioni ricevute; come **pet sitter** prenota case; recensisce dopo la fine del soggiorno; modifica/cancella i propri dati e il proprio account | `user` / `user` |
+| Amministratore | Tutto il precedente più moderazione: elimina qualunque annuncio, recensione o utente | `admin` / `admin` |
 
 Un unico account può fare sia da host sia da pet sitter (come su TrustedHousesitters, ma senza abbonamenti). Le recensioni ricevute sono mostrate separate per ruolo.
 
@@ -45,11 +45,11 @@ Tutte le pagine sono file PHP nella radice di `src/` (accanto a `index.php`): co
 
 | Pagina | Contenuto |
 | --- | --- |
-| `index.php` | Presentazione, form di ricerca rapida (GET), ultime inserzioni, "come funziona" in tre passi, invito a registrarsi |
+| `index.php` | Presentazione, form di ricerca rapida (GET), ultimi annunci, "come funziona" in tre passi, invito a registrarsi |
 | `annunci.php` | Elenco con ricerca a faccette in GET (città, periodo, specie, tipo di alloggio, solo disponibili), paginazione, card in griglia |
 | `annuncio.php?id=` | Foto, dati della casa in `dl`, periodo, servizi, animali (link alle loro pagine), scheda dell'host con media voti, form di prenotazione o motivo per cui non è disponibile |
-| `animale.php?id=` | Foto, specie, età, abitudini e cure, proprietario, inserzioni in cui compare |
-| `profilo.php?id=` | Nome, città, biografia, iscritto dal, media "come host" e "come pet sitter" in testo ("4,5 su 5, 12 recensioni"), recensioni ricevute in due sezioni, inserzioni attive |
+| `animale.php?id=` | Foto, specie, età, abitudini e cure, proprietario, annunci in cui compare |
+| `profilo.php?id=` | Nome, città, biografia, iscritto dal, media "come host" e "come pet sitter" in testo ("4,5 su 5, 12 recensioni"), recensioni ricevute in due sezioni, annunci attivi |
 | `come-funziona.php` | Domande frequenti in `dl` (testi dell'utente, pagina pensata per le ricerche informative) |
 | `accessibilita.php` | Dichiarazione di accessibilità con canale di segnalazione (richiamo AGID) |
 | `crediti.php` | Autori e licenze aperte delle foto dei dati di prova (aggiunta per il bando: nessuna violazione di copyright) |
@@ -60,27 +60,27 @@ Tutte le pagine sono file PHP nella radice di `src/` (accanto a `index.php`): co
 
 | Pagina | Contenuto |
 | --- | --- |
-| `area-personale.php` | Le mie inserzioni, i miei animali, prenotazioni ricevute, prenotazioni fatte, recensioni da scrivere; tabelle responsive |
-| `annuncio-modifica.php[?id=]` | Crea o modifica inserzione: dati, servizi, animali da includere, foto (aggiunta con testo alternativo obbligatorio, rimozione) |
+| `area-personale.php` | I miei annunci, i miei animali, prenotazioni ricevute, prenotazioni fatte, recensioni da scrivere; tabelle responsive |
+| `annuncio-modifica.php[?id=]` | Crea o modifica annuncio: dati, servizi, animali da includere, foto (aggiunta con testo alternativo obbligatorio, rimozione) |
 | `animale-modifica.php[?id=]` | Crea o modifica animale |
 | `profilo-modifica.php` | Dati del profilo, foto, cambio password, eliminazione account |
 | `elimina.php?tipo=&id=` | Pagina di conferma unica prima di ogni eliminazione (GET mostra, POST elimina) |
 | `prenotazione.php` | Solo POST: crea, accetta, rifiuta, annulla |
 | `recensione-modifica.php?prenotazione=` | Scrive o modifica la propria recensione |
 | `esci.php` | Solo POST: logout |
-| `admin.php` | Solo admin: elenchi di utenti, inserzioni e recensioni con azioni di eliminazione |
+| `admin.php` | Solo admin: elenchi di utenti, annunci e recensioni con azioni di eliminazione |
 
-Menu: Home · Inserzioni · Come funziona · Accedi / Registrati oppure Area personale / Esci (Esci è un piccolo form POST). La voce della pagina corrente non è un link.
+Menu: Home · Annunci · Come funziona · Accedi / Registrati oppure Area personale / Esci (Esci è un piccolo form POST). La voce della pagina corrente non è un link.
 
 ---
 
 ## 4. Flussi principali e regole di dominio
 
-1. **Inserzione**: l'host indica città, tipo di alloggio, descrizione, servizi, periodo (`data_inizio` ≥ oggi, `data_fine` ≥ inizio, massimo un anno), almeno una foto con testo alternativo, gli animali (scelti tra i propri, facoltativi).
-2. **Prenotazione**: un pet sitter chiede l'intero periodo con un messaggio. Non si può prenotare la propria inserzione, né due volte la stessa, né un'inserzione già assegnata o iniziata.
-3. **Gestione**: l'host conferma una richiesta; le altre in attesa diventano rifiutate nella stessa transazione. Il pet sitter può annullare prima dell'inizio. Con una prenotazione confermata le date non si modificano e l'host non può eliminare l'inserzione (l'admin sì), per non cancellare recensioni altrui.
+1. **Annuncio**: l'host indica città, tipo di alloggio, descrizione, servizi, periodo (`data_inizio` ≥ oggi, `data_fine` ≥ inizio, massimo un anno), almeno una foto con testo alternativo, gli animali (scelti tra i propri, facoltativi).
+2. **Prenotazione**: un pet sitter chiede l'intero periodo con un messaggio. Non si può prenotare il proprio annuncio, né due volte lo stesso, né uno già assegnato o iniziato.
+3. **Gestione**: l'host conferma una richiesta; le altre in attesa diventano rifiutate nella stessa transazione. Il pet sitter può annullare prima dell'inizio. Con una prenotazione confermata le date non si modificano e l'host non può eliminare l'annuncio (l'admin sì), per non cancellare recensioni altrui.
 4. **Recensioni**: dopo `data_fine` di una prenotazione confermata ciascuna parte scrive una recensione (voto 1-5 e testo); può modificarla o eliminarla. Una per parte per prenotazione.
-5. **Stato dell'inserzione** (disponibile / assegnata / conclusa) è calcolato dalle date e dalle prenotazioni, non salvato: niente dati ridondanti.
+5. **Stato dell'annuncio** (disponibile / assegnato / concluso) è calcolato dalle date e dalle prenotazioni, non salvato: niente dati ridondanti.
 
 Ogni salvataggio o eliminazione termina con redirect (Post/Redirect/Get) e un messaggio di conferma nella pagina successiva.
 
@@ -109,7 +109,7 @@ recensione(id PK, prenotazione_id FK, autore_ruolo ENUM('host','ospite'),
            UQ(prenotazione_id, autore_ruolo))
 ```
 
-- Gli animali appartengono al proprietario e vengono collegati alle inserzioni con `annuncio_animale`: lo stesso animale non va ricopiato a ogni inserzione.
+- Gli animali appartengono al proprietario e vengono collegati agli annunci con `annuncio_animale`: lo stesso animale non va ricopiato a ogni annuncio.
 - Autore e destinatario di una recensione si ricavano da prenotazione, annuncio e `autore_ruolo`: salvarli sarebbe una dipendenza transitiva.
 - Tabelle di lookup per tipo di alloggio, specie e servizi: alimentano i filtri della ricerca.
 - `ON DELETE CASCADE` dove l'entità figlia non ha senso da sola; `CHECK` su voto e date.
@@ -126,7 +126,7 @@ Si mantiene la struttura esistente. Contenuto previsto:
 src/
   index.php, annunci.php, annuncio.php, ...   pagine (solo logica, nessun HTML)
   assets/img/            logo, icone SVG, immagini di presentazione
-  assets/upload/         foto caricate dagli utenti (scrivibile dal server)
+  assets/upload/         foto caricate dagli utenti e miniature mini-… (scrivibile dal server)
   css/style.css          unico foglio per lo schermo
   css/print.css          foglio di stampa (media="print")
   html/template/         scheletro di pagina e componenti ripetuti (card, recensione, messaggi)
@@ -148,7 +148,7 @@ doc/                     relazione, schema ER, analisi SEO, questo piano
 | Livello | Dove | Cosa fa | Cosa non fa mai |
 | --- | --- | --- | --- |
 | Model | `src/php/utenti.php`, `annunci.php`, `animali.php`, `prenotazioni.php`, `recensioni.php` (+ `db.php`) | Query con prepared statement e regole di dominio (chi può prenotare, quando si recensisce); restituisce array di dati | Stampare output, leggere `$_GET`/`$_POST` |
-| View | `src/html/template/` e `src/html/pages/` + `src/php/template.php` | HTML puro con segnaposto `{{chiave}}`; il renderer fa l'escape e compone i componenti (una card per ogni inserzione, concatenate) | Contenere logica, cicli o query |
+| View | `src/html/template/` e `src/html/pages/` + `src/php/template.php` | HTML puro con segnaposto `{{chiave}}`; il renderer fa l'escape e compone i componenti (una card per ogni annuncio, concatenate) | Contenere logica, cicli o query |
 | Controller | le pagine in `src/` (`annuncio.php`, `annuncio-modifica.php`, ...) | Legge e valida l'input, controlla sessione e permessi, chiama il model, sceglie la view o fa il redirect | Contenere HTML o SQL |
 
 Perché questa forma e non un MVC "completo" con front controller unico (`index.php?pagina=...`) e router: le URL resterebbero meno leggibili per utenti e motori di ricerca, l'URL rewriting non è garantito su tecweb, e i link relativi diventerebbero più fragili. Una pagina PHP per ogni URL dà la stessa separazione dei livelli con meno codice, è il modello indicato dalle note del corso (template con segnaposto riempiti con `str_replace`) e si spiega facilmente all'orale. Niente framework né librerie esterne. Il codice PHP è tutto a funzioni, MySQLi tutto a oggetti (stile coerente, come chiede la guida PHP).
@@ -167,7 +167,7 @@ Perché questa forma e non un MVC "completo" con front controller unico (`index.
 
 ## 7. Front-end
 
-**HTML**: landmark `header`, `nav` (con `aria-label` per menu e breadcrumb), `main id="contenuto"`, `footer`; un `h1` per pagina, `h2` per le sezioni, `h3` per gli elementi delle liste; inserzioni come `article` in una `ul`; `dl` per i dati; `time datetime` per le date; tabelle solo in area personale e admin.
+**HTML**: landmark `header`, `nav` (con `aria-label` per menu e breadcrumb), `main id="contenuto"`, `footer`; un `h1` per pagina, `h2` per le sezioni, `h3` per gli elementi delle liste; annunci come `article` in una `ul`; `dl` per i dati; `time datetime` per le date; tabelle solo in area personale e admin.
 
 **CSS**
 - Mobile first; breakpoint `min-width: 40em` e `64em`; unità relative (`em`, `%`, `fr`); righe di testo massimo 40em; interlinea 1,5.
@@ -191,7 +191,7 @@ Perché questa forma e non un MVC "completo" con front controller unico (`index.
 
 - Link "Salta al contenuto" visibile al focus; `main` con `tabindex="-1"`.
 - Lingua `it`, parole inglesi marcate (`Home Pals`, `host`, `pet sitter`...); niente `abbr` per il nome del sito.
-- Titoli in ordine; ancore descrittive (titolo dell'inserzione, mai "clicca qui"); link sottolineati e visitati distinguibili.
+- Titoli in ordine; ancore descrittive (titolo dell'annuncio, mai "clicca qui"); link sottolineati e visitati distinguibili.
 - Immagini: `alt` obbligatorio scritto da chi carica la foto; foto profilo "Foto profilo di Nome"; decorazioni nel CSS.
 - Form: `label` per ogni campo, `fieldset`/`legend` per gruppi (date, servizi, animali, voto); campi obbligatori spiegati in testo e marcati `required="required"`; esempi e requisiti sotto i campi (`aria-describedby`); `autocomplete` corretti; errori server ripresentati accanto al campo con i valori già inseriti e riepilogo in cima con link ai campi.
 - Nessuna informazione solo col colore (stati delle prenotazioni con testo); voti in testo; numeri semplici.
@@ -203,11 +203,11 @@ Perché questa forma e non un MVC "completo" con front controller unico (`index.
 
 ## 9. SEO (solo scelte di base; i testi li scrive il gruppo)
 
-- `title` unico generato dai dati (es. "Casa con giardino a Padova | Home Pals", meno di 55 caratteri), `description` unica sotto i 145 caratteri e `keywords` specifiche per ogni pagina.
+- `title` unico generato dai dati (es. "House sitting e pet sitter a Bologna - Home Pals", al massimo 55 caratteri), `description` unica sotto i 145 caratteri e `keywords` specifiche per ogni pagina.
 - `noindex, nofollow` su accesso, registrazione, area personale, form e admin.
 - Ricerca in GET (URL indicizzabili e salvabili), breadcrumb, menu come lista di link, 404 vera, nomi di file e URL leggibili.
-- Codice valido ovunque, immagini leggere con `loading="lazy"` sotto la piega, CSS e JS in un file ciascuno.
-- `doc/analisi_seo.txt`: utenti, ricerche tipiche ("pet sitter a domicilio Padova", "chi accudisce il gatto in vacanza", "house sitting Italia"), mappa parole chiave → pagine. Il canonical c'è solo sull'elenco delle inserzioni, con indirizzo relativo, perché i filtri creano più indirizzi per la stessa pagina. Niente sitemap o Open Graph: richiedono URL assoluti, in conflitto con i link relativi richiesti (motivato in relazione).
+- Codice valido ovunque, miniature di 640 px nelle schede, `loading="lazy"` su tutte tranne la prima, CSS e JS in un file ciascuno.
+- `doc/analisi_seo.txt`: utenti, ricerche tipiche ("pet sitter a domicilio Padova", "chi accudisce il gatto in vacanza", "house sitting Italia"), mappa parole chiave → pagine. Il canonical c'è solo sull'elenco degli annunci, perché i filtri creano più indirizzi per la stessa pagina: è completo se `url_sito` è compilato in `config.php`, altrimenti relativo. Niente sitemap o Open Graph: richiedono URL assoluti, in conflitto con i link relativi richiesti (motivato in relazione).
 
 ---
 
@@ -227,7 +227,7 @@ Regole condivise client/server (estratto):
 | nome visualizzato, città | 2-50 caratteri, lettere di qualunque alfabeto (`\p{L}`), spazi, apostrofo, trattino |
 | email | formato email |
 | password (registrazione) | almeno 8 caratteri con una lettera e una cifra, dichiarato prima del campo (gli account di prova `admin`/`user` sono inseriti da SQL) |
-| titolo inserzione | 5-80 caratteri, non solo spazi |
+| titolo annuncio | 5-80 caratteri, non solo spazi |
 | descrizione | 20-2000 caratteri |
 | date | data valida, inizio ≥ oggi, fine ≥ inizio, durata massima un anno |
 | foto + testo alternativo | formato e dimensione; alt 5-150 caratteri obbligatorio se c'è il file |
@@ -239,7 +239,7 @@ Regole condivise client/server (estratto):
 
 ## 11. Dati di prova
 
-`admin`, `user` e altri 6 utenti; circa 12 inserzioni in città diverse con stati diversi (disponibili, assegnate, concluse); 15 animali; prenotazioni in ogni stato; recensioni in entrambe le direzioni (anche `user` ne ha come host e come pet sitter). Le foto vengono da Wikimedia Commons, tutte in pubblico dominio o con licenza CC BY / CC BY-SA, ritagliate e ridimensionate; autori e licenze sono nella pagina `crediti.php`.
+`admin`, `user` e altri 6 utenti; circa 12 annunci in città diverse con stati diversi (disponibili, assegnate, concluse); 15 animali; prenotazioni in ogni stato; recensioni in entrambe le direzioni (anche `user` ne ha come host e come pet sitter). Le foto vengono da Wikimedia Commons, tutte in pubblico dominio o con licenza CC BY / CC BY-SA, ritagliate e ridimensionate; autori e licenze sono nella pagina `crediti.php`.
 
 ---
 
@@ -283,9 +283,9 @@ Prima pagina: nomi, email del referente, indirizzo del sito, credenziali `admin`
 | --- | --- |
 | 1 | Configurazione, schema DB, dati di prova, fix `.gitignore` |
 | 2 | Librerie PHP (db, template, sessione, validazione, utilità), scheletro di pagina, base CSS con palette, base JS |
-| 3 | Pagine pubbliche: home, inserzioni con ricerca, inserzione, animale, profilo, come funziona, accessibilità, 404 |
+| 3 | Pagine pubbliche: home, annunci con ricerca, annuncio, animale, profilo, come funziona, accessibilità, 404 |
 | 4 | Registrazione, accesso, uscita, modifica ed eliminazione profilo |
-| 5 | CRUD inserzioni con foto, CRUD animali, pagina di conferma eliminazione |
+| 5 | CRUD annunci con foto, CRUD animali, pagina di conferma eliminazione |
 | 6 | Prenotazioni e area personale |
 | 7 | Recensioni e medie sui profili |
 | 8 | Amministrazione |
@@ -293,4 +293,4 @@ Prima pagina: nomi, email del referente, indirizzo del sito, credenziali `admin`
 | 10 | Verifica completa (sezione 12) e correzioni |
 | 11 | README, istruzioni tecweb, ZIP, bozza tecnica della relazione |
 
-Proposta di divisione nel gruppo per funzionalità verticali (ognuno tocca HTML, CSS, JS e PHP): inserzioni e ricerca; account e profilo; prenotazioni e recensioni; amministrazione, test e relazione.
+Proposta di divisione nel gruppo per funzionalità verticali (ognuno tocca HTML, CSS, JS e PHP): annunci e ricerca; account e profilo; prenotazioni e recensioni; amministrazione, test e relazione.

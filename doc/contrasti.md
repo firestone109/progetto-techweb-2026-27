@@ -50,4 +50,4 @@ Note:
 
 - Il logo è escluso dal requisito di contrasto (eccezione per i logotipi del criterio 1.4.3); il nome del sito è comunque nel testo alternativo.
 
-- Gli stati delle prenotazioni e delle inserzioni sono scritti in parole: il colore è solo un aiuto in più (criterio 1.4.1).
+- Gli stati delle prenotazioni e degli annunci sono scritti in parole: il colore è solo un aiuto in più (criterio 1.4.1).

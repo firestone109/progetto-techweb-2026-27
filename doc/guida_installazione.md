@@ -27,7 +27,8 @@ Account di prova, uguali in locale e sul server:
    1. **Nuovo** › nome `homepals`, codifica `utf8mb4_unicode_ci` › **Crea**;
    2. selezionare il database `homepals` › **Importa** › caricare `db/struttura.sql` › **Esegui**;
    3. ripetere **Importa** con `db/popolamento.sql`.
-4. In `C:\xampp\htdocs\homepals\php\` copiare `config.example.php` e rinominare la copia in `config.php`. Con XAMPP i valori predefiniti vanno già bene: host `localhost`, database `homepals`, utente `root`, password vuota. Per vedere i dettagli degli errori mentre si sviluppa, mettere `'debug' => true`.
+4. In `C:\xampp\htdocs\homepals\php\` copiare `config.example.php` e rinominare la copia in `config.php`. Con XAMPP i valori predefiniti vanno già bene: host `localhost`, database `homepals`, utente `root`, password vuota. Per vedere i dettagli degli errori mentre si sviluppa, mettere `'debug' => true`. La voce `url_sito` in locale può restare vuota.
+   Facoltativo: per creare le miniature delle foto caricate, in `C:\xampp\php\php.ini` togliere il punto e virgola da `;extension=gd` e riavviare Apache. Senza, le schede mostrano la foto originale.
 5. Aprire **`http://localhost/homepals/`**.
 
 ### Alternativa senza Apache
@@ -123,7 +124,7 @@ cp config.example.php config.php
 nano config.php
 ```
 
-Valori da inserire: `db_host` → `localhost`, `db_nome` → nome del database, `db_utente` → utente del database, `db_password` → password del file nella home, `debug` → `false`. Salvare con Ctrl+O, Invio, Ctrl+X.
+Valori da inserire: `db_host` → `localhost`, `db_nome` → nome del database, `db_utente` → utente del database, `db_password` → password del file nella home, `url_sito` → indirizzo del sito, per esempio `http://tecweb.studenti.math.unipd.it/nome_utente` (serve solo per il `rel="canonical"`), `debug` → `false`. Salvare con Ctrl+O, Invio, Ctrl+X.
 
 ### 4. Impostare i permessi
 
@@ -143,9 +144,9 @@ I file PHP non devono essere eseguibili: li legge l'interprete del server. La ca
 
 Dopo ogni installazione, aprire `http://tecweb.studenti.math.unipd.it/nome_utente/` e controllare:
 
-1. la **home** mostra le inserzioni in evidenza: la connessione al database funziona;
-2. **Accedi** con `user`/`user`: l'area personale mostra richieste, inserzioni e animali;
-3. **Pubblica un'inserzione** con una foto: se la foto non si salva, rivedere i permessi di `assets/upload`;
+1. la **home** mostra gli annunci in evidenza: la connessione al database funziona;
+2. **Accedi** con `user`/`user`: l'area personale mostra richieste, annunci e animali;
+3. **Pubblica un annuncio** con una foto: se la foto non si salva, rivedere i permessi di `assets/upload`. Nella cartella deve comparire anche la miniatura, un file che inizia con `mini-`;
 4. dall'area personale, **conferma** una richiesta ricevuta e **scrivi** una recensione;
 5. **Esci**, accedi con `admin`/`admin` e apri **Amministrazione**;
 6. apri un indirizzo inesistente, per esempio `annuncio.php?id=99999`: deve comparire la pagina "Pagina non trovata";
@@ -163,6 +164,7 @@ Alla fine, reimportare `struttura.sql` e `popolamento.sql` per consegnare il sit
 | Errore 500 solo dentro `php/` o `html/` | È il blocco dei `.htaccess`: è voluto |
 | Errore 500 su tutto il sito | Il server non accetta il `.htaccess` della cartella principale: toglierlo, il sito funziona lo stesso |
 | Foto non salvate | Gruppo e permessi di `assets/upload` (`775`) |
+| Manca il file `mini-…` della foto caricata | Estensioni `gd` ed `exif` di PHP (`php -m`): se mancano il sito usa la foto originale. La miniatura manca anche se la foto è larga al massimo 640 px o supera i 16 milioni di pixel |
 | Caratteri accentati sbagliati | Database e tabelle in `utf8mb4` (reimportare gli script SQL) |
 | Il sito non si apre da casa | Serve il tunnel della sezione 2, aperto in un terminale a parte |
 
@@ -171,5 +173,5 @@ Alla fine, reimportare `struttura.sql` e `popolamento.sql` per consegnare il sit
 ## 4. Prima della consegna
 
 - Ripetere la validazione W3C e i controlli descritti in [validazione.md](validazione.md).
-- Verificare che in `public_html/php/config.php` ci sia `'debug' => false`.
+- Verificare che in `public_html/php/config.php` ci siano `'debug' => false` e l'indirizzo del sito in `url_sito`.
 - Nello ZIP per Moodle mettere: il contenuto di `public_html` (senza il `config.php` con la password vera), `db/struttura.sql` e `db/popolamento.sql`, questa guida e la relazione in PDF.

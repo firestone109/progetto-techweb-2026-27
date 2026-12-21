@@ -135,7 +135,22 @@
 
             <h3>L'idea</h3>
             <p>Chi parte per una vacanza o per lavoro deve trovare qualcuno che dia da mangiare al gatto, porti fuori il cane, bagni le piante e tenga d'occhio la casa. Le pensioni per animali costano e stressano gli animali; chiedere ai vicini non sempre è possibile. Dall'altra parte ci sono persone che viaggiano spesso e cercano un alloggio gratuito, e che sono disposte a prendersi cura degli animali in cambio.</p>
-            <p><span lang="en">Home Pals</span> mette in contatto queste due persone. L'host pubblica un'inserzione con le foto della casa, il periodo e gli animali; il <span lang="en">pet sitter</span> invia una richiesta; l'host conferma; alla fine del soggiorno ciascuno recensisce l'altro. Le recensioni, visibili nei profili e divise per ruolo, sono ciò che costruisce la fiducia tra sconosciuti. Rispetto ai servizi esistenti, <span lang="en">Home Pals</span> non chiede abbonamenti e permette a ogni account di essere sia host sia <span lang="en">pet sitter</span>.</p>
+            <p><span lang="en">Home Pals</span> mette in contatto queste due persone. L'host pubblica un annuncio con le foto della casa, il periodo e gli animali; il <span lang="en">pet sitter</span> invia una richiesta; l'host conferma; alla fine del soggiorno ciascuno recensisce l'altro. Le recensioni, visibili nei profili e divise per ruolo, sono ciò che costruisce la fiducia tra sconosciuti. Rispetto ai servizi esistenti, <span lang="en">Home Pals</span> non chiede abbonamenti e permette a ogni account di essere sia host sia <span lang="en">pet sitter</span>.</p>
+
+            <h3>Il modello del bar</h3>
+            <p>Come visto a lezione, un sito si può pensare come un bar: conta ciò che si serve, ma anche con che cosa lo si prepara, chi sta al banco e chi entra.</p>
+            <table>
+                <caption class="nascosto">Il modello del bar applicato a Home Pals</caption>
+                <thead>
+                    <tr><th scope="col">Elemento</th><th scope="col">In <span lang="en">Home Pals</span></th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">Contenuti</th><td>Gli annunci con foto, periodo e servizi, le schede degli animali, i profili e le recensioni sono scritti dagli utenti. Il gruppo ha scritto le domande frequenti, la dichiarazione di accessibilità, i crediti e i dati di prova.</td></tr>
+                    <tr><th scope="row">Strumenti</th><td>HTML5 con sintassi XML, CSS puri, JavaScript senza librerie, PHP e MariaDB sul server del corso.</td></tr>
+                    <tr><th scope="row">Gestori</th><td>L'amministratore modera account, annunci e recensioni. Ogni utente gestisce solo ciò che ha pubblicato.</td></tr>
+                    <tr><th scope="row">Frequentatori</th><td>Chi parte e cerca una persona fidata, chi viaggia e cerca un alloggio, chi vuole solo capire come funziona. Sono descritti qui sotto.</td></tr>
+                </tbody>
+            </table>
 
             <h3>A chi si rivolge</h3>
             <table>
@@ -144,30 +159,47 @@
                     <tr><th scope="col">Utente</th><th scope="col">Chi è e cosa cerca</th><th scope="col">Cosa può fare nel sito</th></tr>
                 </thead>
                 <tbody>
-                    <tr><th scope="row">Visitatore</th><td>Ha sentito parlare di <span lang="en">house sitting</span> e vuole capire come funziona e se ci sono case nella sua città, senza registrarsi.</td><td>Cerca e legge inserzioni, schede degli animali, profili e recensioni; legge le domande frequenti; si registra.</td></tr>
-                    <tr><th scope="row">Host</th><td>Persona tra i 30 e i 70 anni con casa e animali, che parte per giorni o settimane. Vuole una persona affidabile: legge le recensioni con attenzione. Spesso usa il telefono; tra gli host ci sono anche persone anziane, poco abituate al web.</td><td>Pubblica e modifica inserzioni con foto, crea le schede dei propri animali, conferma o rifiuta le richieste, recensisce il <span lang="en">pet sitter</span>.</td></tr>
+                    <tr><th scope="row">Visitatore</th><td>Ha sentito parlare di <span lang="en">house sitting</span> e vuole capire come funziona e se ci sono case nella sua città, senza registrarsi.</td><td>Cerca e legge annunci, schede degli animali, profili e recensioni; legge le domande frequenti; si registra.</td></tr>
+                    <tr><th scope="row">Host</th><td>Persona tra i 30 e i 70 anni con casa e animali, che parte per giorni o settimane. Vuole una persona affidabile: legge le recensioni con attenzione. Spesso usa il telefono, e l'esperienza con il web varia molto da persona a persona: per questo testi, moduli e messaggi di errore usano parole semplici.</td><td>Pubblica e modifica annunci con foto, crea le schede dei propri animali, conferma o rifiuta le richieste, recensisce il <span lang="en">pet sitter</span>.</td></tr>
                     <tr><th scope="row"><span lang="en">Pet sitter</span></th><td>Studenti, lavoratori da remoto, pensionati e viaggiatori che amano gli animali e cercano un alloggio gratuito in una città precisa e in un periodo preciso.</td><td>Cerca per città, periodo, specie e tipo di alloggio; invia richieste; annulla una richiesta prima dell'inizio; recensisce l'host.</td></tr>
-                    <tr><th scope="row">Amministratore</th><td>Chi gestisce il sito.</td><td>Tutto ciò che fa un utente, più la moderazione: elimina account, inserzioni e recensioni non adatte.</td></tr>
+                    <tr><th scope="row">Amministratore</th><td>Chi gestisce il sito.</td><td>Tutto ciò che fa un utente, più la moderazione: elimina account, annunci e recensioni non adatti.</td></tr>
                 </tbody>
             </table>
             <p>Abbiamo tenuto conto fin dall'inizio anche di come le persone accedono al sito: chi usa uno <span lang="en">screen reader</span>, chi ingrandisce il testo, chi ha difficoltà a distinguere i colori, chi usa solo la tastiera, chi naviga dal telefono con una connessione lenta. Le scelte che ne derivano sono nella sezione 4.</p>
 
             <h3>Le ricerche a cui il sito risponde</h3>
-            <p>Abbiamo raccolto le ricerche che i nostri utenti farebbero, partendo dai suggerimenti automatici dei motori di ricerca e dalle domande che ci siamo fatti noi. <mark class="da-fare">[Verificare con i suggerimenti di Google e con Google Trends; se possibile riportare quali ricerche hanno più volume.]</mark></p>
+            <p>Siamo partiti da come le persone descrivono il problema, poi abbiamo controllato quanto e come viene cercato. Le fonti sono quattro:</p>
+            <ul>
+                <li><strong>Persone.</strong> Abbiamo chiesto a <mark class="da-fare">[numero]</mark> persone che cosa scriverebbero su Google per risolvere il problema, senza nominare il sito.</li>
+                <li><strong><span lang="en">Google Keyword Planner</span></strong>, Italia, da dicembre 2025 a novembre 2026: 272 ricerche inviate, 263 restituite, 107 senza dati. Senza campagne pubblicitarie attive lo strumento dà solo fasce di ricerche mensili, non numeri esatti: le riportiamo come fasce.</li>
+                <li><strong><span lang="en">Google Trends</span></strong>, Italia, ultimi cinque anni, per confrontare i termini tra loro e vedere la stagionalità.</li>
+                <li><strong>Pagine dei risultati</strong> di Google per sei ricerche, con le sezioni "Le persone hanno chiesto anche" e "Ricerche correlate". I risultati sono localizzati in Veneto, quindi altrove possono cambiare.</li>
+            </ul>
             <table>
-                <caption class="nascosto">Ricerche tipiche dei nostri utenti e pagine del sito che rispondono</caption>
+                <caption>Ricerche scelte, fascia di ricerche mensili in Italia e pagina che risponde</caption>
                 <thead>
-                    <tr><th scope="col">Tipo di ricerca</th><th scope="col">Esempi</th><th scope="col">Pagina che risponde</th></tr>
+                    <tr><th scope="col">Tipo di ricerca</th><th scope="col">Ricerche e fascia mensile</th><th scope="col">Pagina che risponde</th></tr>
                 </thead>
                 <tbody>
-                    <tr><th scope="row">Informativa</th><td>"come funziona il <span lang="en">house sitting</span>", "chi accudisce il gatto in vacanza", "<span lang="en">pet sitter</span> gratis", "a chi lascio il cane quando parto"</td><td>Come funziona (domande frequenti), <span lang="en">homepage</span></td></tr>
-                    <tr><th scope="row">Locale, per trovare una casa o una persona</th><td>"<span lang="en">house sitting</span> Bologna", "<span lang="en">pet sitter</span> a domicilio Padova", "casa da custodire Firenze"</td><td>Inserzioni filtrate per città; pagina della singola inserzione</td></tr>
-                    <tr><th scope="row">Per animale</th><td>"<span lang="en">pet sitting</span> coniglio", "chi accudisce i pesci in vacanza", "cavallo da accudire"</td><td>Scheda dell'animale; inserzioni filtrate per specie</td></tr>
-                    <tr><th scope="row">Di fiducia</th><td>"<span lang="en">Home Pals</span> recensioni", nome di un host</td><td>Profilo con le recensioni ricevute</td></tr>
-                    <tr><th scope="row">Di navigazione</th><td>"<span lang="en">Home Pals</span>"</td><td><span lang="en">Homepage</span></td></tr>
+                    <tr><th scope="row">Generica</th><td>"<span lang="en">dog sitter</span>" (10.000-100.000); "<span lang="en">house sitting</span>", "<span lang="en">pet sitter</span>", "<span lang="en">cat sitter</span>" (1.000-10.000)</td><td><span lang="en">Homepage</span> ed elenco degli annunci</td></tr>
+                    <tr><th scope="row">Locale</th><td>"<span lang="en">dog sitter</span> Milano" (1.000-10.000); "<span lang="en">cat sitter</span>" con Padova, Bologna, Milano, Torino, "<span lang="en">pet sitter</span>" con Milano, Torino (100-1.000); "<span lang="en">house sitting</span>" con Bologna, Padova, Milano, Torino, Lecce (10-100)</td><td>Annunci filtrati per città; pagina del singolo annuncio</td></tr>
+                    <tr><th scope="row">Per animale</th><td>"annunci <span lang="en">dog sitter</span>" (100-1.000); "annunci <span lang="en">cat sitter</span>", "<span lang="en">pet sitter</span> conigli" (10-100)</td><td>Annunci filtrati per specie; scheda dell'animale</td></tr>
+                    <tr><th scope="row">Informativa</th><td>"<span lang="en">pet sitter</span> significato" (100-1.000); "<span lang="en">house sitting</span> come funziona", "<span lang="en">house sitting</span> cos'è", "<span lang="en">house sitting</span> gratis", "dove lasciare il cane in vacanza" (10-100)</td><td>Come funziona (domande frequenti)</td></tr>
+                    <tr><th scope="row">Di navigazione</th><td>"homepals" (100-1.000), "<span lang="en">home pals</span>" (10-100). Il nome non è solo nostro, quindi parte di queste ricerche riguarda altro.</td><td><span lang="en">Homepage</span></td></tr>
                 </tbody>
             </table>
-            <p>Le ricerche locali sono quelle con più intenzione di agire: per questo le pagine delle inserzioni hanno città, tipo di alloggio e specie nel titolo e nelle parole chiave, e la ricerca usa indirizzi in GET che si possono salvare e indicizzare. Le azioni concrete sono descritte nella sezione 5.</p>
+            <p class="nota">Elenco completo, ricerche scartate e fonti: <code>doc/analisi_seo.txt</code>.</p>
+
+            <h3>Che cosa abbiamo imparato</h3>
+            <ul>
+                <li><strong>Le persone descrivono il problema, non il servizio.</strong> Tra le frasi raccolte: "Dove lascio il gatto mentre sono in vacanza", "Chi nutre i miei animali mentre viaggio", "Prendersi cura del cane mentre viaggio". Nessuno ha scritto "<span lang="en">house sitting</span>" o "<span lang="en">pet sitter</span>". Perciò i testi affiancano sempre ai termini inglesi parole comuni: casa da custodire, animali da accudire, alloggio gratis.</li>
+                <li><strong>"Annunci" e non "inserzioni".</strong> "Annunci <span lang="en">dog sitter</span>" è cercato, mentre "inserzioni <span lang="en">pet sitter</span>" e "inserzioni <span lang="en">house sitting</span>" non hanno dati. Abbiamo cambiato la parola in tutto il sito.</li>
+                <li><strong>I termini più cercati sono anche i più contesi.</strong> Su <span lang="en">Trends</span> l'interesse medio è 62 per "<span lang="en">dog sitter</span>", 14 per "<span lang="en">cat sitter</span>", 12 per "<span lang="en">pet sitter</span>" e 4 per "<span lang="en">house sitting</span>". Per "<span lang="en">pet sitter</span>" e "<span lang="en">cat sitter</span>" i primi risultati sono servizi a pagamento già affermati (Rover, Pawshake, Holidog, ProntoPro). Un sito nuovo ha più possibilità sulle ricerche precise: specie, città, "gratis", "come funziona".</li>
+                <li><strong>C'è una stagione.</strong> L'interesse cresce ogni estate: gli annunci per le vacanze vanno pubblicati prima.</li>
+                <li><strong>I concorrenti diretti sono pochi.</strong> Per "<span lang="en">house sitting</span>" compaiono TrustedHousesitters, M'sitting e guide che spiegano che cos'è. Le nostre risposte a "Che cos'è", "Quanto costa" e "Che differenza c'è tra <span lang="en">pet sitter</span>, <span lang="en">dog sitter</span> e <span lang="en">cat sitter</span>" riprendono le domande che Google mostra agli utenti.</li>
+            </ul>
+            <p><strong>Ricerche scartate</strong>, anche se molto cercate: "pensione per cani" e "pensione per gatti" (cercano una struttura), "scambio casa" (un altro servizio), "custode villa con alloggio" (un lavoro), i nomi dei concorrenti e "viaggiare gratis" (troppo generica). Portarle sul sito darebbe visite di persone che non trovano ciò che cercano.</p>
+            <p>Le azioni che ne derivano sono nella sezione 5.</p>
         </section>
 
         <!-- ===================== 2. PROGETTAZIONE ===================== -->
@@ -181,39 +213,66 @@
                     <tr><th scope="col">Pagina</th><th scope="col">Per chi</th><th scope="col">Contenuto</th></tr>
                 </thead>
                 <tbody>
-                    <tr><th scope="row"><code>index.php</code></th><td>Tutti</td><td>Presentazione, ricerca rapida, ultime inserzioni, come funziona in tre passi</td></tr>
+                    <tr><th scope="row"><code>index.php</code></th><td>Tutti</td><td>Presentazione, ricerca rapida, ultimi annunci, come funziona in tre passi, link agli annunci per città e per animale</td></tr>
                     <tr><th scope="row"><code>annunci.php</code></th><td>Tutti</td><td>Ricerca per città, periodo, specie e tipo di alloggio; risultati in schede, 9 per pagina</td></tr>
                     <tr><th scope="row"><code>annuncio.php</code></th><td>Tutti</td><td>Foto, periodo, dati della casa, servizi, animali, host con media dei voti, richiesta di prenotazione</td></tr>
-                    <tr><th scope="row"><code>animale.php</code></th><td>Tutti</td><td>Foto, specie, razza, età, abitudini e cure, proprietario, inserzioni in cui compare</td></tr>
-                    <tr><th scope="row"><code>profilo.php</code></th><td>Tutti</td><td>Presentazione, media dei voti come host e come <span lang="en">pet sitter</span>, recensioni divise per ruolo, inserzioni</td></tr>
+                    <tr><th scope="row"><code>animale.php</code></th><td>Tutti</td><td>Foto, specie, razza, età, abitudini e cure, proprietario, annunci in cui compare</td></tr>
+                    <tr><th scope="row"><code>profilo.php</code></th><td>Tutti</td><td>Presentazione, media dei voti come host e come <span lang="en">pet sitter</span>, recensioni divise per ruolo, annunci</td></tr>
                     <tr><th scope="row"><code>come-funziona.php</code>, <code>accessibilita.php</code>, <code>crediti.php</code></th><td>Tutti</td><td>Domande frequenti, dichiarazione di accessibilità, autori e licenze delle foto</td></tr>
                     <tr><th scope="row"><code>accedi.php</code>, <code>registrati.php</code></th><td>Visitatori</td><td>Accesso e registrazione</td></tr>
-                    <tr><th scope="row"><code>area-personale.php</code></th><td>Utenti</td><td>Le proprie inserzioni, i propri animali, le richieste ricevute e inviate, le recensioni da scrivere</td></tr>
-                    <tr><th scope="row"><code>annuncio-modifica.php</code>, <code>animale-modifica.php</code>, <code>profilo-modifica.php</code>, <code>recensione-modifica.php</code></th><td>Utenti</td><td>Moduli per creare e modificare inserzioni (con foto), animali, profilo e recensioni</td></tr>
+                    <tr><th scope="row"><code>area-personale.php</code></th><td>Utenti</td><td>I propri annunci, i propri animali, le richieste ricevute e inviate, le recensioni da scrivere</td></tr>
+                    <tr><th scope="row"><code>annuncio-modifica.php</code>, <code>animale-modifica.php</code>, <code>profilo-modifica.php</code>, <code>recensione-modifica.php</code></th><td>Utenti</td><td>Moduli per creare e modificare annunci (con foto), animali, profilo e recensioni</td></tr>
                     <tr><th scope="row"><code>elimina.php</code></th><td>Utenti</td><td>Pagina di conferma unica prima di ogni eliminazione</td></tr>
-                    <tr><th scope="row"><code>admin.php</code></th><td>Amministratore</td><td>Elenchi di utenti, inserzioni e recensioni con le azioni di moderazione</td></tr>
+                    <tr><th scope="row"><code>admin.php</code></th><td>Amministratore</td><td>Elenchi di utenti, annunci e recensioni con le azioni di moderazione</td></tr>
                     <tr><th scope="row"><code>404.php</code></th><td>Tutti</td><td>Pagina non trovata, con codice HTTP 404 e collegamenti utili</td></tr>
                 </tbody>
             </table>
             <p>Le pagine <code>prenotazione.php</code> ed <code>esci.php</code> ricevono solo richieste POST e poi rimandano a un'altra pagina, quindi non hanno contenuto proprio.</p>
 
+            <h3>Albero delle pagine</h3>
+            <ul>
+                <li><span lang="en">Home</span>
+                    <ul>
+                        <li>Annunci
+                            <ul>
+                                <li>Annunci per città e per specie</li>
+                                <li>Singolo annuncio
+                                    <ul><li>Scheda dell'animale</li><li>Profilo dell'host</li></ul>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>Come funziona</li>
+                        <li>Accedi, Registrati</li>
+                        <li>Area personale (serve l'accesso)
+                            <ul><li>Nuovo annuncio e modifica</li><li>Nuovo animale e modifica</li><li>Profilo</li><li>Recensione</li><li>Conferma di eliminazione</li></ul>
+                        </li>
+                        <li>Amministrazione (solo amministratore)</li>
+                        <li>Accessibilità, Crediti delle immagini (piè di pagina)</li>
+                    </ul>
+                </li>
+            </ul>
+            <p>Partendo dalla <span lang="en">homepage</span> ogni pagina pubblica si raggiunge in al massimo quattro clic, verificato con una scansione automatica dei link.</p>
+
+            <h3>Area riservata</h3>
+            <p>Le pagine riservate controllano l'accesso sul server prima di mostrare qualunque dato. Chi non ha fatto l'accesso riceve il codice 401 e il modulo per entrare; chi prova ad aprire o modificare dati di un altro utente riceve il codice 403; un contenuto che non esiste risponde 404. Nascondere un link non è mai l'unica protezione: ogni invio ripete gli stessi controlli.</p>
+
             <h3>Organizzazione dei contenuti e navigazione</h3>
             <ul>
-                <li><strong>Schemi organizzativi.</strong> Le inserzioni seguono uno schema esatto per luogo (città) e per tempo (periodo), più uno schema per argomento (specie degli animali, tipo di alloggio). L'ordine predefinito è cronologico per data di inizio: chi cerca vuole prima i soggiorni più vicini.</li>
-                <li><strong>Menu principale.</strong> Al massimo sei voci, uguali in tutte le pagine: <span lang="en">Home</span>, Inserzioni, Come funziona, poi Accedi e Registrati oppure Area personale ed Esci (e Amministrazione per l'amministratore). La voce della pagina corrente non è un link ed è evidenziata. Il pulsante del tema chiaro e scuro chiude il menu.</li>
+                <li><strong>Schemi organizzativi.</strong> Gli annunci seguono uno schema esatto per luogo (città) e per tempo (periodo), più uno schema per argomento (specie degli animali, tipo di alloggio). L'ordine predefinito è cronologico per data di inizio: chi cerca vuole prima i soggiorni più vicini.</li>
+                <li><strong>Menu principale.</strong> Al massimo sei voci, uguali in tutte le pagine: <span lang="en">Home</span>, Annunci, Come funziona, poi Accedi e Registrati oppure Area personale ed Esci (e Amministrazione per l'amministratore). La voce della pagina corrente non è un link ed è evidenziata. Il pulsante del tema chiaro e scuro chiude il menu.</li>
                 <li><strong>Percorso di navigazione</strong> (<span lang="en">breadcrumb</span>) in ogni pagina tranne la <span lang="en">homepage</span>, per sapere sempre dove ci si trova.</li>
-                <li><strong>Collegamenti tra i contenuti</strong>: dall'inserzione all'host e ai suoi animali, dall'animale alle inserzioni in cui compare, dal profilo alle sue inserzioni. Chi arriva da un motore di ricerca su una pagina interna trova subito dove andare.</li>
+                <li><strong>Collegamenti tra i contenuti</strong>: dall'annuncio all'host e ai suoi animali, dall'animale agli annunci in cui compare, dal profilo ai suoi annunci. Chi arriva da un motore di ricerca su una pagina interna trova subito dove andare.</li>
                 <li><strong>Convenzioni.</strong> Logo in alto a sinistra che riporta alla <span lang="en">homepage</span>, menu in alto, link sottolineati, piè di pagina con i collegamenti di servizio: sono le convenzioni esterne che gli utenti già conoscono. Internamente, ogni azione distruttiva passa dalla stessa pagina di conferma e ogni salvataggio termina con un messaggio di esito.</li>
             </ul>
 
             <h3>Flussi e regole</h3>
             <ol>
-                <li><strong>Inserzione.</strong> L'host indica titolo, città, tipo di alloggio, descrizione, servizi, periodo (che inizia da oggi in poi e dura al massimo un anno), almeno una foto con il suo testo alternativo e, se vuole, gli animali scelti tra i propri.</li>
-                <li><strong>Richiesta.</strong> Il <span lang="en">pet sitter</span> chiede l'intero periodo con un messaggio. Non si può chiedere la propria inserzione, né chiederne una due volte, né una già assegnata o già iniziata.</li>
-                <li><strong>Conferma.</strong> Quando l'host conferma una richiesta, le altre in attesa vengono rifiutate nella stessa operazione. Il <span lang="en">pet sitter</span> può annullare prima dell'inizio. Un'inserzione con una prenotazione confermata non cambia più date e l'host non la può eliminare, per non cancellare le recensioni dell'altra persona.</li>
+                <li><strong>Annuncio.</strong> L'host indica titolo, città, tipo di alloggio, descrizione, servizi, periodo (che inizia da oggi in poi e dura al massimo un anno), almeno una foto con il suo testo alternativo e, se vuole, gli animali scelti tra i propri.</li>
+                <li><strong>Richiesta.</strong> Il <span lang="en">pet sitter</span> chiede l'intero periodo con un messaggio. Non si può chiedere il proprio annuncio, né chiederne uno due volte, né uno già assegnato o già iniziato.</li>
+                <li><strong>Conferma.</strong> Quando l'host conferma una richiesta, le altre in attesa vengono rifiutate nella stessa operazione. Il <span lang="en">pet sitter</span> può annullare prima dell'inizio. Un annuncio con una prenotazione confermata non cambia più date e l'host non lo può eliminare, per non cancellare le recensioni dell'altra persona.</li>
                 <li><strong>Recensione.</strong> Finito il soggiorno, host e <span lang="en">pet sitter</span> scrivono ciascuno una recensione (voto da 1 a 5 e testo), che possono poi modificare o eliminare.</li>
             </ol>
-            <p>Lo stato di un'inserzione (disponibile, assegnata, conclusa) non è salvato ma calcolato da date e prenotazioni: così non può mai essere in contraddizione con i dati.</p>
+            <p>Lo stato di un annuncio (disponibile, assegnato, concluso) non è salvato ma calcolato da date e prenotazioni: così non può mai essere in contraddizione con i dati.</p>
 
             <h3>Base di dati</h3>
             <p>Il database (MariaDB, motore InnoDB, codifica <code>utf8mb4</code>) ha 11 tabelle in terza forma normale.</p>
@@ -263,10 +322,10 @@
                 <li><code>foto_annuncio</code>(<u>id</u>, annuncio_id, file, alt, ordine): il testo alternativo è obbligatorio e lo scrive chi carica la foto.</li>
                 <li><code>animale</code>(<u>id</u>, proprietario_id, specie_id, nome, razza, eta, note, foto, foto_alt).</li>
                 <li><code>annuncio_servizio</code>, <code>annuncio_animale</code>: relazioni molti a molti.</li>
-                <li><code>prenotazione</code>(<u>id</u>, annuncio_id, ospite_id, messaggio, stato, creata_il); una sola richiesta per persona e inserzione.</li>
+                <li><code>prenotazione</code>(<u>id</u>, annuncio_id, ospite_id, messaggio, stato, creata_il); una sola richiesta per persona e annuncio.</li>
                 <li><code>recensione</code>(<u>id</u>, prenotazione_id, autore_ruolo, voto, testo, creata_il, modificata_il); una per ruolo e prenotazione, voto tra 1 e 5.</li>
             </ul>
-            <p>Due scelte servono a evitare ridondanza. Gli animali appartengono al proprietario e si collegano alle inserzioni con <code>annuncio_animale</code>, quindi non si ricopiano a ogni inserzione. Autore e destinatario di una recensione si ricavano da prenotazione, inserzione e <code>autore_ruolo</code>: salvarli sarebbe stata una dipendenza transitiva. Le chiavi esterne usano <code>ON DELETE CASCADE</code> dove un dato non ha senso da solo, per esempio le foto di un'inserzione eliminata.</p>
+            <p>Due scelte servono a evitare ridondanza. Gli animali appartengono al proprietario e si collegano agli annunci con <code>annuncio_animale</code>, quindi non si ricopiano a ogni annuncio. Autore e destinatario di una recensione si ricavano da prenotazione, annuncio e <code>autore_ruolo</code>: salvarli sarebbe stata una dipendenza transitiva. Le chiavi esterne usano <code>ON DELETE CASCADE</code> dove un dato non ha senso da solo, per esempio le foto di un annuncio eliminato.</p>
         </section>
 
         <!-- ===================== 3. REALIZZAZIONE ===================== -->
@@ -282,7 +341,7 @@
                 </thead>
                 <tbody>
                     <tr><th scope="row">Dati</th><td><code>src/php/</code>: <code>utenti.php</code>, <code>annunci.php</code>, <code>animali.php</code>, <code>prenotazioni.php</code>, <code>recensioni.php</code></td><td>Query con <span lang="en">prepared statement</span> e regole del dominio. Non stampano nulla.</td></tr>
-                    <tr><th scope="row">Presentazione</th><td><code>src/html/</code> e <code>src/php/template.php</code>, <code>viste.php</code></td><td>HTML puro con segnaposto <code>{{chiave}}</code>, riempiti da PHP con l'<span lang="en">escape</span> già applicato. Circa 70 piccoli componenti (schede, righe di tabella, voci di menu).</td></tr>
+                    <tr><th scope="row">Presentazione</th><td><code>src/html/</code> e <code>src/php/template.php</code>, <code>viste.php</code></td><td>HTML puro con segnaposto <code>{{chiave}}</code>, riempiti da PHP con l'<span lang="en">escape</span> già applicato. 96 piccoli componenti (schede, righe di tabella, voci di menu).</td></tr>
                     <tr><th scope="row">Controllo</th><td>Una pagina PHP per indirizzo, in <code>src/</code></td><td>Legge e valida i dati ricevuti, controlla accesso e permessi, chiama il livello dei dati e sceglie cosa mostrare o dove rimandare.</td></tr>
                 </tbody>
             </table>
@@ -291,7 +350,7 @@
             <h3>HTML</h3>
             <ul>
                 <li>HTML5 con sintassi XML: elementi vuoti chiusi, attributi sempre con valore, <code>&amp;amp;</code> negli indirizzi.</li>
-                <li>Struttura semantica: <code>header</code>, <code>nav</code>, <code>main</code>, <code>footer</code>; un solo <code>h1</code> per pagina e titoli in ordine; inserzioni come <code>article</code> dentro un elenco; dati delle inserzioni in liste di definizioni (<code>dl</code>); date in <code>time</code> con l'attributo <code>datetime</code>.</li>
+                <li>Struttura semantica: <code>header</code>, <code>nav</code>, <code>main</code>, <code>footer</code>; un solo <code>h1</code> per pagina e titoli in ordine; annunci come <code>article</code> dentro un elenco; dati degli annunci in liste di definizioni (<code>dl</code>); date in <code>time</code> con l'attributo <code>datetime</code>.</li>
                 <li>Tabelle solo per dati tabellari (area personale e amministrazione), con didascalia, intestazioni e descrizione.</li>
             </ul>
 
@@ -316,16 +375,17 @@
 
             <h3>PHP, validazione e sicurezza</h3>
             <ul>
-                <li><strong>Operazioni sui dati</strong>: inserzioni con foto, schede degli animali, profilo, prenotazioni e recensioni si creano, modificano ed eliminano; l'amministratore elimina contenuti di chiunque. Ci sono molti campi di testo libero: descrizione dell'inserzione, note sull'animale, presentazione, messaggio di richiesta, testo della recensione.</li>
+                <li><strong>Operazioni sui dati</strong>: annunci con foto, schede degli animali, profilo, prenotazioni e recensioni si creano, modificano ed eliminano; l'amministratore elimina contenuti di chiunque. Ci sono molti campi di testo libero: descrizione dell'annuncio, note sull'animale, presentazione, messaggio di richiesta, testo della recensione.</li>
                 <li><strong>Validazione doppia</strong>: le stesse regole (lunghezze, espressioni regolari, date) sono scritte in <code>validazione.php</code> e in <code>script.js</code>. Il server non si fida mai del browser: se i dati sono sbagliati la pagina torna con i valori già inseriti e gli errori accanto ai campi.</li>
                 <li><strong>Sicurezza</strong>: <span lang="en">prepared statement</span> in ogni query; <span lang="en">escape</span> di ogni valore stampato; <span lang="en">password</span> salvate solo come <span lang="en">hash</span>; nuovo identificativo di sessione a ogni accesso; un <span lang="en">token</span> contro le richieste contraffatte (CSRF) in ogni modulo che modifica dati; permessi controllati sul server (si modifica solo ciò che è proprio).</li>
-                <li><strong>Foto</strong>: solo JPEG, PNG e WebP, controllati leggendo il contenuto del file e non l'estensione, al massimo 2 MB, salvati con un nome casuale.</li>
+                <li><strong>Foto</strong>: solo JPEG, PNG e WebP, controllati leggendo il contenuto del file e non l'estensione, al massimo 2 MB. Il nome originale non viene mai usato: il file prende un prefisso e 16 cifre esadecimali casuali. Così due foto con lo stesso nome non si sovrascrivono, un nome costruito apposta non può uscire dalla cartella e nessuno può indovinare l'indirizzo delle foto altrui. A dire che cosa mostra la foto, a persone e motori di ricerca, è il testo alternativo obbligatorio.</li>
+                <li><strong>Miniature</strong>: a ogni caricamento PHP crea anche una copia della foto larga 640 px, con lo stesso nome preceduto da <code>mini-</code>, e la raddrizza se il telefono l'ha salvata ruotata. Le schede degli elenchi usano la copia, la pagina dell'annuncio la foto grande. Servono le estensioni <code>gd</code> ed <code>exif</code> di PHP: se mancano, le schede mostrano la foto originale e il sito funziona lo stesso.</li>
                 <li>Dopo ogni salvataggio la pagina rimanda a un'altra pagina (schema <span lang="en">Post/Redirect/Get</span>), così ricaricando non si invia due volte lo stesso modulo.</li>
                 <li>File <code>.htaccess</code> nelle cartelle <code>php/</code> e <code>html/</code> impediscono di aprire dal browser codice e <span lang="en">template</span>.</li>
             </ul>
 
             <h3>Immagini e contenuti</h3>
-            <p>I testi sono scritti dal gruppo. Le 18 foto dei dati di prova vengono da <span lang="en">Wikimedia Commons</span>, in pubblico dominio o con licenza CC BY o CC BY-SA, ritagliate e ridimensionate; la pagina Crediti delle immagini riporta autore, titolo originale e licenza di ciascuna. I caratteri Nunito e Fredoka hanno licenza <span lang="en">SIL Open Font License</span> e sono ospitati sul nostro server. Il logo e le icone decorative sono stati disegnati dal gruppo. Il logo è un SVG scritto nella pagina: resta nitido a ogni ingrandimento e prende i colori dal CSS, quindi mantiene il contrasto nel tema chiaro e in quello scuro con un solo disegno; il suo testo alternativo è nell'elemento <code>title</code>.</p>
+            <p>I testi sono scritti dal gruppo. Le 18 foto dei dati di prova vengono da <span lang="en">Wikimedia Commons</span>, in pubblico dominio o con licenza CC BY o CC BY-SA, ritagliate e ridimensionate; la pagina Crediti delle immagini riporta autore, titolo originale e licenza di ciascuna. I caratteri Nunito e Fredoka hanno licenza <span lang="en">SIL Open Font License</span> e sono ospitati sul nostro server. Il logo e le icone decorative sono stati disegnati dal gruppo <mark class="da-fare">[confermare chi ha disegnato il logo e con quale licenza]</mark>. La foto del cane e del gatto nella <span lang="en">homepage</span>: <mark class="da-fare">[fonte e licenza, da aggiungere anche alla pagina Crediti]</mark>. Il logo è un SVG scritto nella pagina: resta nitido a ogni ingrandimento e prende i colori dal CSS, quindi mantiene il contrasto nel tema chiaro e in quello scuro con un solo disegno; il suo testo alternativo è nell'elemento <code>title</code>.</p>
         </section>
 
         <!-- ===================== 4. ACCESSIBILITÀ ===================== -->
@@ -347,7 +407,7 @@
             <ul>
                 <li>Tutto si usa da tastiera. Il primo elemento raggiungibile è il link "Salta al contenuto", che compare quando riceve il <span lang="en">focus</span>.</li>
                 <li>Indicatore del <span lang="en">focus</span> evidente (contorno di 3 px), visibile anche con il contrasto elevato di Windows; nessun <code>tabindex</code> positivo.</li>
-                <li>Titolo della pagina unico e descrittivo; link che dicono dove portano (il titolo dell'inserzione, mai "clicca qui"); pulsanti uguali con nomi accessibili diversi (per esempio "Elimina l'inserzione Bilocale luminoso").</li>
+                <li>Titolo della pagina unico e descrittivo; link che dicono dove portano (il titolo dell'annuncio, mai "clicca qui"); pulsanti uguali con nomi accessibili diversi (per esempio "Elimina l'annuncio Bilocale luminoso").</li>
                 <li>Bersagli di tocco ampi; animazioni solo se l'utente non ha chiesto di ridurre il movimento.</li>
             </ul>
             <h3>Comprensibile</h3>
@@ -366,21 +426,51 @@
 
         <!-- ===================== 5. SEO ===================== -->
         <section aria-labelledby="seo">
-            <h2 id="seo">5. Azioni per il posizionamento nei motori di ricerca</h2>
+            <h2 id="seo" class="nuova-pagina">5. Azioni per il posizionamento nei motori di ricerca</h2>
+            <p>Abbiamo seguito le tre fasi viste a lezione: ottimizzazione tecnica, creazione dei contenuti, promozione. Le prime due dipendono da noi e sono state fatte e controllate; della terza descriviamo che cosa il sito prepara e che cosa resta fuori da un progetto didattico.</p>
+
+            <h3>Fattori interni</h3>
+            <table>
+                <caption class="nascosto">Fattori interni, che cosa abbiamo fatto e come lo abbiamo controllato</caption>
+                <thead>
+                    <tr><th scope="col">Fattore</th><th scope="col">Che cosa abbiamo fatto</th><th scope="col">Controllo</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">Parole chiave nel <code>title</code></th><td>Titoli generati dai dati, parola chiave all'inizio e nome del sito alla fine, solo se il totale resta entro 55 caratteri. Esempi: "<span lang="en">House sitting</span> e <span lang="en">pet sitter</span> a Bologna - <span lang="en">Home Pals</span>"; "Bilocale luminoso con gatta in centro a Padova".</td><td>61 indirizzi: tutti entro 55, nessun doppione tra le pagine indicizzabili</td></tr>
+                    <tr><th scope="row"><code>Meta description</code></th><td>Una per pagina, entro 145 caratteri, con un invito finale: "Scegli le date e candidati!". Gli estratti non tagliano mai le parole.</td><td>61 indirizzi: tutte entro 145, nessun doppione</td></tr>
+                    <tr><th scope="row">Intestazioni</th><td>Un solo <code>h1</code> per pagina con la ricerca principale; <code>h2</code> e <code>h3</code> in ordine. L'<code>h1</code> della <span lang="en">homepage</span> unisce i termini cercati e il messaggio del sito: "<span lang="en">House sitting</span> e <span lang="en">pet sitter</span>: tu parti, a casa resta un <span lang="en">Pal</span>."</td><td>54 pagine salvate</td></tr>
+                    <tr><th scope="row">Attributo <code>alt</code></th><td>Ogni foto ha un testo che descrive ciò che si vede. È scritto per le persone: non contiene elenchi di parole chiave.</td><td>Nessuno mancante</td></tr>
+                    <tr><th scope="row">Velocità</th><td>Un solo CSS e un solo JavaScript, foto con dimensioni dichiarate, miniature di 640 px negli elenchi, caricamento differito per tutte le schede tranne la prima, caratteri sul nostro server.</td><td>Lighthouse, sezione 6</td></tr>
+                    <tr><th scope="row">Qualità del codice</th><td>HTML valido, struttura e contenuto separati, <code>abbr</code>, <code>time</code>, <code>dl</code> usati per il loro significato, nessuna tabella per impaginare.</td><td>0 errori del validatore W3C</td></tr>
+                    <tr><th scope="row">Link errati</th><td>Le pagine cancellate rispondono con un vero codice 404, che contiene link utili.</td><td>0 link interni rotti</td></tr>
+                    <tr><th scope="row">Alberatura</th><td>Menu come elenco di link in HTML, percorso di navigazione, e nella <span lang="en">homepage</span> una sezione con link agli annunci per città e per animale: sono generati dal database, quindi compaiono solo città e specie con annunci disponibili.</td><td>Ogni pagina entro 4 clic</td></tr>
+                    <tr><th scope="row">Contenuti duplicati</th><td>I filtri creano molti indirizzi per gli stessi annunci: <code>rel="canonical"</code> indica la pagina della città o, senza città, quella della specie. L'indirizzo è completo se in <code>config.php</code> è scritto quello del sito. Ricerche senza risultati e città inesistenti hanno <code>noindex</code>.</td><td>Provati 13 casi limite</td></tr>
+                    <tr><th scope="row">Testo dei link</th><td>Dice sempre dove porta: "<span lang="en">House sitting</span> a Bologna", "Annunci per <span lang="en">cat sitter</span>", il titolo dell'annuncio. Mai "clicca qui".</td><td>Lettura dei link</td></tr>
+                    <tr><th scope="row">Social signal</th><td>Non misurabile prima della pubblicazione. Non abbiamo aggiunto pulsanti di condivisione: caricano codice esterno e tracciano gli utenti.</td><td>-</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Contenuti</h3>
             <ul>
-                <li><strong>Titoli delle pagine unici e generati dai dati</strong>, con le parole importanti all'inizio e il nome del sito alla fine. Esempio: "Bilocale luminoso con gatta in centro a Padova | <span lang="en">Home Pals</span>". Restano sotto i 55 caratteri più il nome del sito, così non vengono tagliati nei risultati.</li>
-                <li><strong>Descrizione</strong> (<code>meta description</code>) diversa per ogni pagina, sotto i 145 caratteri: per inserzioni e animali è un estratto del loro testo.</li>
-                <li><strong>Parole chiave</strong> specifiche per ogni pagina, con "<span lang="en">Home Pals</span>" sempre per prima; nelle inserzioni compaiono città, tipo di alloggio e specie, cioè le parole delle ricerche locali della sezione 1.</li>
-                <li><strong>Titoli e struttura</strong>: un <code>h1</code> per pagina che contiene le parole chiave principali, sezioni in <code>h2</code>, HTML semantico e valido.</li>
-                <li><strong>Pagine non da indicizzare</strong>: accesso, registrazione, area personale, moduli e amministrazione hanno <code>noindex, nofollow</code>, per non disperdere il posizionamento su pagine senza contenuto utile.</li>
-                <li><strong>Indirizzi leggibili e ricerca in GET</strong>: una ricerca per città ha un indirizzo proprio, che si può salvare e indicizzare. La pagina inesistente risponde con il vero codice 404.</li>
-                <li><strong>Collegamenti interni</strong> tra inserzioni, animali e profili, e percorso di navigazione in ogni pagina.</li>
-                <li><strong>Contenuto informativo</strong>: la pagina Come funziona risponde con domande e risposte alle ricerche informative ("chi accudisce il gatto in vacanza").</li>
-                <li><strong>Velocità e telefono</strong>: un solo file CSS e un solo file JavaScript, foto ridimensionate (circa 960 × 720 px) con dimensioni dichiarate e caricamento differito, sito pensato prima per il telefono.</li>
-                <li><strong>Testi alternativi descrittivi</strong>, utili anche alla ricerca per immagini.</li>
+                <li><strong>Pagine per città e per specie.</strong> Ogni filtro ha titolo, <code>h1</code> e descrizione propri, con le parole che le persone usano: "<span lang="en">cat sitter</span>" per i gatti, "<span lang="en">dog sitter</span>" per i cani, "<span lang="en">pet sitter</span> di conigli" per le altre specie.</li>
+                <li><strong>Domande frequenti.</strong> La pagina Come funziona risponde alle domande che Google mostra tra i risultati, con risposte brevi e leggibili da sole.</li>
+                <li><strong>Parole chiave</strong> (<code>meta keywords</code>) diverse per ogni pagina, con "<span lang="en">Home Pals</span>" per prima. I motori principali oggi non le usano per ordinare i risultati: le abbiamo inserite come buona pratica del corso, senza affidarci a loro.</li>
+                <li><strong>Pagine senza interesse per chi cerca</strong> (accesso, registrazione, area personale, moduli, amministrazione): <code>noindex, nofollow</code>.</li>
             </ul>
-            <p><strong>Cosa non abbiamo fatto, e perché.</strong> Mappa del sito XML e metadati Open Graph richiedono indirizzi assoluti, mentre le specifiche chiedono link relativi per poter installare il sito in qualunque cartella. Abbiamo quindi preferito non inserirli. L'indirizzo canonico può essere relativo: lo usiamo nell'elenco delle inserzioni, dove i filtri creano più indirizzi per gli stessi contenuti.</p>
-            <p><mark class="da-fare">[Facoltativo: dopo la pubblicazione, riportare come il sito appare cercando "Home Pals" e qualche ricerca locale.]</mark></p>
+
+            <h3>Fattori esterni</h3>
+            <p><strong><span lang="en">Inbound link</span> e <span lang="en">link popularity</span></strong> dipendono da altri siti. Il sito li favorisce con indirizzi leggibili e stabili, che si possono citare e salvare anche dopo una ricerca. Come <strong><span lang="en">link baiting</span></strong> onesto, la pagina Come funziona spiega un servizio ancora poco conosciuto in Italia. Con il sito in uso reale cercheremmo link da associazioni per gli animali, ambulatori veterinari e gruppi di <span lang="en">house sitting</span> italiani.</p>
+
+            <h3>Rischi evitati</h3>
+            <p>Un motore di ricerca può penalizzare o escludere chi prova a ingannarlo. Non ripetiamo le parole chiave in modo innaturale, non creiamo pagine per città senza annunci, non compriamo link e mostriamo ai motori la stessa pagina che vedono le persone. Il testo spostato fuori dallo schermo è solo quello utile agli <span lang="en">screen reader</span>, come "Salta al contenuto" e le descrizioni delle tabelle: è breve e non contiene parole chiave aggiunte.</p>
+
+            <h3>Limiti</h3>
+            <ul>
+                <li>Le specifiche chiedono link relativi, perché il sito funzioni in qualunque cartella, ma i motori di ricerca preferiscono un indirizzo canonico completo. Per rispettare entrambi, tutti i link restano relativi e solo il canonico usa l'indirizzo del sito, scritto nella voce <code>url_sito</code> di <code>config.php</code>. Se la voce è vuota il canonico è relativo: il sito funziona, ma nell'elenco degli annunci Lighthouse dà 92 invece di 100 alla SEO. L'indirizzo non si ricava dalla richiesta, perché l'intestazione <code>Host</code> può essere falsificata.</li>
+                <li>Mancano la mappa XML e i metadati <span lang="en">Open Graph</span>, che richiedono indirizzi assoluti: i motori trovano comunque ogni pagina seguendo i link interni.</li>
+                <li>L'elenco degli annunci resta la pagina più lenta, perché mostra più foto (sezione 6).</li>
+                <li>Non riportiamo posizioni su Google, perché il sito non è ancora pubblico. <mark class="da-fare">[Facoltativo: dopo la pubblicazione, come appare cercando "Home Pals" e qualche ricerca locale]</mark></li>
+            </ul>
         </section>
 
         <!-- ===================== 6. TEST ===================== -->
@@ -393,16 +483,55 @@
                     <tr><th scope="col">Test</th><th scope="col">Strumento e modalità</th><th scope="col">Esito</th></tr>
                 </thead>
                 <tbody>
-                    <tr><th scope="row">Validità dell'HTML</th><td>W3C Nu Validator 26.11.9 su 51 pagine salvate in tutti gli stati: visitatore, utente, amministratore, moduli con errori, messaggi di conferma, pagine 403 e 404</td><td>0 errori, 0 avvisi</td></tr>
+                    <tr><th scope="row">Validità dell'HTML</th><td>W3C Nu Validator 26.12.17 su 54 pagine salvate in tutti gli stati: visitatore, utente, amministratore, moduli con errori, messaggi di conferma, pagine 403 e 404</td><td>0 errori, 0 avvisi</td></tr>
                     <tr><th scope="row">Validità del CSS</th><td>W3C Nu Validator in modalità CSS su <code>style.css</code> e <code>print.css</code></td><td>0 errori</td></tr>
-                    <tr><th scope="row">Sintassi XML e struttura</th><td>Script <code>doc/strumenti/controlla-xml.php</code> sulle 51 pagine</td><td>Tutte ben formate, un solo <code>h1</code>, nessun id duplicato</td></tr>
-                    <tr><th scope="row">Testi alternativi</th><td>Controllo automatico delle 96 immagini delle 51 pagine e lettura dei testi</td><td>Nessuno mancante, vuoto o ripetuto nella stessa pagina</td></tr>
+                    <tr><th scope="row">Sintassi XML e struttura</th><td>Script <code>doc/strumenti/controlla-xml.php</code> sulle 54 pagine</td><td>Tutte ben formate, un solo <code>h1</code>, nessun id duplicato</td></tr>
+                    <tr><th scope="row">Testi alternativi</th><td>Controllo automatico delle immagini delle 54 pagine e lettura dei testi</td><td>Nessuno mancante, vuoto o ripetuto nella stessa pagina</td></tr>
                     <tr><th scope="row">Contrasto</th><td>Script <code>doc/strumenti/contrasti.js</code> su 34 coppie, nei due temi</td><td>Tutte sopra soglia</td></tr>
                     <tr><th scope="row">Riflusso e spaziatura del testo</th><td>18 pagine a 320, 768 e 1280 px, con e senza le spaziature del criterio 1.4.12</td><td>Nessuno scorrimento orizzontale</td></tr>
                     <tr><th scope="row">Senza CSS, senza JavaScript, in scala di grigi</th><td>Nel browser</td><td>Contenuto in ordine logico; moduli validati dal server; informazioni comprensibili senza colore</td></tr>
+                    <tr><th scope="row">Accessibilità automatica</th><td>axe-core su 21 pagine (15 da visitatore, 6 da utente), nei due temi, a 320 e 1280 px: 84 prove</td><td>0 problemi</td></tr>
+                    <tr><th scope="row">Ingrandimento al 200%</th><td>15 pagine con la larghezza utile dimezzata (640 px), in Chrome 159</td><td>Nessuno scorrimento orizzontale</td></tr>
+                    <tr><th scope="row">Percorso con Tab</th><td>Le stesse 15 pagine, in automatico</td><td>Tutti gli elementi attivi si raggiungono in ordine, con indicatore visibile; nessun punto bloccato</td></tr>
+                    <tr><th scope="row">Permessi</th><td>25 richieste da visitatore e da <code>user</code>: pagine riservate, dati altrui cambiando l'id, id inesistenti, moduli senza <span lang="en">token</span></td><td>Risposte 400, 401, 403, 404 e 405 corrette; nessun dato modificato</td></tr>
+                    <tr><th scope="row">Leggibilità</th><td>Indice Gulpease del testo di 7 pagine</td><td>Annuncio 86, profilo 85, elenco annunci 82, <span lang="en">homepage</span> 80, Come funziona 75, Crediti 62, Accessibilità 60</td></tr>
+                    <tr><th scope="row">SEO e link</th><td>Scansione automatica di 61 indirizzi interni</td><td>Titoli e descrizioni nei limiti, nessun link rotto</td></tr>
                     <tr><th scope="row">Validazione dei moduli</th><td>Stessi dati errati inviati con e senza JavaScript</td><td>Stessi messaggi</td></tr>
                 </tbody>
             </table>
+
+            <p class="nota">Ultima esecuzione: 21 dicembre 2026, in locale con i dati di prova. Secondo la scala dell'indice Gulpease, da 60 in su un testo è facile per chi ha la licenza media.</p>
+
+            <table>
+                <caption>Lighthouse su telefono simulato con connessione lenta</caption>
+                <thead>
+                    <tr><th scope="col">Pagina</th><th scope="col">Prestazioni</th><th scope="col">Accessibilità</th><th scope="col">Buone pratiche</th><th scope="col">SEO</th><th scope="col">Contenuto principale visibile</th><th scope="col">Peso</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row"><span lang="en">Homepage</span></th><td>100</td><td>100</td><td>100</td><td>100</td><td>1,3 s</td><td>475 KB</td></tr>
+                    <tr><th scope="row">Elenco annunci</th><td>94</td><td>100</td><td>100</td><td>100</td><td>3,0 s</td><td>632 KB</td></tr>
+                    <tr><th scope="row">Annuncio</th><td>98</td><td>100</td><td>100</td><td>100</td><td>2,3 s</td><td>387 KB</td></tr>
+                    <tr><th scope="row">Come funziona</th><td>100</td><td>100</td><td>100</td><td>100</td><td>1,2 s</td><td>164 KB</td></tr>
+                </tbody>
+            </table>
+            <p class="nota">Misure in locale, con <code>url_sito</code> compilato.</p>
+
+            <h3>Come abbiamo migliorato l'elenco degli annunci</h3>
+            <p>Era la pagina con i punteggi più bassi. Le cause erano quattro: foto più grandi del necessario, tre foto caricate insieme all'apertura, filtri che su telefono si chiudevano dopo aver spostato la pagina, indirizzo canonico relativo. Le abbiamo corrette e abbiamo misurato le due versioni in modo alternato, tre volte ciascuna.</p>
+            <table>
+                <caption>Elenco degli annunci prima e dopo gli interventi (valore mediano di tre misure)</caption>
+                <thead>
+                    <tr><th scope="col">Misura</th><th scope="col">Prima</th><th scope="col">Dopo</th><th scope="col">Intervento</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">Prestazioni</th><td>81</td><td>94</td><td>Tutti quelli sulle foto e sui filtri</td></tr>
+                    <tr><th scope="row">Foto principale visibile</th><td>5,0 s</td><td>3,0 s</td><td>Miniature; all'apertura si carica solo la prima foto</td></tr>
+                    <tr><th scope="row">Peso della pagina</th><td>1.332 KB</td><td>632 KB</td><td>Miniature di 640 px al posto delle foto di 960 px</td></tr>
+                    <tr><th scope="row">Spostamento della pagina, caso peggiore</th><td>0,181</td><td>0,018</td><td>Filtri già chiusi all'apertura (limite consigliato: 0,1)</td></tr>
+                    <tr><th scope="row">SEO</th><td>92</td><td>100</td><td>Indirizzo canonico completo</td></tr>
+                </tbody>
+            </table>
+            <p class="nota">Accessibilità e buone pratiche erano e restano a 100. Senza JavaScript i filtri sono sempre aperti.</p>
 
             <h3>Test da completare</h3>
             <table>
@@ -412,15 +541,15 @@
                 </thead>
                 <tbody>
                     <tr><th scope="row"><span lang="en">Screen reader</span></th><td>NVDA <mark class="da-fare">[versione, browser]</mark>; VoiceOver su iPhone o TalkBack <mark class="da-fare">[modello]</mark></td><td><mark class="da-fare">[esito]</mark></td></tr>
-                    <tr><th scope="row">Solo tastiera, percorso completo</th><td>Tab, Maiusc+Tab, Invio, Spazio, Esc</td><td><mark class="da-fare">[esito]</mark></td></tr>
+                    <tr><th scope="row">Solo tastiera, a mano</th><td>Prenotare e recensire usando solo Tab, Maiusc+Tab, Invio, Spazio, Esc</td><td><mark class="da-fare">[esito]</mark></td></tr>
                     <tr><th scope="row">Browser</th><td>Firefox, Chrome, Edge <mark class="da-fare">[versioni]</mark>; Safari su iPhone o Mac</td><td><mark class="da-fare">[differenze trovate]</mark></td></tr>
                     <tr><th scope="row">Dispositivi</th><td><mark class="da-fare">[modelli di telefono e tablet]</mark></td><td><mark class="da-fare">[esito]</mark></td></tr>
-                    <tr><th scope="row">Ingrandimento al 200%</th><td>Zoom del browser</td><td><mark class="da-fare">[esito]</mark></td></tr>
                     <tr><th scope="row">Daltonismo</th><td>Color Oracle</td><td><mark class="da-fare">[esito]</mark></td></tr>
                     <tr><th scope="row">Contrasto elevato</th><td>Temi a contrasto elevato di Windows</td><td><mark class="da-fare">[esito]</mark></td></tr>
-                    <tr><th scope="row">Strumenti automatici</th><td>WAVE e Lighthouse (categorie Accessibilità e SEO)</td><td><mark class="da-fare">[punteggi ed eventuali segnalazioni]</mark></td></tr>
-                    <tr><th scope="row">Funzioni e permessi</th><td>Ogni operazione di creazione, modifica ed eliminazione; tentativi di modificare dati altrui cambiando l'id nell'indirizzo; id inesistenti</td><td><mark class="da-fare">[esito]</mark></td></tr>
-                    <tr><th scope="row">Server tecweb</th><td>Caricamento di una foto, pagine 403 e 404, accesso da più computer</td><td><mark class="da-fare">[esito]</mark></td></tr>
+                    <tr><th scope="row">WAVE</th><td><mark class="da-fare">[pagine provate]</mark></td><td><mark class="da-fare">[errori e avvisi]</mark></td></tr>
+                    <tr><th scope="row">Costo per l'utente</th><td><span lang="en">whatdoesmysitecost.com</span>, dopo la pubblicazione</td><td><mark class="da-fare">[costo della homepage in Italia]</mark></td></tr>
+                    <tr><th scope="row">Funzioni</th><td>Ogni operazione di creazione, modifica ed eliminazione, anche con dati validi, sul server</td><td><mark class="da-fare">[esito]</mark></td></tr>
+                    <tr><th scope="row">Server tecweb</th><td>Caricamento di una foto e creazione della miniatura, pagine 403 e 404, <code>php/config.php</code> non raggiungibile dal browser, accesso da più computer</td><td><mark class="da-fare">[esito]</mark></td></tr>
                 </tbody>
             </table>
 
@@ -429,8 +558,12 @@
                 <li>Link visitati e non visitati troppo simili (1,84:1): colori cambiati per superare 3:1 e sottolineatura estesa a tutti i link del contenuto.</li>
                 <li>Con la spaziatura del testo aumentata, a 320 px tre pagine scorrevano in orizzontale: indirizzi e etichette lunghe ora vanno a capo.</li>
                 <li>Tabelle senza descrizione: aggiunto un paragrafo collegato con <code>aria-describedby</code>.</li>
-                <li>Due inserzioni con la stessa foto e lo stesso testo alternativo: ora ogni foto è diversa.</li>
+                <li>Due annunci con la stessa foto e lo stesso testo alternativo: ora ogni foto è diversa.</li>
                 <li>Pulsanti di invio realizzati con <code>button</code>: sostituiti con <code>input type="submit"</code>, come indicato a lezione.</li>
+                <li>Durante il caricamento il menu si chiudeva dopo aver spostato la pagina: in Come funziona lo spostamento misurato era 0,288 (il limite consigliato è 0,1). Ora il menu parte già chiuso e il valore è 0,003.</li>
+                <li>Lo stesso difetto riguardava i filtri dell'elenco degli annunci: ora anche loro partono chiusi su telefono.</li>
+                <li>Due testi alternativi dei dati di prova superavano i 150 caratteri della colonna: XAMPP li tagliava a metà frase, un database in modalità rigorosa avrebbe bloccato l'importazione. Li abbiamo accorciati.</li>
+                <li>Le descrizioni ricavate dai testi potevano finire a metà parola: ora si fermano all'ultima parola intera.</li>
                 <li><mark class="da-fare">[aggiungere i problemi emersi dai test da completare]</mark></li>
             </ul>
         </section>
@@ -445,7 +578,7 @@
                     <tr><th scope="col">Componente</th><th scope="col">Attività principali</th></tr>
                 </thead>
                 <tbody>
-                    <tr><th scope="row">Francy</th><td><mark class="da-fare">[es. inserzioni e ricerca: pagine, moduli, foto, database]</mark></td></tr>
+                    <tr><th scope="row">Francy</th><td><mark class="da-fare">[es. annunci e ricerca: pagine, moduli, foto, database]</mark></td></tr>
                     <tr><th scope="row">Diana</th><td><mark class="da-fare">[es. account e profilo: registrazione, accesso, sessione, sicurezza]</mark></td></tr>
                     <tr><th scope="row">Giorgia</th><td><mark class="da-fare">[es. prenotazioni e recensioni, area personale, palette e CSS]</mark></td></tr>
                     <tr><th scope="row">Luca</th><td><mark class="da-fare">[es. amministrazione, accessibilità, test, relazione]</mark></td></tr>
@@ -460,9 +593,9 @@
             <ol>
                 <li>copiare il <strong>contenuto</strong> di <code>src/</code> in <code>public_html/</code>, compresi i tre file nascosti <code>.htaccess</code>;</li>
                 <li>importare <code>db/struttura.sql</code> e poi <code>db/popolamento.sql</code> nel database già esistente (gli script non contengono <code>CREATE DATABASE</code>);</li>
-                <li>copiare <code>php/config.example.php</code> in <code>php/config.php</code> e scrivere i dati di accesso al database, con <code>debug</code> a <code>false</code>;</li>
+                <li>copiare <code>php/config.example.php</code> in <code>php/config.php</code> e scrivere i dati di accesso al database, con <code>debug</code> a <code>false</code> e l'indirizzo del sito in <code>url_sito</code>;</li>
                 <li>impostare i permessi: cartelle 755, file 644 (i file PHP non devono essere eseguibili), cartella <code>assets/upload</code> scrivibile dal server per le foto caricate;</li>
-                <li>serve PHP 8.1 o successivo.</li>
+                <li>serve PHP 8.1 o successivo; le estensioni <code>gd</code> ed <code>exif</code> sono facoltative e servono per creare le miniature delle foto caricate.</li>
             </ol>
             <p>La guida completa, anche per l'installazione in locale con XAMPP, è in <code>doc/guida_installazione.md</code>, inclusa nell'archivio di consegna.</p>
         </section>

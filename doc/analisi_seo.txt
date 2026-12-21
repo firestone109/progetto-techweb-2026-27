@@ -1,15 +1,182 @@
-Analisi SEO
-===========
+Analisi SEO di Home Pals
+========================
 
-Da completare durante l'analisi del progetto.
+Dati raccolti il 21 dicembre 2026. La sintesi e le azioni sono nella sezione 1 e nella
+sezione 5 della relazione (doc/relazione.html); qui ci sono i dati completi.
 
-- Individuare parole chiave e intento di ricerca.
-- Utilizzo corretto heading.
-- Definire title e meta description per ogni pagina.
-- Verificare struttura semantica dei titoli e link interni.
-- Offendere luca
-- Ottimizzare immagini (webp, dimensioni, compressione e testo alternativo).
-- Verificare accessibilità, prestazioni e comportamento mobile.
-- Massimizzare ranking.
-- Valutare article e blog pages per long tail kw.
-- Offendere luca di nuovo
+1. Fonti
+--------
+
+- Google Keyword Planner: Italia, dicembre 2025 - novembre 2026. 272 ricerche inviate,
+  263 restituite, 107 senza dati. Senza campagne attive i numeri sono fasce, non valori
+  esatti. Le variazioni percentuali dello strumento sono salti tra una fascia e l'altra:
+  non le usiamo come tendenze.
+- Google Trends: Italia, ultimi cinque anni.
+- Pagine dei risultati di Google per sei ricerche, localizzate in Veneto.
+- Frasi raccolte da persone, senza nominare il sito. [DA COMPLETARE: quante persone]
+
+2. Come le persone descrivono il problema
+-----------------------------------------
+
+- "Accuditore animali durante vacanze"
+- "Dove lasciare animali mentre viaggio"
+- "Chi nutre i miei animali mentre viaggio"
+- "Dove lascio il gatto mentre sono in vacanza"
+- "Prendersi cura del cane mentre viaggio"
+
+Nessuno ha usato "house sitting" o "pet sitter": i testi del sito affiancano ai termini
+inglesi parole comuni (casa da custodire, animali da accudire, alloggio gratis).
+
+3. Volumi: ricerche mensili medie in Italia
+-------------------------------------------
+
+10.000 - 100.000 (1)
+  dog sitter
+
+1.000 - 10.000 (15)
+  cane in vacanza, cat sitter, dog sitter milano, dog sitter vicino a me, holidog,
+  home sitting, house sitting, pawshake, pensione per cani, pensione per gatti,
+  pet sitter, scambio casa, trustedhousesitters, vacanze low cost, viaggiare gratis
+
+100 - 1.000 (57)
+  animali in vacanza, annaffiare piante in vacanza, annunci dog sitter, app dog sitter,
+  cat sitter a domicilio, cat sitter bologna, cat sitter firenze, cat sitter milano,
+  cat sitter padova, cat sitter roma, cat sitter torino, cat sitter verona,
+  cat sitter vicino a me, cerco dog sitter, custode villa con alloggio,
+  dog sitter a domicilio, dog sitter bologna, dog sitter firenze, dog sitter lecce,
+  dog sitter napoli, dog sitter padova, dog sitter prezzi, dog sitter roma,
+  dog sitter torino, dog sitter verona, dog sitter vicenza, gatto in vacanza, homepals,
+  lavoro dog sitter, nomador, pensione cani bologna, pensione cani firenze,
+  pensione cani milano, pensione cani padova, pensione cani prezzi, pensione cani torino,
+  pensione cavalli, pensione conigli, pensione gatti bologna, pensione gatti firenze,
+  pensione gatti milano, pensione gatti padova, pensione gatti prezzi,
+  pensione gatti torino, pensione per animali, pet sitter a domicilio, pet sitter milano,
+  pet sitter roma, pet sitter significato, pet sitter torino, pet sitter vicino a me,
+  petme, rover pet sitter, scambio casa vacanze, vacanze con animali, vacanze e animali,
+  vacanze gratis
+
+10 - 100 (83)
+  a chi lasciare il gatto in vacanza, accudire animali, accudire cani, accudire cavalli,
+  acquario in vacanza, alloggio gratis, alloggio gratis bologna, animal sitter,
+  animali da accudire, annunci cat sitter, annunci pet sitter, app pet sitter,
+  cat sitter lecce, cat sitter napoli, cat sitter prezzi, cat sitter venezia,
+  cat sitter vicenza, cerco cat sitter, cerco custode casa, cerco pet sitter,
+  come diventare pet sitter, come fare il pet sitter, coniglio in vacanza, custode casa,
+  custode di casa, custodia animali, custodia animali domestici, custodia cani,
+  custodia gatti, diventare pet sitter, dog sitter notturno, dog sitter venezia,
+  dormire gratis, dove lasciare il cane, dove lasciare il cane in vacanza,
+  dove lasciare il gatto, dove lasciare il gatto in vacanza, fare il dog sitter,
+  guardiano di casa, home pals, house sitting bologna, house sitting come funziona,
+  house sitting cos è, house sitting europa, house sitting firenze, house sitting gratis,
+  house sitting italia, house sitting lecce, house sitting milano, house sitting napoli,
+  house sitting padova, house sitting roma, house sitting significato,
+  house sitting torino, house sitting venezia, house sitting verona,
+  house sitting vicenza, lasciare il gatto solo una settimana, lavoro cat sitter,
+  lavoro pet sitter, pet sitter animali esotici, pet sitter bologna, pet sitter conigli,
+  pet sitter coniglio, pet sitter cos è, pet sitter cosa fa, pet sitter firenze,
+  pet sitter italia, pet sitter lecce, pet sitter napoli, pet sitter padova,
+  pet sitter prezzi, pet sitter venezia, pet sitter verona, pet sitter vicenza,
+  quanto costa un pet sitter, quanto può stare solo un cane,
+  quanto può stare solo un gatto, scambio ospitalità, siti pet sitter,
+  trustedhousesitters italia, trustedhousesitters recensioni,
+  vitto e alloggio in cambio di lavoro
+
+Senza dati (107)
+  a chi lasciare il cane in vacanza, a chi lasciare il coniglio in vacanza,
+  a chi lascio il cane quando parto, a chi lascio il gatto quando parto, accudire gatti,
+  alloggio gratis firenze, alloggio gratis in cambio di compagnia,
+  alloggio gratuito in cambio di lavoro, alloggio in cambio di pet sitting,
+  alternativa pensione cani, alternativa pensione gatti,
+  alternative a trustedhousesitters, annunci house sitting, annunci pet sitter bologna,
+  annunci pet sitter firenze, annunci pet sitter milano, annunci pet sitter padova,
+  annunci pet sitter torino, casa da custodire, casa sicura in vacanza,
+  cat sitter bellagio, cat sitter vacanze, chi accudisce gli animali in vacanza,
+  chi accudisce il cane in vacanza, chi accudisce il gatto in vacanza,
+  chi accudisce le galline in vacanza, chi annaffia le piante in vacanza,
+  chi controlla la casa in vacanza, chi da da mangiare ai pesci in vacanza,
+  chi tiene il cane in vacanza, chi tiene il gatto in vacanza,
+  come diventare house sitter, come funziona il house sitting,
+  come scegliere un pet sitter, custode casa vacanze, custode in cambio di alloggio,
+  custodire animali in cambio di alloggio, custodire casa, dog sitter bellagio,
+  dog sitter vacanze, dormire gratis bologna, dormire gratis firenze,
+  dormire gratis in viaggio, dove lasciare gli animali in vacanza, fare house sitting,
+  fare il cat sitter, fare il pet sitter, galline in vacanza,
+  gatto da solo in casa per una settimana, gatto solo in casa quando sei in vacanza,
+  guardiano casa, home pals recensioni, house sitting annunci, house sitting bellagio,
+  house sitting opinioni, house sitting siti, inserzioni house sitting,
+  inserzioni pet sitter, lasciare il gatto da solo in vacanza, offerte pet sitter,
+  offresi custode casa, pappagallo in vacanza, pensione gatti o cat sitter,
+  pensione o pet sitter, pesci in vacanza, pesci senza cibo in vacanza,
+  pet sitter a domicilio bellagio, pet sitter a domicilio bologna,
+  pet sitter a domicilio firenze, pet sitter a domicilio lecce,
+  pet sitter a domicilio milano, pet sitter a domicilio napoli,
+  pet sitter a domicilio padova, pet sitter a domicilio roma,
+  pet sitter a domicilio torino, pet sitter a domicilio venezia,
+  pet sitter a domicilio verona, pet sitter a domicilio vicenza, pet sitter affidabile,
+  pet sitter bellagio, pet sitter cane anziano, pet sitter cavalli, pet sitter estate,
+  pet sitter gatto anziano, pet sitter gratis, pet sitter lago di como,
+  pet sitter lessinia, pet sitter natale, pet sitter notte, pet sitter notturno,
+  pet sitter recensioni, pet sitter rettili, pet sitter senza esperienza,
+  pet sitter studenti, pet sitter tariffe, pet sitter uccelli, pet sitter vacanze,
+  sito per pet sitter, somministrare medicine al cane, sorvegliare casa in vacanza,
+  trovare pet sitter, trustedhousesitters gratis, vacanze gratis con animali,
+  vacanze gratis in cambio di pet sitting, viaggiare con lavoro da remoto,
+  viaggiare gratis con il pet sitting, viaggiare gratis curando animali
+
+Non restituite dallo strumento (9): cat sitting, dog sitting, home sitter, house sitter, house
+  sitter italia, housesitting, pet sitting, pet sitting a domicilio, trusted house sitters
+
+4. Google Trends, interesse medio
+---------------------------------
+
+dog sitter 62, cat sitter 14, pet sitter 12, house sitting 4. Picco ogni estate.
+
+5. Chi compare nei risultati
+----------------------------
+
+- "house sitting": TrustedHousesitters, M'sitting, Housesitting Italia (Facebook), guide,
+  Pawshake, La Stampa. Pochi concorrenti diretti, molte pagine che spiegano che cos'è.
+- "pet sitter" e "cat sitter": servizi a pagamento (Rover, Pawshake, Holidog, ProntoPro,
+  Yoopies, Pagine Gialle).
+- "dove lasciare il cane in vacanza": guide (zooplus, Purina, Bliss Pet Services).
+- "chi accudisce il gatto": Pawshake, Purina, zooplus, Petme.
+- "alloggio gratis in cambio di": Workaway, Worldpackers, helpindeal, M'sitting.
+
+Domande mostrate da Google in "Le persone hanno chiesto anche":
+- Come funziona l'house sitting?
+- Quanto costa la house sitting?
+- Dove posso trovare house sitting in Italia?
+- Cosa vuol dire pet sitter?
+- Che differenza c'è tra dog sitter e pet sitter?
+- È possibile lasciare un gatto da solo per 4 giorni?
+
+6. Ricerche scartate
+--------------------
+
+- pensione per cani, pensione per gatti: chi cerca vuole una struttura.
+- scambio casa: è un altro servizio.
+- custode villa con alloggio: chi cerca vuole un lavoro.
+- vacanze low cost, viaggiare gratis: troppo generiche.
+- trustedhousesitters, pawshake, holidog: nomi di concorrenti.
+
+7. Parole chiave e pagine
+-------------------------
+
+Homepage                     house sitting, pet sitter, home pals
+Elenco annunci               annunci house sitting, annunci pet sitter
+Annunci per città            house sitting + città, pet sitter + città
+Annunci per specie           annunci dog sitter, annunci cat sitter, pet sitter di conigli
+Singolo annuncio             tipo di alloggio, animale e città nel titolo
+Scheda dell'animale          nome, specie, "da accudire"
+Come funziona                che cos'è l'house sitting, quanto costa, differenza tra pet
+                             sitter, dog sitter e cat sitter
+Accesso, moduli, area personale, amministrazione: noindex, nofollow
+
+8. Regole per i testi
+---------------------
+
+- Titolo entro 55 caratteri, parola chiave all'inizio, " - Home Pals" in fondo se ci sta.
+- Descrizione entro 145 caratteri, con un invito all'azione.
+- "Home Pals" sempre prima nelle parole chiave.
+- "Annunci", non "inserzioni": solo la prima parola viene cercata insieme a pet sitter.
+- Mai parole chiave ripetute o nascoste, mai pagine per città senza annunci.

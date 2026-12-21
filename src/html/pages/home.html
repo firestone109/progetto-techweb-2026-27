@@ -1,7 +1,7 @@
 <section class="eroe contenitore" aria-labelledby="titolo-pagina">
     <div class="eroe-testo">
-        <p class="pillola-sopra"><span><span lang="en">House sitting</span> e <span lang="en">pet sitting</span>, in tutta Italia</span></p>
-        <h1 id="titolo-pagina">Tu parti, a casa resta un <span class="evidenza" lang="en">Pal</span>.</h1>
+        <p class="pillola-sopra"><span>Gratis, in tutta Italia</span></p>
+        <h1 id="titolo-pagina"><span lang="en">House sitting</span> e <span lang="en">pet sitter</span>: tu parti, a casa resta un <span class="evidenza-unita"><span class="evidenza" lang="en">Pal</span>.</span></h1>
         <p class="eroe-sottotitolo">Persone di fiducia si prendono cura della tua casa e dei tuoi animali mentre sei via. Tu offri un posto dove stare, loro tutte le coccole che servono.</p>
 
         <form class="ricerca-rapida" role="search" action="annunci.php" method="get">
@@ -53,7 +53,7 @@
         <ol class="passi">
             <li class="passo">
                 <span class="passo-numero" aria-hidden="true">1</span>
-                <h3>Pubblica la tua inserzione</h3>
+                <h3>Pubblica il tuo annuncio</h3>
                 <p>Racconta la casa, gli animali e le date in cui sei via. Bastano pochi minuti.</p>
             </li>
             <li class="passo">
@@ -67,7 +67,7 @@
                 <p>Al ritorno vi lasciate una recensione a vicenda: così la comunità cresce di fiducia.</p>
             </li>
         </ol>
-        <p><a class="link-freccia" href="come-funziona.php">Tutte le risposte su come funziona</a></p>
+        <p><a class="link-freccia" href="come-funziona.php">Come funziona l'<span lang="en">house sitting</span>: tutte le risposte</a></p>
     </div>
 </section>
 
@@ -75,22 +75,24 @@
     <div class="contenitore">
         <div class="fascia-intestazione">
             <div>
-                <p class="sopratitolo">Inserzioni in evidenza</p>
+                <p class="sopratitolo">Annunci in evidenza</p>
                 <h2 id="titolo-evidenza">Case e animali che aspettano te</h2>
             </div>
-            <a class="link-freccia" href="annunci.php">Vedi tutte le inserzioni</a>
+            <a class="link-freccia" href="annunci.php">Vedi tutti gli annunci</a>
         </div>
         {{annunci}}
     </div>
 </section>
+
+{{esplora}}
 
 <div class="fascia fascia-inviti">
     <div class="contenitore inviti">
         <article class="invito invito-primario">
             <p class="sopratitolo">Hai animali?</p>
             <h2>Trova chi li ama quanto te</h2>
-            <p>Pubblica la tua inserzione e ricevi le richieste di <span lang="en">pet sitter</span> con recensioni.</p>
-            <a class="pulsante pulsante-scuro" href="{{url_pubblica}}">Pubblica un'inserzione</a>
+            <p>Pubblica il tuo annuncio e ricevi le richieste di <span lang="en">pet sitter</span> con recensioni.</p>
+            <a class="pulsante pulsante-scuro" href="{{url_pubblica}}">Pubblica un annuncio</a>
         </article>
         <article class="invito invito-scuro">
             <p class="sopratitolo">Ami viaggiare?</p>

@@ -1,5 +1,5 @@
 <?php
-// Profilo pubblico: presentazione, inserzioni attive e recensioni ricevute nei due ruoli.
+// Profilo pubblico: presentazione, annunci attivi e recensioni ricevute nei due ruoli.
 
 require_once __DIR__ . '/php/avvio.php';
 
@@ -24,7 +24,7 @@ $nome = $profilo['nome'];
 
 mostra_pagina([
     'titolo'      => 'Profilo di ' . $nome,
-    'descrizione' => testo_breve('Profilo utente di ' . $nome . ' su Home Pals: inserzioni e recensioni ricevute come host e come pet sitter.', 145),
+    'descrizione' => testo_breve('Profilo utente di ' . $nome . ' su Home Pals: annunci e recensioni ricevute come host e come pet sitter.', 145),
     'keywords'    => 'profilo utente, recensioni host, recensioni pet sitter, ' . $nome,
     'briciole'    => [['Profilo di ' . $nome, null]],
     'ricerca'     => false,
@@ -40,7 +40,7 @@ mostra_pagina([
             ? componente('testo-paragrafo', ['testo' => $nome . ' non ha ancora scritto una presentazione.'])
             : html_paragrafi($profilo['bio']),
         'inserzioni'        => $inserzioni === []
-            ? componente('elenco-vuoto', ['testo' => $nome . ' non ha inserzioni attive.'])
+            ? componente('elenco-vuoto', ['testo' => $nome . ' non ha annunci attivi.'])
             : componente('griglia-card', [], ['voci' => html_card_annunci($inserzioni, true)]),
         'recensioni_host'   => html_recensioni(recensioni_ricevute($id, 'host'), $nome, 'host'),
         'recensioni_sitter' => html_recensioni(recensioni_ricevute($id, 'ospite'), $nome, 'pet sitter'),

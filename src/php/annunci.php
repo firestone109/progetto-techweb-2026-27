@@ -1,5 +1,5 @@
 <?php
-// Model: inserzioni, foto e tabelle di riferimento.
+// Model: annunci, foto e tabelle di riferimento.
 
 const ANNUNCI_PER_PAGINA = 9;
 const MAX_FOTO_ANNUNCIO = 6;
@@ -10,6 +10,16 @@ const SQL_STATO_ANNUNCIO = "CASE
     WHEN EXISTS (SELECT 1 FROM prenotazione p WHERE p.annuncio_id = a.id AND p.stato = 'confermata') THEN 'assegnata'
     WHEN a.data_inizio <= CURDATE() THEN 'chiusa'
     ELSE 'disponibile' END";
+
+// Condizione degli annunci che accettano ancora richieste.
+const SQL_DISPONIBILE = "a.data_inizio > CURDATE()
+    AND NOT EXISTS (SELECT 1 FROM prenotazione p WHERE p.annuncio_id = a.id AND p.stato = 'confermata')";
+
+// Plurale delle specie, per i testi delle pagine per animale.
+const SPECIE_PLURALE = [
+    'Cane' => 'cani', 'Gatto' => 'gatti', 'Coniglio' => 'conigli', 'Uccello' => 'uccelli', 'Pesce' => 'pesci',
+    'Rettile' => 'rettili', 'Cavallo' => 'cavalli', 'Animale da cortile' => 'animali da cortile',
+];
 
 const SQL_FOTO_PRINCIPALE = '(SELECT f.file FROM foto_annuncio f WHERE f.annuncio_id = a.id ORDER BY f.ordine, f.id LIMIT 1) AS foto,
     (SELECT f.alt FROM foto_annuncio f WHERE f.annuncio_id = a.id ORDER BY f.ordine, f.id LIMIT 1) AS foto_alt';
@@ -37,14 +47,52 @@ function citta_con_annunci(): array
     return array_column(db_righe('SELECT DISTINCT citta FROM annuncio ORDER BY citta'), 'citta');
 }
 
+// Città e specie con almeno un annuncio disponibile: le pagine da collegare alla home.
+function citta_disponibili(int $quante): array
+{
+    return array_column(db_righe(
+        'SELECT a.citta FROM annuncio a WHERE ' . SQL_DISPONIBILE . ' GROUP BY a.citta ORDER BY COUNT(*) DESC, a.citta LIMIT ?',
+        'i', [$quante]
+    ), 'citta');
+}
+
+function specie_disponibili(): array
+{
+    return db_righe(
+        'SELECT s.id, s.nome FROM specie s WHERE EXISTS (SELECT 1 FROM annuncio a
+            JOIN annuncio_animale aa ON aa.annuncio_id = a.id JOIN animale an ON an.id = aa.animale_id
+            WHERE an.specie_id = s.id AND ' . SQL_DISPONIBILE . ') ORDER BY s.nome'
+    );
+}
+
+// Nome della città come è scritto negli annunci ("bologna" diventa "Bologna"), oppure null se non compare.
+function citta_esatta(string $citta): ?string
+{
+    foreach (citta_con_annunci() as $nota) {
+        if (mb_strtolower($nota) === mb_strtolower($citta)) {
+            return $nota;
+        }
+    }
+    return null;
+}
+
+// Come le persone cercano chi accudisce una specie: [termine inglese, resto del nome].
+function sitter_per_specie(string $specie): array
+{
+    return match ($specie) {
+        'Cane'  => ['dog sitter', ''],
+        'Gatto' => ['cat sitter', ''],
+        default => ['pet sitter', ' di ' . (SPECIE_PLURALE[$specie] ?? mb_strtolower($specie))],
+    };
+}
+
 /**
  * Ricerca a faccette. $filtri: citta, dal, al, specie (id), tipo (id).
- * Mostra solo le inserzioni ancora prenotabili. Restituisce [righe, totale].
+ * Mostra solo gli annunci ancora prenotabili. Restituisce [righe, totale].
  */
 function annunci_cerca(array $filtri, int $pagina): array
 {
-    $where = ["a.data_inizio > CURDATE()",
-        "NOT EXISTS (SELECT 1 FROM prenotazione p WHERE p.annuncio_id = a.id AND p.stato = 'confermata')"];
+    $where = [SQL_DISPONIBILE];
     $tipi = '';
     $parametri = [];
     if ($filtri['citta'] !== '') {
@@ -89,9 +137,7 @@ function annunci_recenti(int $quanti): array
 {
     return db_righe(
         'SELECT ' . SQL_CAMPI_CARD . " FROM annuncio a JOIN tipo_alloggio t ON t.id = a.tipo_alloggio_id
-         WHERE a.data_inizio > CURDATE()
-           AND NOT EXISTS (SELECT 1 FROM prenotazione p WHERE p.annuncio_id = a.id AND p.stato = 'confermata')
-         ORDER BY a.creato_il DESC LIMIT ?",
+         WHERE " . SQL_DISPONIBILE . ' ORDER BY a.creato_il DESC LIMIT ?',
         'i', [$quanti]
     );
 }
@@ -181,7 +227,7 @@ function testo_quantita_specie(int $quanti, string $specie): string
     return $quanti . ' ' . $nome;
 }
 
-// Crea o aggiorna un'inserzione con servizi e animali; restituisce l'id.
+// Crea o aggiorna un annuncio con servizi e animali; restituisce l'id.
 function annuncio_salva(?int $id, int $host_id, array $d, array $servizi, array $animali): int
 {
     return db_transazione(function () use ($id, $host_id, $d, $servizi, $animali): int {
@@ -219,7 +265,7 @@ function foto_aggiungi(int $annuncio_id, string $file, string $alt): void
         'issi', [$annuncio_id, $file, $alt, $ordine]);
 }
 
-// Elimina solo foto che appartengono all'inserzione indicata.
+// Elimina solo foto che appartengono all'annuncio indicato.
 function foto_elimina(int $annuncio_id, array $ids_foto): void
 {
     foreach ($ids_foto as $id_foto) {

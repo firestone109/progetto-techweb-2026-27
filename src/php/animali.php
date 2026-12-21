@@ -1,5 +1,5 @@
 <?php
-// Model: animali. Appartengono al proprietario e si collegano alle inserzioni.
+// Model: animali. Appartengono al proprietario e si collegano agli annunci.
 
 function animale_per_id(int $id): ?array
 {
@@ -21,7 +21,7 @@ function animali_di_utente(int $proprietario_id): array
     );
 }
 
-// Inserzioni in cui compare l'animale, dalla più recente.
+// Annunci in cui compare l'animale, dal più recente.
 function annunci_di_animale(int $animale_id): array
 {
     return db_righe(

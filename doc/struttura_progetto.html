@@ -158,7 +158,7 @@ ol.flusso li { margin-bottom: 0.5rem; }
 
     <section id="richiesta" aria-labelledby="t-richiesta">
         <h2 id="t-richiesta">Il percorso di una richiesta</h2>
-        <p>Esempio: qualcuno apre <code>annuncio.php?id=3</code> per vedere un'inserzione.</p>
+        <p>Esempio: qualcuno apre <code>annuncio.php?id=3</code> per vedere un annuncio.</p>
         <figure>
             <svg viewBox="0 0 940 560" role="img" aria-labelledby="svg1-titolo svg1-desc">
                 <title id="svg1-titolo">Percorso di una richiesta</title>
@@ -227,7 +227,7 @@ ol.flusso li { margin-bottom: 0.5rem; }
             <li>Il browser chiede <code>annuncio.php?id=3</code>. Il Controller include <code>php/avvio.php</code>, che carica tutte le librerie, imposta la gestione degli errori e avvia la sessione.</li>
             <li>Il Controller legge l'id con <code>intero_da_get('id')</code> e chiede i dati al Model: <code>annuncio_per_id()</code>, <code>annuncio_foto()</code>, <code>annuncio_animali()</code>, <code>recensioni_ricevute()</code>…</li>
             <li>Il Model esegue le query con <code>db_righe()</code> / <code>db_riga()</code> di <code>db.php</code>: sempre prepared statement, mai valori concatenati nell'SQL.</li>
-            <li>MariaDB restituisce le righe come array PHP. Se l'inserzione non esiste, il Controller chiama <code>errore_http(404)</code> e si mostra la pagina d'errore.</li>
+            <li>MariaDB restituisce le righe come array PHP. Se l'annuncio non esiste, il Controller chiama <code>errore_http(404)</code> e si mostra la pagina d'errore.</li>
             <li>Il Controller passa i dati alla View: <code>compila('pages/annuncio.html', $testo, $html)</code>. I valori in <code>$testo</code> passano da <code>htmlspecialchars</code>; in <code>$html</code> vanno solo frammenti già prodotti da altri template.</li>
             <li>La View legge i file HTML e sostituisce i segnaposto. Le parti ripetute (una card per animale, una recensione…) vengono da <code>html/template/componenti/</code>.</li>
             <li><code>mostra_pagina()</code> inserisce il corpo nello scheletro <code>pagina.html</code>, insieme a titolo, meta, menu, briciole ed eventuale messaggio, e invia l'HTML completo.</li>
@@ -269,7 +269,7 @@ ol.flusso li { margin-bottom: 0.5rem; }
                 <rect class="scatola-primaria" x="325" y="220" width="290" height="186" rx="14" />
                 <text class="t-titolo" x="345" y="248">Model (dati)</text>
                 <text class="t-codice" x="345" y="276">utenti.php</text><text class="t-piccolo" x="460" y="276">account</text>
-                <text class="t-codice" x="345" y="300">annunci.php</text><text class="t-piccolo" x="460" y="300">inserzioni, foto, ricerca</text>
+                <text class="t-codice" x="345" y="300">annunci.php</text><text class="t-piccolo" x="460" y="300">annunci, foto, ricerca</text>
                 <text class="t-codice" x="345" y="324">animali.php</text><text class="t-piccolo" x="460" y="324">schede animali</text>
                 <text class="t-codice" x="345" y="348">prenotazioni.php</text><text class="t-piccolo" x="485" y="348">richieste</text>
                 <text class="t-codice" x="345" y="372">recensioni.php</text><text class="t-piccolo" x="475" y="372">voti e medie</text>
@@ -311,24 +311,24 @@ ol.flusso li { margin-bottom: 0.5rem; }
 
     <section id="form" aria-labelledby="t-form">
         <h2 id="t-form">Invio di un form</h2>
-        <p>Tutti i form che modificano dati seguono lo stesso schema (Post/Redirect/Get). Esempio: pubblicare un'inserzione da <code>annuncio-modifica.php</code>.</p>
+        <p>Tutti i form che modificano dati seguono lo stesso schema (Post/Redirect/Get). Esempio: pubblicare un annuncio da <code>annuncio-modifica.php</code>.</p>
         <ol class="flusso">
             <li><strong>Nel browser</strong>, <code>script.js</code> controlla i campi con le regole scritte negli attributi (<code>required</code>, <code>minlength</code>, <code>pattern</code>…). Se c'è un errore mostra il messaggio accanto al campo e un riepilogo in cima, e non invia.</li>
             <li>Il form arriva con <code>POST</code> alla stessa pagina. <code>verifica_csrf()</code> controlla il token nascosto; senza token risponde 400.</li>
             <li>Il Controller rifà tutti i controlli con <code>validazione.php</code> (stesse regole e stessi messaggi del JavaScript) e verifica che i dati appartengano all'utente.</li>
             <li><strong>Se ci sono errori</strong>, la pagina viene ridisegnata con i valori inseriti, i messaggi accanto ai campi, <code>aria-invalid="true"</code> e il titolo che inizia con "Errore:".</li>
-            <li><strong>Se è tutto corretto</strong>, il Model salva (dentro una transazione quando servono più tabelle), <code>imposta_messaggio()</code> prepara la conferma e <code>reindirizza()</code> manda il browser alla pagina dell'inserzione. Ricaricando, il form non viene inviato due volte.</li>
+            <li><strong>Se è tutto corretto</strong>, il Model salva (dentro una transazione quando servono più tabelle), <code>imposta_messaggio()</code> prepara la conferma e <code>reindirizza()</code> manda il browser alla pagina dell'annuncio. Ricaricando, il form non viene inviato due volte.</li>
         </ol>
         <p class="riquadro">Le eliminazioni passano tutte da <code>elimina.php</code>: in <code>GET</code> mostra cosa verrà cancellato, in <code>POST</code> elimina. È lì che si controlla chi può eliminare cosa (proprietario o amministratore).</p>
     </section>
 
     <section id="database" aria-labelledby="t-database">
         <h2 id="t-database">Il database</h2>
-        <p>Undici tabelle in terza forma normale (<code>db/struttura.sql</code>). Lo stato di un'inserzione (disponibile, assegnata, conclusa) non è salvato: si ricava da date e prenotazioni.</p>
+        <p>Undici tabelle in terza forma normale (<code>db/struttura.sql</code>). Lo stato di un annuncio (disponibile, assegnato, concluso) non è salvato: si ricava da date e prenotazioni.</p>
         <figure>
             <svg viewBox="0 0 940 470" role="img" aria-labelledby="svg3-titolo svg3-desc">
                 <title id="svg3-titolo">Schema del database</title>
-                <desc id="svg3-desc">Un utente pubblica molte inserzioni, possiede molti animali e fa molte prenotazioni. Un'inserzione ha molte foto, molte prenotazioni, un tipo di alloggio, e si collega a molti servizi e a molti animali tramite tabelle ponte. Un animale ha una specie. Una prenotazione ha al massimo due recensioni, una per parte.</desc>
+                <desc id="svg3-desc">Un utente pubblica molti annunci, possiede molti animali e fa molte prenotazioni. Un annuncio ha molte foto, molte prenotazioni, un tipo di alloggio, e si collega a molti servizi e a molti animali tramite tabelle ponte. Un animale ha una specie. Una prenotazione ha al massimo due recensioni, una per parte.</desc>
                 <g class="freccia">
                     <path d="M355 74 V160" />
                     <path d="M260 52 H125 V160" />
@@ -369,9 +369,9 @@ ol.flusso li { margin-bottom: 0.5rem; }
             <figcaption>Corallo: entità principali. Azzurro chiaro: tabelle di riferimento (alimentano i filtri della ricerca). Tenue: tabelle ponte per le relazioni N:M.</figcaption>
         </figure>
         <ul>
-            <li>Gli animali appartengono al proprietario e si collegano alle inserzioni con <code>annuncio_animale</code>: non vanno ricopiati a ogni inserzione.</li>
+            <li>Gli animali appartengono al proprietario e si collegano agli annunci con <code>annuncio_animale</code>: non vanno ricopiati a ogni annuncio.</li>
             <li>In <code>recensione</code> c'è solo <code>autore_ruolo</code> (host o ospite): autore e destinatario si ricavano dalla prenotazione, senza dati ridondanti.</li>
-            <li>Le chiavi esterne con <code>ON DELETE CASCADE</code> fanno sparire ciò che dipende da un dato eliminato (per esempio le foto di un'inserzione).</li>
+            <li>Le chiavi esterne con <code>ON DELETE CASCADE</code> fanno sparire ciò che dipende da un dato eliminato (per esempio le foto di un annuncio).</li>
         </ul>
     </section>
 

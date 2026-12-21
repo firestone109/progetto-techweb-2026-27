@@ -17,13 +17,13 @@ $e_ospite = (int) $prenotazione['ospite_id'] === (int) $utente['id'];
 $non_iniziata = $prenotazione['data_inizio'] > oggi();
 
 if (($azione === 'conferma' || $azione === 'rifiuta') && $e_host) {
-    // Si risponde solo a richieste in attesa di inserzioni non ancora assegnate né iniziate.
+    // Si risponde solo a richieste in attesa di annunci non ancora assegnati né iniziati.
     $annuncio = annuncio_per_id((int) $prenotazione['annuncio_id']);
     if ($prenotazione['stato'] !== 'in_attesa' || $annuncio['stato'] !== 'disponibile') {
         imposta_messaggio('errore', 'Questa richiesta non può più essere modificata.');
     } elseif ($azione === 'conferma') {
         prenotazione_conferma($id, (int) $prenotazione['annuncio_id']);
-        imposta_messaggio('successo', 'Richiesta confermata. Le altre richieste per la stessa inserzione sono state rifiutate.');
+        imposta_messaggio('successo', 'Richiesta confermata. Le altre richieste per lo stesso annuncio sono state rifiutate.');
     } else {
         prenotazione_imposta_stato($id, 'rifiutata');
         imposta_messaggio('successo', 'Richiesta rifiutata.');

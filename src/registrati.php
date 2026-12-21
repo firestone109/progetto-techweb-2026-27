@@ -54,7 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 mostra_pagina([
     'titolo'      => titolo_form('Crea il tuo account', $errori),
-    'descrizione' => 'Registrati su Home Pals per pubblicare inserzioni come host o prenotare case come pet sitter.',
+    'descrizione' => 'Registrati su Home Pals per pubblicare annunci come host o prenotare case come pet sitter.',
     'keywords'    => 'registrazione, crea account, diventa pet sitter',
     'indicizza'   => false,
     'attiva'      => 'registrati',

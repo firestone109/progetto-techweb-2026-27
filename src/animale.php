@@ -1,5 +1,5 @@
 <?php
-// Scheda di un animale, con le inserzioni in cui compare.
+// Scheda di un animale, con gli annunci in cui compare.
 
 require_once __DIR__ . '/php/avvio.php';
 
@@ -23,10 +23,11 @@ $eta = $animale['eta'] === null ? 'Non indicata' : ((int) $animale['eta'] === 1 
 
 mostra_pagina([
     'titolo'      => $animale['nome'] . ', ' . mb_strtolower($animale['specie']) . ' di ' . $animale['proprietario_nome'],
-    'descrizione' => testo_breve($animale['nome'] . ': ' . ($animale['note'] ?? testo_dettagli_animale($animale)), 145),
-    'keywords'    => $animale['nome'] . ', pet sitting ' . mb_strtolower($animale['specie']) . ', ' . mb_strtolower($animale['specie']) . ' da accudire, scheda animale',
+    'descrizione' => testo_breve($animale['nome'] . ', ' . mb_strtolower($animale['specie']) . ' da accudire. '
+        . preg_replace('/\s+/u', ' ', $animale['note'] ?? testo_dettagli_animale($animale)), 145),
+    'keywords'    => $animale['nome'] . ', ' . implode('', sitter_per_specie($animale['specie'])) . ', ' . mb_strtolower($animale['specie']) . ' da accudire, scheda animale',
     'attiva'      => 'annunci',
-    'briciole'    => [['Inserzioni', 'annunci.php'], [$animale['nome'], null]],
+    'briciole'    => [['Annunci', 'annunci.php'], [$animale['nome'], null]],
     'ricerca'     => false,
     'contenuto'   => compila('pages/animale.html', [
         'nome'              => $animale['nome'],
@@ -41,7 +42,7 @@ mostra_pagina([
             ? componente('testo-paragrafo', ['testo' => 'Il proprietario non ha ancora aggiunto indicazioni.'])
             : html_paragrafi($animale['note']),
         'inserzioni' => $inserzioni === []
-            ? componente('elenco-vuoto', ['testo' => $animale['nome'] . ' non compare ancora in nessuna inserzione.'])
+            ? componente('elenco-vuoto', ['testo' => $animale['nome'] . ' non compare ancora in nessun annuncio.'])
             : componente('elenco-link', [], ['voci' => compila_elenco('template/componenti/voce-inserzione.html', $inserzioni, fn ($a) => [
                 ['id' => $a['id'], 'titolo' => $a['titolo'], 'citta' => $a['citta']],
                 ['periodo' => html_periodo($a['data_inizio'], $a['data_fine'])],

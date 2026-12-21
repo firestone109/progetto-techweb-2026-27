@@ -12,6 +12,9 @@ return [
     'db_nome'     => 'homepals',
     'db_utente'   => 'root',
     'db_password' => '',
+    // Indirizzo pubblico del sito, per esempio 'https://www.esempio.it/homepals'. Serve solo per rel="canonical",
+    // che i motori di ricerca preferiscono completo. Vuoto: il canonical resta relativo. I link sono sempre relativi.
+    'url_sito'    => '',
     // true solo in locale: mostra i dettagli tecnici degli errori.
     'debug'       => false,
 ];

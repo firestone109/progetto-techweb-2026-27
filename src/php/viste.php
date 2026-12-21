@@ -3,9 +3,9 @@
 
 const TESTI_STATO_ANNUNCIO = [
     'disponibile' => 'Disponibile',
-    'assegnata'   => 'Assegnata',
+    'assegnata'   => 'Assegnato',
     'chiusa'      => 'Non più prenotabile',
-    'conclusa'    => 'Conclusa',
+    'conclusa'    => 'Concluso',
 ];
 
 function html_stato(string $classe, string $testo): string
@@ -16,7 +16,7 @@ function html_stato(string $classe, string $testo): string
 function html_foto_card(?string $file, ?string $alt, bool $subito = false): string
 {
     return $file === null ? componente('foto-assente') : componente('foto-card', [
-        'file' => $file, 'alt' => $alt ?? '', 'caricamento' => $subito ? 'eager' : 'lazy',
+        'file' => file_miniatura($file), 'alt' => $alt ?? '', 'caricamento' => $subito ? 'eager' : 'lazy',
     ]);
 }
 
@@ -34,12 +34,25 @@ function html_card_annunci(array $annunci, bool $mostra_stato = false): string
             'tipo'   => $a['tipo'],
             'notti'  => testo_notti($a['data_inizio'], $a['data_fine']),
         ], [
-            'immagine' => html_foto_card($a['foto'], $a['foto_alt'], $posizione++ < 3),
+            // Solo la prima foto si carica subito: con più foto insieme la principale arriva più tardi.
+            'immagine' => html_foto_card($a['foto'], $a['foto_alt'], $posizione++ === 0),
             'stato'    => $mostra_stato ? html_stato($a['stato'], TESTI_STATO_ANNUNCIO[$a['stato']]) : '',
             'periodo'  => html_periodo($a['data_inizio'], $a['data_fine']),
             'animali'  => $chip,
         ]];
     });
+}
+
+// Collegamenti alle pagine delle città e delle specie con annunci disponibili.
+function html_esplora(array $citta, array $specie): string
+{
+    return $citta === [] ? '' : componente('esplora', [], [
+        'citta'  => compila_elenco('template/componenti/voce-citta.html', $citta, fn (string $c) => [['url' => urlencode($c), 'citta' => $c]]),
+        'specie' => compila_elenco('template/componenti/voce-specie.html', $specie, function (array $s): array {
+            [$sitter, $dettaglio] = sitter_per_specie($s['nome']);
+            return [['id' => $s['id'], 'sitter' => $sitter, 'dettaglio' => $dettaglio]];
+        }),
+    ]);
 }
 
 // Opzioni di una select; $scelto è il valore da preselezionare.
@@ -91,7 +104,7 @@ function html_foto_profilo(array $utente): string
     if (empty($utente['foto'])) {
         return componente('avatar', ['iniziale' => mb_strtoupper(mb_substr($utente['nome'], 0, 1))]);
     }
-    return componente('foto-profilo', ['file' => $utente['foto'], 'alt' => 'Foto profilo di ' . $utente['nome']]);
+    return componente('foto-profilo', ['file' => file_miniatura($utente['foto']), 'alt' => 'Foto profilo di ' . $utente['nome']]);
 }
 
 // Elenco di recensioni ricevute da $nome nel $ruolo di "host" o "pet sitter".

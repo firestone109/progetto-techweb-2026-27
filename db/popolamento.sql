@@ -65,10 +65,10 @@ INSERT INTO annuncio_servizio (annuncio_id, servizio_id) VALUES
 -- ritagliate e ridimensionate: autori e licenze nella pagina crediti.php.
 -- Se si cambia una foto, aggiornare anche il testo alternativo e la pagina dei crediti.
 INSERT INTO foto_annuncio (annuncio_id, file, alt, ordine) VALUES
-(1, 'casa-padova.jpg', 'Soggiorno con divano angolare grigio scuro e tavolino basso, rettangolare in legno, con una ciotola e una candela; sullo sfondo una grande finestra è schermata da tende scure', 0),
+(1, 'casa-padova.jpg', 'Soggiorno con divano angolare grigio scuro e tavolino basso in legno con una ciotola e una candela; sullo sfondo una grande finestra con tende scure', 0),
 (2, 'casa-torino.jpg', 'Terrazzo pieno di vasi con piante verdi e fiori rossi e arancioni; sullo sfondo sono presenti palme e tetti di altre case', 0),
 (3, 'casa-bellagio.jpg', 'Giardino con grandi alberi dalle foglie verdi, gialle e arancioni accanto a un laghetto; in primo piano un sentiero costeggia l''acqua', 0),
-(4, 'casa-bologna.jpg', 'Camera da letto con letto matrimoniale dalla struttura bianca e copriletto grigio a fantasia chiara; ai lati sono presenti comodini e una cassettiera bianchi', 0),
+(4, 'casa-bologna.jpg', 'Camera da letto con letto matrimoniale dalla struttura bianca e copriletto grigio a fantasia chiara; ai lati comodini e una cassettiera bianchi', 0),
 (5, 'casa-lecce.jpg', 'Masseria in pietra chiara con archi e una scala esterna che sale al piano superiore; davanti ci sono un prato e una grande pianta di ulivo', 0),
 (6, 'casa-milano.jpg', 'Coniglio marrone e bianco riposa in una cuccia nera dentro una conigliera azzurra a più livelli, con pareti in rete, fieno e beverini', 0),
 (7, 'casa-lessinia.jpg', 'Colline erbose della Lessinia sotto un cielo azzurro con una grande nuvola bianca; sulla cresta è presente una piccola baita', 0),
