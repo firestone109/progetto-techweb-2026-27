@@ -43,7 +43,7 @@ Installazione su tecweb.studenti.math.unipd.it, seguendo guida_installazione.md:
 caricate il contenuto di src/, ma non db/ né doc/;
 controllate che sul server ci siano i tre .htaccess (cartella principale, php/ e html/): src/* e FileZilla possono saltarli;
 importate struttura.sql e poi popolamento.sql;
-create config.php sul server partendo da config.example.php, con debug => false;
+create config.php sul server partendo da config.example.php, con debug => false e l'indirizzo del sito in url_sito;
 permessi: 755 per le cartelle, 644 per i file, 775 per assets/upload con il gruppo del server web (mai 777);
 fate le 8 prove della guida: foto caricata, 404, 403, tema scuro…;
 alla fine reimportate il database, così il sito resta con i dati di prova puliti.

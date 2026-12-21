@@ -126,7 +126,7 @@ Si mantiene la struttura esistente. Contenuto previsto:
 src/
   index.php, annunci.php, annuncio.php, ...   pagine (solo logica, nessun HTML)
   assets/img/            logo, icone SVG, immagini di presentazione
-  assets/upload/         foto caricate dagli utenti (scrivibile dal server)
+  assets/upload/         foto caricate dagli utenti e miniature mini-… (scrivibile dal server)
   css/style.css          unico foglio per lo schermo
   css/print.css          foglio di stampa (media="print")
   html/template/         scheletro di pagina e componenti ripetuti (card, recensione, messaggi)
@@ -206,8 +206,8 @@ Perché questa forma e non un MVC "completo" con front controller unico (`index.
 - `title` unico generato dai dati (es. "House sitting e pet sitter a Bologna - Home Pals", al massimo 55 caratteri), `description` unica sotto i 145 caratteri e `keywords` specifiche per ogni pagina.
 - `noindex, nofollow` su accesso, registrazione, area personale, form e admin.
 - Ricerca in GET (URL indicizzabili e salvabili), breadcrumb, menu come lista di link, 404 vera, nomi di file e URL leggibili.
-- Codice valido ovunque, immagini leggere con `loading="lazy"` sotto la piega, CSS e JS in un file ciascuno.
-- `doc/analisi_seo.txt`: utenti, ricerche tipiche ("pet sitter a domicilio Padova", "chi accudisce il gatto in vacanza", "house sitting Italia"), mappa parole chiave → pagine. Il canonical c'è solo sull'elenco degli annunci, con indirizzo relativo, perché i filtri creano più indirizzi per la stessa pagina. Niente sitemap o Open Graph: richiedono URL assoluti, in conflitto con i link relativi richiesti (motivato in relazione).
+- Codice valido ovunque, miniature di 640 px nelle schede, `loading="lazy"` su tutte tranne la prima, CSS e JS in un file ciascuno.
+- `doc/analisi_seo.txt`: utenti, ricerche tipiche ("pet sitter a domicilio Padova", "chi accudisce il gatto in vacanza", "house sitting Italia"), mappa parole chiave → pagine. Il canonical c'è solo sull'elenco degli annunci, perché i filtri creano più indirizzi per la stessa pagina: è completo se `url_sito` è compilato in `config.php`, altrimenti relativo. Niente sitemap o Open Graph: richiedono URL assoluti, in conflitto con i link relativi richiesti (motivato in relazione).
 
 ---
 

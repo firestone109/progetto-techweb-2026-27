@@ -16,7 +16,7 @@ function html_stato(string $classe, string $testo): string
 function html_foto_card(?string $file, ?string $alt, bool $subito = false): string
 {
     return $file === null ? componente('foto-assente') : componente('foto-card', [
-        'file' => $file, 'alt' => $alt ?? '', 'caricamento' => $subito ? 'eager' : 'lazy',
+        'file' => file_miniatura($file), 'alt' => $alt ?? '', 'caricamento' => $subito ? 'eager' : 'lazy',
     ]);
 }
 
@@ -34,7 +34,8 @@ function html_card_annunci(array $annunci, bool $mostra_stato = false): string
             'tipo'   => $a['tipo'],
             'notti'  => testo_notti($a['data_inizio'], $a['data_fine']),
         ], [
-            'immagine' => html_foto_card($a['foto'], $a['foto_alt'], $posizione++ < 3),
+            // Solo la prima foto si carica subito: con più foto insieme la principale arriva più tardi.
+            'immagine' => html_foto_card($a['foto'], $a['foto_alt'], $posizione++ === 0),
             'stato'    => $mostra_stato ? html_stato($a['stato'], TESTI_STATO_ANNUNCIO[$a['stato']]) : '',
             'periodo'  => html_periodo($a['data_inizio'], $a['data_fine']),
             'animali'  => $chip,
@@ -103,7 +104,7 @@ function html_foto_profilo(array $utente): string
     if (empty($utente['foto'])) {
         return componente('avatar', ['iniziale' => mb_strtoupper(mb_substr($utente['nome'], 0, 1))]);
     }
-    return componente('foto-profilo', ['file' => $utente['foto'], 'alt' => 'Foto profilo di ' . $utente['nome']]);
+    return componente('foto-profilo', ['file' => file_miniatura($utente['foto']), 'alt' => 'Foto profilo di ' . $utente['nome']]);
 }
 
 // Elenco di recensioni ricevute da $nome nel $ruolo di "host" o "pet sitter".

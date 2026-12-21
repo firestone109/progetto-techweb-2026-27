@@ -141,10 +141,18 @@ function risali(string $html): string
         : preg_replace('/ (href|src|action)="(?!#|[a-z]+:)/', '$0' . str_repeat('../', $livelli), $html);
 }
 
+// Indirizzo completo se in config.php c'è quello del sito, altrimenti relativo. L'indirizzo non si ricava
+// dalla richiesta, perché l'intestazione Host la sceglie chi la invia e può essere falsa.
+function url_canonico(string $pagina): string
+{
+    $sito = rtrim(configurazione()['url_sito'] ?? '', '/');
+    return $sito === '' ? $pagina : $sito . '/' . $pagina;
+}
+
 /**
  * Stampa la pagina completa e termina lo script.
  * Chiavi di $p: titolo, descrizione, keywords, contenuto (html), attiva (voce di menu),
- * briciole (array), indicizza (bool, default true), home (bool), canonico (URL, se la pagina ha più indirizzi),
+ * briciole (array), indicizza (bool, default true), home (bool), canonico (URL relativo, se la pagina ha più indirizzi),
  * ricerca (bool, default true: campo di ricerca in alto), inesistente (bool: pagina 404).
  */
 function mostra_pagina(array $p): never
@@ -178,7 +186,7 @@ function mostra_pagina(array $p): never
         'robots'       => ($p['indicizza'] ?? true) ? 'index, follow' : 'noindex, nofollow',
         'anno'         => date('Y'),
     ], [
-        'canonico'  => isset($p['canonico']) ? componente('canonico', ['url' => $p['canonico']]) : '',
+        'canonico'  => isset($p['canonico']) ? componente('canonico', ['url' => url_canonico($p['canonico'])]) : '',
         'logo'      => $logo,
         'menu'      => menu_principale($p['attiva'] ?? null),
         'barra'     => $html_barra,

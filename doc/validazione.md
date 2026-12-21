@@ -1,6 +1,6 @@
 # Validazione
 
-Esito del 21 dicembre 2026, dopo le modifiche per la SEO. Gli stessi dati sono nella sezione Test della relazione.
+Esito del 21 dicembre 2026, dopo le modifiche per la SEO e per la velocità dell'elenco annunci. Gli stessi dati sono nella sezione Test della relazione.
 
 | Controllo | Strumento | Pagine | Esito |
 | --- | --- | --- | --- |
@@ -21,11 +21,15 @@ Esito del 21 dicembre 2026, dopo le modifiche per la SEO. Gli stessi dati sono n
 | Pagina | Prestazioni | Accessibilità | Buone pratiche | SEO | LCP |
 | --- | --- | --- | --- | --- | --- |
 | `index.php` | 100 | 100 | 100 | 100 | 1,3 s |
-| `annunci.php` | 82 | 100 | 100 | 92 | 5,0 s |
+| `annunci.php` | 94 | 100 | 100 | 100 | 3,0 s |
 | `annuncio.php?id=1` | 98 | 100 | 100 | 100 | 2,3 s |
 | `come-funziona.php` | 100 | 100 | 100 | 100 | 1,2 s |
 
-Il 92 dipende da `rel="canonical"` con indirizzo relativo: è una scelta, perché il sito deve funzionare in qualunque cartella.
+Il 100 della SEO su `annunci.php` richiede `url_sito` compilato in `php/config.php`: se è vuoto il canonical è relativo e Lighthouse dà 92.
+
+Prima delle miniature e dei filtri già chiusi, `annunci.php` aveva 81 di prestazioni, foto principale dopo 5,0 s e 1.332 KB; ora 94, 3,0 s e 632 KB (mediana di tre misure alternate).
+
+**Miniature**, provate con `gd` ed `exif` attivi: foto ruotate dal telefono, PNG e WebP trasparenti, foto piccola, foto oltre 16 milioni di pixel, caricamento ed eliminazione dal sito. Senza `gd` le schede usano la foto originale.
 
 **Da provare sul server:** `php/config.php` e `html/pages/home.html` non devono aprirsi dal browser. Li blocca `.htaccess`, che il server integrato di PHP ignora, quindi in locale questo controllo non vale.
 

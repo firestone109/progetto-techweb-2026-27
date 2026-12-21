@@ -379,6 +379,7 @@
                 <li><strong>Validazione doppia</strong>: le stesse regole (lunghezze, espressioni regolari, date) sono scritte in <code>validazione.php</code> e in <code>script.js</code>. Il server non si fida mai del browser: se i dati sono sbagliati la pagina torna con i valori già inseriti e gli errori accanto ai campi.</li>
                 <li><strong>Sicurezza</strong>: <span lang="en">prepared statement</span> in ogni query; <span lang="en">escape</span> di ogni valore stampato; <span lang="en">password</span> salvate solo come <span lang="en">hash</span>; nuovo identificativo di sessione a ogni accesso; un <span lang="en">token</span> contro le richieste contraffatte (CSRF) in ogni modulo che modifica dati; permessi controllati sul server (si modifica solo ciò che è proprio).</li>
                 <li><strong>Foto</strong>: solo JPEG, PNG e WebP, controllati leggendo il contenuto del file e non l'estensione, al massimo 2 MB. Il nome originale non viene mai usato: il file prende un prefisso e 16 cifre esadecimali casuali. Così due foto con lo stesso nome non si sovrascrivono, un nome costruito apposta non può uscire dalla cartella e nessuno può indovinare l'indirizzo delle foto altrui. A dire che cosa mostra la foto, a persone e motori di ricerca, è il testo alternativo obbligatorio.</li>
+                <li><strong>Miniature</strong>: a ogni caricamento PHP crea anche una copia della foto larga 640 px, con lo stesso nome preceduto da <code>mini-</code>, e la raddrizza se il telefono l'ha salvata ruotata. Le schede degli elenchi usano la copia, la pagina dell'annuncio la foto grande. Servono le estensioni <code>gd</code> ed <code>exif</code> di PHP: se mancano, le schede mostrano la foto originale e il sito funziona lo stesso.</li>
                 <li>Dopo ogni salvataggio la pagina rimanda a un'altra pagina (schema <span lang="en">Post/Redirect/Get</span>), così ricaricando non si invia due volte lo stesso modulo.</li>
                 <li>File <code>.htaccess</code> nelle cartelle <code>php/</code> e <code>html/</code> impediscono di aprire dal browser codice e <span lang="en">template</span>.</li>
             </ul>
@@ -439,11 +440,11 @@
                     <tr><th scope="row"><code>Meta description</code></th><td>Una per pagina, entro 145 caratteri, con un invito finale: "Scegli le date e candidati!". Gli estratti non tagliano mai le parole.</td><td>61 indirizzi: tutte entro 145, nessun doppione</td></tr>
                     <tr><th scope="row">Intestazioni</th><td>Un solo <code>h1</code> per pagina con la ricerca principale; <code>h2</code> e <code>h3</code> in ordine. L'<code>h1</code> della <span lang="en">homepage</span> unisce i termini cercati e il messaggio del sito: "<span lang="en">House sitting</span> e <span lang="en">pet sitter</span>: tu parti, a casa resta un <span lang="en">Pal</span>."</td><td>54 pagine salvate</td></tr>
                     <tr><th scope="row">Attributo <code>alt</code></th><td>Ogni foto ha un testo che descrive ciò che si vede. È scritto per le persone: non contiene elenchi di parole chiave.</td><td>Nessuno mancante</td></tr>
-                    <tr><th scope="row">Velocità</th><td>Un solo CSS e un solo JavaScript, foto ridimensionate con dimensioni dichiarate e caricamento differito, caratteri sul nostro server.</td><td>Lighthouse, sezione 6</td></tr>
+                    <tr><th scope="row">Velocità</th><td>Un solo CSS e un solo JavaScript, foto con dimensioni dichiarate, miniature di 640 px negli elenchi, caricamento differito per tutte le schede tranne la prima, caratteri sul nostro server.</td><td>Lighthouse, sezione 6</td></tr>
                     <tr><th scope="row">Qualità del codice</th><td>HTML valido, struttura e contenuto separati, <code>abbr</code>, <code>time</code>, <code>dl</code> usati per il loro significato, nessuna tabella per impaginare.</td><td>0 errori del validatore W3C</td></tr>
                     <tr><th scope="row">Link errati</th><td>Le pagine cancellate rispondono con un vero codice 404, che contiene link utili.</td><td>0 link interni rotti</td></tr>
                     <tr><th scope="row">Alberatura</th><td>Menu come elenco di link in HTML, percorso di navigazione, e nella <span lang="en">homepage</span> una sezione con link agli annunci per città e per animale: sono generati dal database, quindi compaiono solo città e specie con annunci disponibili.</td><td>Ogni pagina entro 4 clic</td></tr>
-                    <tr><th scope="row">Contenuti duplicati</th><td>I filtri creano molti indirizzi per gli stessi annunci: <code>rel="canonical"</code> indica la pagina della città o, senza città, quella della specie. Ricerche senza risultati e città inesistenti hanno <code>noindex</code>.</td><td>Provati 13 casi limite</td></tr>
+                    <tr><th scope="row">Contenuti duplicati</th><td>I filtri creano molti indirizzi per gli stessi annunci: <code>rel="canonical"</code> indica la pagina della città o, senza città, quella della specie. L'indirizzo è completo se in <code>config.php</code> è scritto quello del sito. Ricerche senza risultati e città inesistenti hanno <code>noindex</code>.</td><td>Provati 13 casi limite</td></tr>
                     <tr><th scope="row">Testo dei link</th><td>Dice sempre dove porta: "<span lang="en">House sitting</span> a Bologna", "Annunci per <span lang="en">cat sitter</span>", il titolo dell'annuncio. Mai "clicca qui".</td><td>Lettura dei link</td></tr>
                     <tr><th scope="row">Social signal</th><td>Non misurabile prima della pubblicazione. Non abbiamo aggiunto pulsanti di condivisione: caricano codice esterno e tracciano gli utenti.</td><td>-</td></tr>
                 </tbody>
@@ -465,8 +466,9 @@
 
             <h3>Limiti</h3>
             <ul>
-                <li>Le specifiche chiedono link relativi, perché il sito funzioni in qualunque cartella. Per questo l'indirizzo canonico è relativo, e Lighthouse lo segnala: nell'elenco degli annunci la categoria SEO si ferma a 92. Per lo stesso motivo mancano mappa XML e metadati <span lang="en">Open Graph</span>, che richiedono indirizzi assoluti.</li>
-                <li>L'elenco degli annunci è la pagina più lenta, perché mostra più foto (sezione 6).</li>
+                <li>Le specifiche chiedono link relativi, perché il sito funzioni in qualunque cartella, ma i motori di ricerca preferiscono un indirizzo canonico completo. Per rispettare entrambi, tutti i link restano relativi e solo il canonico usa l'indirizzo del sito, scritto nella voce <code>url_sito</code> di <code>config.php</code>. Se la voce è vuota il canonico è relativo: il sito funziona, ma nell'elenco degli annunci Lighthouse dà 92 invece di 100 alla SEO. L'indirizzo non si ricava dalla richiesta, perché l'intestazione <code>Host</code> può essere falsificata.</li>
+                <li>Mancano la mappa XML e i metadati <span lang="en">Open Graph</span>, che richiedono indirizzi assoluti: i motori trovano comunque ogni pagina seguendo i link interni.</li>
+                <li>L'elenco degli annunci resta la pagina più lenta, perché mostra più foto (sezione 6).</li>
                 <li>Non riportiamo posizioni su Google, perché il sito non è ancora pubblico. <mark class="da-fare">[Facoltativo: dopo la pubblicazione, come appare cercando "Home Pals" e qualche ricerca locale]</mark></li>
             </ul>
         </section>
@@ -506,13 +508,30 @@
                     <tr><th scope="col">Pagina</th><th scope="col">Prestazioni</th><th scope="col">Accessibilità</th><th scope="col">Buone pratiche</th><th scope="col">SEO</th><th scope="col">Contenuto principale visibile</th><th scope="col">Peso</th></tr>
                 </thead>
                 <tbody>
-                    <tr><th scope="row"><span lang="en">Homepage</span></th><td>100</td><td>100</td><td>100</td><td>100</td><td>1,3 s</td><td>878 KB</td></tr>
-                    <tr><th scope="row">Elenco annunci</th><td>82</td><td>100</td><td>100</td><td>92</td><td>5,0 s</td><td>1.328 KB</td></tr>
-                    <tr><th scope="row">Annuncio</th><td>98</td><td>100</td><td>100</td><td>100</td><td>2,3 s</td><td>452 KB</td></tr>
+                    <tr><th scope="row"><span lang="en">Homepage</span></th><td>100</td><td>100</td><td>100</td><td>100</td><td>1,3 s</td><td>475 KB</td></tr>
+                    <tr><th scope="row">Elenco annunci</th><td>94</td><td>100</td><td>100</td><td>100</td><td>3,0 s</td><td>632 KB</td></tr>
+                    <tr><th scope="row">Annuncio</th><td>98</td><td>100</td><td>100</td><td>100</td><td>2,3 s</td><td>387 KB</td></tr>
                     <tr><th scope="row">Come funziona</th><td>100</td><td>100</td><td>100</td><td>100</td><td>1,2 s</td><td>164 KB</td></tr>
                 </tbody>
             </table>
-            <p class="nota">Prima degli interventi SEO i punteggi erano gli stessi: i contenuti aggiunti non hanno rallentato il sito né ridotto l'accessibilità.</p>
+            <p class="nota">Misure in locale, con <code>url_sito</code> compilato.</p>
+
+            <h3>Come abbiamo migliorato l'elenco degli annunci</h3>
+            <p>Era la pagina con i punteggi più bassi. Le cause erano quattro: foto più grandi del necessario, tre foto caricate insieme all'apertura, filtri che su telefono si chiudevano dopo aver spostato la pagina, indirizzo canonico relativo. Le abbiamo corrette e abbiamo misurato le due versioni in modo alternato, tre volte ciascuna.</p>
+            <table>
+                <caption>Elenco degli annunci prima e dopo gli interventi (valore mediano di tre misure)</caption>
+                <thead>
+                    <tr><th scope="col">Misura</th><th scope="col">Prima</th><th scope="col">Dopo</th><th scope="col">Intervento</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">Prestazioni</th><td>81</td><td>94</td><td>Tutti quelli sulle foto e sui filtri</td></tr>
+                    <tr><th scope="row">Foto principale visibile</th><td>5,0 s</td><td>3,0 s</td><td>Miniature; all'apertura si carica solo la prima foto</td></tr>
+                    <tr><th scope="row">Peso della pagina</th><td>1.332 KB</td><td>632 KB</td><td>Miniature di 640 px al posto delle foto di 960 px</td></tr>
+                    <tr><th scope="row">Spostamento della pagina, caso peggiore</th><td>0,181</td><td>0,018</td><td>Filtri già chiusi all'apertura (limite consigliato: 0,1)</td></tr>
+                    <tr><th scope="row">SEO</th><td>92</td><td>100</td><td>Indirizzo canonico completo</td></tr>
+                </tbody>
+            </table>
+            <p class="nota">Accessibilità e buone pratiche erano e restano a 100. Senza JavaScript i filtri sono sempre aperti.</p>
 
             <h3>Test da completare</h3>
             <table>
@@ -530,7 +549,7 @@
                     <tr><th scope="row">WAVE</th><td><mark class="da-fare">[pagine provate]</mark></td><td><mark class="da-fare">[errori e avvisi]</mark></td></tr>
                     <tr><th scope="row">Costo per l'utente</th><td><span lang="en">whatdoesmysitecost.com</span>, dopo la pubblicazione</td><td><mark class="da-fare">[costo della homepage in Italia]</mark></td></tr>
                     <tr><th scope="row">Funzioni</th><td>Ogni operazione di creazione, modifica ed eliminazione, anche con dati validi, sul server</td><td><mark class="da-fare">[esito]</mark></td></tr>
-                    <tr><th scope="row">Server tecweb</th><td>Caricamento di una foto, pagine 403 e 404, <code>php/config.php</code> non raggiungibile dal browser, accesso da più computer</td><td><mark class="da-fare">[esito]</mark></td></tr>
+                    <tr><th scope="row">Server tecweb</th><td>Caricamento di una foto e creazione della miniatura, pagine 403 e 404, <code>php/config.php</code> non raggiungibile dal browser, accesso da più computer</td><td><mark class="da-fare">[esito]</mark></td></tr>
                 </tbody>
             </table>
 
@@ -542,6 +561,8 @@
                 <li>Due annunci con la stessa foto e lo stesso testo alternativo: ora ogni foto è diversa.</li>
                 <li>Pulsanti di invio realizzati con <code>button</code>: sostituiti con <code>input type="submit"</code>, come indicato a lezione.</li>
                 <li>Durante il caricamento il menu si chiudeva dopo aver spostato la pagina: in Come funziona lo spostamento misurato era 0,288 (il limite consigliato è 0,1). Ora il menu parte già chiuso e il valore è 0,003.</li>
+                <li>Lo stesso difetto riguardava i filtri dell'elenco degli annunci: ora anche loro partono chiusi su telefono.</li>
+                <li>Due testi alternativi dei dati di prova superavano i 150 caratteri della colonna: XAMPP li tagliava a metà frase, un database in modalità rigorosa avrebbe bloccato l'importazione. Li abbiamo accorciati.</li>
                 <li>Le descrizioni ricavate dai testi potevano finire a metà parola: ora si fermano all'ultima parola intera.</li>
                 <li><mark class="da-fare">[aggiungere i problemi emersi dai test da completare]</mark></li>
             </ul>
@@ -572,9 +593,9 @@
             <ol>
                 <li>copiare il <strong>contenuto</strong> di <code>src/</code> in <code>public_html/</code>, compresi i tre file nascosti <code>.htaccess</code>;</li>
                 <li>importare <code>db/struttura.sql</code> e poi <code>db/popolamento.sql</code> nel database già esistente (gli script non contengono <code>CREATE DATABASE</code>);</li>
-                <li>copiare <code>php/config.example.php</code> in <code>php/config.php</code> e scrivere i dati di accesso al database, con <code>debug</code> a <code>false</code>;</li>
+                <li>copiare <code>php/config.example.php</code> in <code>php/config.php</code> e scrivere i dati di accesso al database, con <code>debug</code> a <code>false</code> e l'indirizzo del sito in <code>url_sito</code>;</li>
                 <li>impostare i permessi: cartelle 755, file 644 (i file PHP non devono essere eseguibili), cartella <code>assets/upload</code> scrivibile dal server per le foto caricate;</li>
-                <li>serve PHP 8.1 o successivo.</li>
+                <li>serve PHP 8.1 o successivo; le estensioni <code>gd</code> ed <code>exif</code> sono facoltative e servono per creare le miniature delle foto caricate.</li>
             </ol>
             <p>La guida completa, anche per l'installazione in locale con XAMPP, è in <code>doc/guida_installazione.md</code>, inclusa nell'archivio di consegna.</p>
         </section>

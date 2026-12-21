@@ -6,6 +6,13 @@ const URL_UPLOAD = 'assets/upload/';
 const MAX_BYTE_FOTO = 2 * 1024 * 1024;
 const TIPI_FOTO = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
 
+// Le schede degli elenchi usano una copia più piccola della foto, con lo stesso nome preceduto da "mini-".
+const PREFISSO_MINIATURA = 'mini-';
+const LARGHEZZA_MINIATURA = 640;
+const MAX_PIXEL_MINIATURA = 16000000;
+// Gradi antiorari per raddrizzare la foto, secondo l'orientamento scritto dal telefono nei dati EXIF.
+const ROTAZIONI_EXIF = [1 => 0, 3 => 180, 6 => 270, 8 => 90];
+
 const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio',
     'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
 
@@ -195,7 +202,55 @@ function salva_foto(array $file, string $prefisso): string
     if (!move_uploaded_file($file['tmp_name'], CARTELLA_UPLOAD . $nome)) {
         throw new RuntimeException('Impossibile salvare la foto caricata');
     }
+    crea_miniatura($nome);
     return $nome;
+}
+
+// Se la miniatura non si può creare (estensioni gd o exif assenti, foto già piccola o troppo grande
+// per la memoria) il sito funziona lo stesso: le schede mostrano la foto originale.
+function crea_miniatura(string $nome): bool
+{
+    $file = CARTELLA_UPLOAD . $nome;
+    $dimensioni = getimagesize($file);
+    if ($dimensioni === false || $dimensioni[0] * $dimensioni[1] > MAX_PIXEL_MINIATURA
+        || !function_exists('imagecreatefromstring') || !function_exists('exif_read_data')) {
+        return false;
+    }
+    [$larghezza, $altezza, $tipo] = $dimensioni;
+    // La copia non conserva i dati EXIF: senza raddrizzarla, una foto fatta col telefono apparirebbe ruotata.
+    // La @ evita un avviso nel log quando i dati EXIF sono incompleti.
+    $exif = $tipo === IMAGETYPE_JPEG ? @exif_read_data($file) : false;
+    $rotazione = ROTAZIONI_EXIF[$exif['Orientation'] ?? 1] ?? null;
+    $di_lato = $rotazione === 90 || $rotazione === 270;
+    $scala = LARGHEZZA_MINIATURA / ($di_lato ? $altezza : $larghezza);
+    if ($rotazione === null || $scala >= 1) {
+        return false;
+    }
+    $foto = imagecreatefromstring(file_get_contents($file));
+    if ($foto === false) {
+        return false;
+    }
+    imagepalettetotruecolor($foto);
+    $mini = imagescale($foto, (int) round($larghezza * $scala), (int) round($altezza * $scala), IMG_BICUBIC);
+    if ($mini !== false && $rotazione !== 0) {
+        $mini = imagerotate($mini, $rotazione, 0);
+    }
+    if ($mini === false) {
+        return false;
+    }
+    imagesavealpha($mini, true);
+    $destinazione = CARTELLA_UPLOAD . PREFISSO_MINIATURA . $nome;
+    return match ($tipo) {
+        IMAGETYPE_PNG  => imagepng($mini, $destinazione),
+        IMAGETYPE_WEBP => imagewebp($mini, $destinazione, 80),
+        default        => imagejpeg($mini, $destinazione, 80),
+    };
+}
+
+// File da mostrare nelle schede: la miniatura, oppure la foto originale se la miniatura non c'è.
+function file_miniatura(string $nome): string
+{
+    return is_file(CARTELLA_UPLOAD . PREFISSO_MINIATURA . $nome) ? PREFISSO_MINIATURA . $nome : $nome;
 }
 
 // Testo libero diviso in paragrafi (una riga vuota separa due paragrafi).
@@ -210,8 +265,13 @@ function html_paragrafi(string $testo): string
 
 function elimina_foto(?string $nome): void
 {
+    if ($nome === null || $nome === '') {
+        return;
+    }
     // basename impedisce di uscire dalla cartella degli upload.
-    if ($nome !== null && $nome !== '' && is_file(CARTELLA_UPLOAD . basename($nome))) {
-        unlink(CARTELLA_UPLOAD . basename($nome));
+    foreach ([basename($nome), PREFISSO_MINIATURA . basename($nome)] as $file) {
+        if (is_file(CARTELLA_UPLOAD . $file)) {
+            unlink(CARTELLA_UPLOAD . $file);
+        }
     }
 }
