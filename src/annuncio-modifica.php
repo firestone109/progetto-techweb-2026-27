@@ -36,6 +36,7 @@ $dati = [
 ];
 $scelti_servizi = $id === null ? [] : array_map('intval', array_column(annuncio_servizi($id), 'id'));
 $scelti_animali = $id === null ? [] : array_map('intval', array_column(annuncio_animali($id), 'id'));
+$testi_foto = array_column($foto_esistenti, 'alt', 'id');
 $foto_rimuovi = [];
 $errori = [];
 
@@ -75,6 +76,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errori['foto'] = $errore;
     }
     controlla_testo_alternativo($errori, 'foto_alt', $dati['foto_alt'], $file !== null);
+    $testi_inviati = testi_post('foto_alt_esistenti');
+    foreach (array_keys($testi_foto) as $i => $id_foto) {
+        // La descrizione è una frase sola: gli a capo diventano spazi.
+        $testi_foto[$id_foto] = preg_replace('/\s+/u', ' ', $testi_inviati[$id_foto] ?? $testi_foto[$id_foto]);
+        if (!in_array($id_foto, $foto_rimuovi, true)) {
+            controlla_testo($errori, 'foto_alt_' . $id_foto, $testi_foto[$id_foto], 'Descrizione della foto ' . ($i + 1), 5, 150);
+        }
+    }
     $numero_foto = count($foto_esistenti) - count($foto_rimuovi) + ($file !== null ? 1 : 0);
     if (!isset($errori['foto']) && $numero_foto < 1) {
         $errori['foto'] = 'Foto: aggiungi almeno una foto della casa.';
@@ -85,6 +94,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($errori === []) {
         $id = annuncio_salva($id, $id_utente, $dati, $scelti_servizi, $scelti_animali);
         foto_elimina($id, $foto_rimuovi);
+        foto_descrivi($id, array_diff_key($testi_foto, array_flip($foto_rimuovi)));
         if ($file !== null) {
             foto_aggiungi($id, salva_foto($file, 'annuncio'), $dati['foto_alt']);
         }
@@ -109,10 +119,13 @@ $html_date = $date_bloccate
     ]);
 
 $html_foto = $foto_esistenti === [] ? '' : componente('foto-esistenti', [], [
-    'voci' => implode('', array_map(fn ($f) => componente(
+    'voci' => implode('', array_map(fn ($f, $i) => componente(
         in_array((int) $f['id'], $foto_rimuovi, true) ? 'foto-esistente-scelta' : 'foto-esistente',
-        ['id' => $f['id'], 'file' => $f['file'], 'alt' => $f['alt']]
-    ), $foto_esistenti)),
+        [
+            'id' => $f['id'], 'file' => $f['file'], 'alt' => $f['alt'], 'numero' => $i + 1, 'testo' => $testi_foto[$f['id']],
+            'errore' => $errori['foto_alt_' . $f['id']] ?? '', 'invalido' => isset($errori['foto_alt_' . $f['id']]) ? 'true' : 'false',
+        ]
+    ), $foto_esistenti, array_keys($foto_esistenti))),
 ]);
 
 mostra_pagina([

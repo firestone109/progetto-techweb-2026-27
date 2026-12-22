@@ -14,7 +14,7 @@ Test (elenco completo in TODO.txt):
 NVDA su Windows; VoiceOver o TalkBack su telefono;
 tutto il sito con la sola tastiera;
 Firefox, Chrome ed Edge sul computer, Safari su iPhone o Mac;
-un telefono vero;
+un telefono vero; su iPhone controllare che i campi data (home, filtri, inserimento annuncio) non escano dal riquadro;
 zoom al 200%;
 Color Oracle;
 contrasto elevato di Windows;
