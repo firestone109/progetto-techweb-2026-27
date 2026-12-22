@@ -1,4 +1,12 @@
 # Logica e template non si aprono dal browser: li legge solo il PHP.
-<IfModule mod_authz_core.c>
-    Require all denied
+# A chi ci prova risponde la nostra pagina 404, che non rivela l'esistenza della cartella.
+# Se il server non ha mod_rewrite la cartella resta comunque chiusa, con il codice 403.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^ ../404.php [L]
+</IfModule>
+<IfModule !mod_rewrite.c>
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
 </IfModule>

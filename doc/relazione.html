@@ -360,7 +360,7 @@
                 <li><strong>Palette facile da cambiare</strong>: tutti i colori sono variabili CSS all'inizio di <code>style.css</code>. Lo script <code>doc/strumenti/contrasti.js</code> ricalcola il contrasto di ogni coppia dopo una modifica.</li>
                 <li><strong>Tema chiaro e scuro</strong>: segue l'impostazione del sistema; un pulsante nel menu permette di cambiarlo e la scelta viene ricordata.</li>
                 <li><strong>Tabelle responsive</strong>: sotto i 48em ogni riga diventa una scheda, con le etichette delle colonne prese da <code>data-title</code>.</li>
-                <li><strong>Stampa</strong>: un foglio di stile apposito toglie menu e moduli, usa testo scuro su bianco e scrive l'indirizzo dopo i link.</li>
+                <li><strong>Stampa</strong>: un foglio di stile apposito toglie menu, ricerca e pulsanti e usa testo scuro su bianco, con misure in centimetri e punti. Le schede stanno su due colonne e non vengono tagliate tra due pagine, le tabelle ripetono l'intestazione e i moduli si stampano con i loro campi. Dopo ogni link c'è il suo indirizzo e nel piede quello della pagina.</li>
                 <li>Unità relative, righe di testo di al massimo 40em, interlinea 1,5; animazioni brevi e solo se l'utente non ha chiesto di ridurre il movimento.</li>
             </ul>
 
@@ -381,7 +381,7 @@
                 <li><strong>Foto</strong>: solo JPEG, PNG e WebP, controllati leggendo il contenuto del file e non l'estensione, al massimo 2 MB. Il nome originale non viene mai usato: il file prende un prefisso e 16 cifre esadecimali casuali. Così due foto con lo stesso nome non si sovrascrivono, un nome costruito apposta non può uscire dalla cartella e nessuno può indovinare l'indirizzo delle foto altrui. A dire che cosa mostra la foto, a persone e motori di ricerca, è il testo alternativo obbligatorio.</li>
                 <li><strong>Miniature</strong>: a ogni caricamento PHP crea anche una copia della foto larga 640 px, con lo stesso nome preceduto da <code>mini-</code>, e la raddrizza se il telefono l'ha salvata ruotata. Le schede degli elenchi usano la copia, la pagina dell'annuncio la foto grande. Servono le estensioni <code>gd</code> ed <code>exif</code> di PHP: se mancano, le schede mostrano la foto originale e il sito funziona lo stesso.</li>
                 <li>Dopo ogni salvataggio la pagina rimanda a un'altra pagina (schema <span lang="en">Post/Redirect/Get</span>), così ricaricando non si invia due volte lo stesso modulo.</li>
-                <li>File <code>.htaccess</code> nelle cartelle <code>php/</code> e <code>html/</code> impediscono di aprire dal browser codice e <span lang="en">template</span>.</li>
+                <li>File <code>.htaccess</code> nelle cartelle <code>php/</code> e <code>html/</code> impediscono di aprire dal browser codice e <span lang="en">template</span>: risponde la nostra pagina 404, che non rivela nemmeno che la cartella esiste.</li>
             </ul>
 
             <h3>Immagini e contenuti</h3>
@@ -549,7 +549,7 @@
                     <tr><th scope="row">WAVE</th><td><mark class="da-fare">[pagine provate]</mark></td><td><mark class="da-fare">[errori e avvisi]</mark></td></tr>
                     <tr><th scope="row">Costo per l'utente</th><td><span lang="en">whatdoesmysitecost.com</span>, dopo la pubblicazione</td><td><mark class="da-fare">[costo della homepage in Italia]</mark></td></tr>
                     <tr><th scope="row">Funzioni</th><td>Ogni operazione di creazione, modifica ed eliminazione, anche con dati validi, sul server</td><td><mark class="da-fare">[esito]</mark></td></tr>
-                    <tr><th scope="row">Server tecweb</th><td>Caricamento di una foto e creazione della miniatura, pagine 403 e 404, <code>php/config.php</code> non raggiungibile dal browser, accesso da più computer</td><td><mark class="da-fare">[esito]</mark></td></tr>
+                    <tr><th scope="row">Server tecweb</th><td>Caricamento di una foto e creazione della miniatura, pagina 404, che deve comparire anche aprendo <code>php/config.php</code>, accesso da più computer</td><td><mark class="da-fare">[esito]</mark></td></tr>
                 </tbody>
             </table>
 
@@ -564,6 +564,8 @@
                 <li>Lo stesso difetto riguardava i filtri dell'elenco degli annunci: ora anche loro partono chiusi su telefono.</li>
                 <li>Due testi alternativi dei dati di prova superavano i 150 caratteri della colonna: XAMPP li tagliava a metà frase, un database in modalità rigorosa avrebbe bloccato l'importazione. Li abbiamo accorciati.</li>
                 <li>Le descrizioni ricavate dai testi potevano finire a metà parola: ora si fermano all'ultima parola intera.</li>
+                <li>Aprendo <code>php/</code> o <code>html/</code> dal browser compariva la pagina d'errore di Apache: ora risponde la nostra pagina 404.</li>
+                <li>Nella stampa le tabelle avevano la colonna «Azioni» vuota, i crediti uscivano dal foglio e i moduli risultavano bianchi: abbiamo riscritto il foglio di stile per la stampa controllando ogni tipo di pagina.</li>
                 <li><mark class="da-fare">[aggiungere i problemi emersi dai test da completare]</mark></li>
             </ul>
         </section>

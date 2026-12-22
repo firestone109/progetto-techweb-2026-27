@@ -1,14 +1,23 @@
 /* ==========================================================================
    Home Pals - foglio di stile per la stampa
-   Testo scuro su carta bianca, niente menu e moduli, indirizzo dei link visibile.
+   Testo scuro su carta bianca, niente menu e pulsanti, indirizzo dei link visibile.
+   Indice: 1. Foglio e testo  2. Parti solo a schermo  3. Testata e piede  4. Link
+   5. Schede, passi e riquadri  6. Dettaglio  7. Tabelle  8. Moduli
+   Unità assolute (pt e cm): la carta ha una misura fissa.
    ========================================================================== */
 
+/* 1. Foglio e testo -------------------------------------------------------- */
+@page {
+    margin: 1.4cm 1.8cm;
+}
+
 html {
-    font-family: Georgia, "Times New Roman", Times, serif;
+    color-scheme: light;
+    font-family: "Times New Roman", Times, serif;
     font-size: 12pt;
-    line-height: 1.4;
+    line-height: 1.35;
     color: #000000;
-    background: #FFFFFF;
+    background-color: #FFFFFF;
 }
 
 body {
@@ -18,24 +27,67 @@ body {
 h1,
 h2,
 h3 {
-    font-family: Arial, Helvetica, sans-serif;
+    margin: 0.4cm 0 0.15cm;
+    font-family: Verdana, Arial, Helvetica, sans-serif;
+    line-height: 1.25;
+    color: #17707E;
     page-break-after: avoid;
     break-after: avoid;
 }
 
 h1 {
+    margin-top: 0;
     font-size: 20pt;
 }
 
 h2 {
-    font-size: 15pt;
+    font-size: 14pt;
 }
 
 h3 {
-    font-size: 13pt;
+    font-size: 11pt;
 }
 
-/* Parti utili solo a schermo */
+p,
+li,
+dd {
+    orphans: 3;
+    widows: 3;
+}
+
+p {
+    margin: 0 0 0.25cm;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.sopratitolo,
+.pillola-sopra {
+    margin: 0.5cm 0 0.1cm;
+    font-size: 10pt;
+    font-weight: bold;
+    page-break-after: avoid;
+    break-after: avoid;
+}
+
+/* Titolo e link di una fascia restano nella pagina delle schede che presentano. */
+.fascia-intestazione {
+    page-break-inside: avoid;
+    break-inside: avoid;
+    page-break-after: avoid;
+    break-after: avoid;
+}
+
+.sopratitolo + h1,
+.sopratitolo + h2 {
+    margin-top: 0;
+}
+
+/* 2. Parti utili solo a schermo -------------------------------------------- */
+.solo-schermo,
 .salta-contenuto,
 .menu,
 .menu-pulsante,
@@ -44,19 +96,38 @@ h3 {
 .filtri,
 .indice-sezioni,
 .eroe-illustrazione,
+.numero-404,
 .paginazione,
 .azioni,
-form,
+.tabella [data-title="Azioni"],
+main a[href^="#"],
 .piede-menu,
 .inviti,
 .mostra-password,
-.contatore {
+.contatore,
+.campo-trappola,
+.riepilogo-errori,
+input[type="submit"],
+.campo input[type="file"] {
     display: none;
 }
 
+/* Testi per gli screen reader: su carta ripeterebbero quello che si vede già. */
+.aiuti {
+    display: none;
+}
+
+/* 3. Testata e piede -------------------------------------------------------- */
+.testata {
+    margin-bottom: 0.4cm;
+    padding-bottom: 0.25cm;
+    border-bottom: 1.5pt solid #17707E;
+}
+
 .logo-disegno {
-    height: 1.5cm;
+    display: block;
     width: auto;
+    height: 1.4cm;
 }
 
 .logo-forma {
@@ -67,86 +138,384 @@ form,
     fill: #FFFFFF;
 }
 
-img {
-    max-width: 8cm;
-    height: auto;
-}
-
-.galleria li + li {
-    display: none;
-}
-
-a {
-    color: #000000;
-    text-decoration: underline;
-}
-
-/* Indirizzo dei link nel contenuto, per chi legge su carta */
-main a[href]::after {
-    content: " (" attr(href) ")";
-    font-size: 90%;
-}
-
-main a[href^="#"]::after,
-.card-titolo a::after {
-    content: "";
-}
-
-.griglia-card,
-.passi,
-.recensioni {
-    padding: 0;
-    list-style: none;
-}
-
-.card,
-.passo,
-.recensione,
-.riquadro,
-tr {
+.piede {
+    margin-top: 0.8cm;
+    padding-top: 0.25cm;
+    border-top: 1.5pt solid #17707E;
+    font-size: 9pt;
+    page-break-before: avoid;
+    break-before: avoid;
     page-break-inside: avoid;
     break-inside: avoid;
 }
 
+.piede p {
+    margin: 0 0 0.1cm;
+}
+
+.piede .piede-marchio {
+    float: left;
+    margin-right: 0.2cm;
+    font-weight: bold;
+}
+
+/* 4. Link: dopo il testo compare l'indirizzo, per chi legge su carta ---------- */
+a {
+    color: #1B6F9A;
+    text-decoration: underline;
+}
+
+main a:link::after,
+main a:visited::after {
+    display: inline-block;
+    max-width: 100%;
+    margin-left: 0.1cm;
+    content: "[" attr(href) "]";
+    font-family: "Times New Roman", Times, serif;
+    font-size: 9pt;
+    font-weight: normal;
+    color: #333333;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+/* L'indirizzo di posta si legge già nel testo del link. */
+main a[href^="mailto:"]::after {
+    content: none;
+}
+
+/* 5. Schede, passi e riquadri -------------------------------------------------
+   Blocchi affiancati con inline-block: nessun browser li taglia tra due pagine. */
+.griglia-card,
+.passi,
+.recensioni,
+.chip-lista,
+.galleria,
+.foto-esistenti,
+.caselle {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Ogni fila di schede vale una riga di testo: può restare da sola in fondo alla pagina. */
+.griglia-card {
+    orphans: 1;
+    widows: 1;
+}
+
+.griglia-card > li {
+    display: inline-block;
+    width: 47.5%;
+    margin: 0.2cm 1.5% 0.3cm 0;
+    vertical-align: top;
+}
+
+.card,
 .recensione,
 .riquadro {
-    margin-bottom: 0.5cm;
     padding: 0.3cm;
-    border: 1pt solid #000000;
+    border: 1pt solid #17707E;
+    border-radius: 0.2cm;
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+.card-immagine img {
+    display: block;
+    width: 100%;
+    height: 3.7cm;
+    object-fit: cover;
+}
+
+/* Gli animali hanno poco testo: la foto sta a sinistra e la scheda resta bassa. */
+.card-animale {
+    display: grid;
+    grid-template-columns: 2.3cm 1fr;
+    column-gap: 0.4cm;
+}
+
+.card-animale .card-immagine img {
+    height: 2.3cm;
+}
+
+.card-titolo {
+    margin-top: 0.25cm;
+}
+
+main .card-titolo a[href]::after {
+    width: 100%;
+    margin: 0.05cm 0 0;
+}
+
+.card-dettaglio {
+    margin-bottom: 0.1cm;
 }
 
 .stato,
 .chip {
+    display: inline-block;
+    padding: 0 0.2cm;
+    border: 0.75pt solid #000000;
+    border-radius: 0.2cm;
+    font-size: 10pt;
+}
+
+.card .stato {
+    margin-top: 0.2cm;
+}
+
+.passo {
+    display: inline-block;
+    width: 31%;
+    margin-right: 1.5%;
+    vertical-align: top;
+}
+
+.passo-numero {
+    display: block;
+    width: 0.8cm;
+    border: 1.5pt solid #17707E;
+    border-radius: 0.5cm;
+    font-weight: bold;
+    line-height: 0.8cm;
+    text-align: center;
+    color: #17707E;
+}
+
+.passo h3 {
+    margin-top: 0.2cm;
+}
+
+.recensione,
+.riquadro {
+    margin: 0.3cm 0;
+}
+
+.recensione h3,
+.riquadro h2 {
+    margin-top: 0;
+}
+
+.recensione-testo {
+    margin: 0;
+    font-style: italic;
+}
+
+.recensione p {
+    margin-bottom: 0.1cm;
+}
+
+.recensione p:last-child,
+.riquadro > p:last-child {
+    margin-bottom: 0;
+}
+
+.avviso {
+    padding: 0.2cm 0.3cm;
     border: 1pt solid #000000;
-    padding: 0 0.15cm;
+    font-weight: bold;
+}
+
+/* 6. Dettaglio: foto a sinistra e testo accanto -------------------------------- */
+.galleria,
+.foto-dettaglio {
+    float: left;
+    width: 7.6cm;
+    margin: 0.1cm 0.7cm 0.4cm 0;
+}
+
+/* Della galleria basta la prima foto. */
+.galleria li + li {
+    display: none;
+}
+
+.galleria img {
+    display: block;
+}
+
+.foto-profilo {
+    float: left;
+    width: 2.6cm;
+    margin: 0 0.5cm 0.4cm 0;
+}
+
+.persona .foto-profilo {
+    width: 2cm;
+    margin-bottom: 0;
+}
+
+/* Il riquadro contiene la foto anche se il testo accanto è più corto. */
+.scheda-persona {
+    display: flow-root;
+}
+
+.dettaglio-principale .sezione + .sezione,
+.dettaglio-laterale,
+.intestazione-profilo + .dettaglio-layout {
+    clear: both;
+}
+
+.avatar {
+    display: none;
+}
+
+/* La griglia non passa sotto la foto: resta accanto o va a capo intera. */
+.dati {
+    display: grid;
+    grid-template-columns: 3.6cm 1fr;
+    margin: 0.2cm 0;
 }
 
 .dati dt {
     font-weight: bold;
 }
 
+.dati dd {
+    margin: 0;
+}
+
+.dati ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.dati li {
+    display: inline;
+}
+
+.dati li:not(:last-child)::after {
+    content: ", ";
+}
+
+.domande dt {
+    margin-top: 0.25cm;
+    font-weight: bold;
+    page-break-after: avoid;
+    break-after: avoid;
+}
+
+.domande dd {
+    margin: 0;
+}
+
+/* 7. Tabelle: l'intestazione si ripete su ogni pagina e le righe restano intere ---- */
 .tabella {
     width: 100%;
     border-collapse: collapse;
+    font-size: 10pt;
+}
+
+.tabella thead {
+    display: table-header-group;
+}
+
+.tabella thead th {
+    border-bottom: 1.5pt solid #17707E;
+    color: #17707E;
+}
+
+.tabella tr {
+    page-break-inside: avoid;
+    break-inside: avoid;
 }
 
 .tabella th,
 .tabella td {
-    padding: 0.15cm;
-    border: 1pt solid #000000;
+    padding: 0.12cm 0.15cm;
+    border: 0.75pt solid #5E7C83;
     text-align: left;
+    vertical-align: top;
+    overflow-wrap: break-word;
 }
 
-.aiuti {
-    position: absolute;
-    left: -999em;
-    width: 1px;
-    overflow: hidden;
+.tabella [data-title="Voto"] {
     white-space: nowrap;
 }
 
-.piede {
-    margin-top: 1cm;
-    border-top: 1pt solid #000000;
+main .tabella a[href]::after {
+    font-size: 8pt;
+}
+
+/* Gli indirizzi degli altri siti sono lunghi: vanno a capo sotto il testo del link. */
+main .tabella a[href^="http"]::after {
+    width: 100%;
+    margin-left: 0;
+}
+
+.tabella .stato {
+    padding: 0;
+    border: 0;
+}
+
+/* 8. Moduli: si stampano le etichette e quello che c'è scritto nei campi ----------- */
+fieldset {
+    margin: 0 0 0.4cm;
+    padding: 0.3cm;
+    border: 1pt solid #17707E;
+    border-radius: 0.2cm;
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+legend {
+    padding: 0 0.15cm;
+    font-weight: bold;
+    color: #17707E;
+}
+
+.campo {
+    margin-bottom: 0.3cm;
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+/* Un file non si sceglie su carta. */
+.campo:has(input[type="file"]) {
+    display: none;
+}
+
+.campo label {
+    display: block;
+    font-weight: bold;
+}
+
+.obbligatorio {
+    font-weight: normal;
+}
+
+.suggerimento,
+.errore-campo {
+    display: block;
     font-size: 9pt;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    display: block;
+    width: 100%;
+    min-height: 0.8cm;
+    padding: 0.1cm 0.2cm;
+    border: 0.75pt solid #5E7C83;
+    box-sizing: border-box;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 11pt;
+    color: #000000;
+    background-color: #FFFFFF;
+    appearance: none;
+    resize: none;
+}
+
+.caselle {
+    columns: 2;
+}
+
+.campo input::placeholder {
+    color: transparent;
+}
+
+.foto-esistenti img {
+    width: 4cm;
 }

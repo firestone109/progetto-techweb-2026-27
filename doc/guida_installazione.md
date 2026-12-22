@@ -150,7 +150,7 @@ Dopo ogni installazione, aprire `http://tecweb.studenti.math.unipd.it/nome_utent
 4. dall'area personale, **conferma** una richiesta ricevuta e **scrivi** una recensione;
 5. **Esci**, accedi con `admin`/`admin` e apri **Amministrazione**;
 6. apri un indirizzo inesistente, per esempio `annuncio.php?id=99999`: deve comparire la pagina "Pagina non trovata";
-7. apri `.../php/config.php` e `.../html/template/pagina.html` dal browser: devono dare errore 403. Se il server ignora i `.htaccess`, `config.php` mostra una pagina vuota (la password non compare mai) e `pagina.html` mostra il template grezzo: non è grave, ma va segnalato in relazione;
+7. apri `.../php/config.php` e `.../html/template/pagina.html` dal browser: deve comparire la nostra pagina "Pagina non trovata" (codice 404). Se il server non ha `mod_rewrite` compare l'errore 403 di Apache: le cartelle sono comunque chiuse. Se il server ignora i `.htaccess`, `config.php` mostra una pagina vuota (la password non compare mai) e `pagina.html` mostra il template grezzo: non è grave, ma va segnalato in relazione;
 8. ricarica una pagina con il tema scuro attivato dal pulsante del menu: la scelta deve restare.
 
 Alla fine, reimportare `struttura.sql` e `popolamento.sql` per consegnare il sito con i dati di prova puliti.
