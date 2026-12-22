@@ -49,19 +49,20 @@
             {{caselle_animali}}
         </fieldset>
 
+        {{foto_esistenti}}
+
         <fieldset>
-            <legend>Foto</legend>
+            <legend>{{legenda_foto}}</legend>
             <p class="suggerimento">Almeno una foto e al massimo 6. Formati JPEG, PNG o WebP, fino a 2 MB.</p>
-            {{foto_esistenti}}
             <div class="campo">
                 <label for="foto">{{etichetta_foto}}</label>
                 <input type="file" id="foto" name="foto" accept="image/jpeg,image/png,image/webp" data-max-byte="2097152" data-obbligatorio="{{foto_richiesta}}" data-msg-required="Foto: aggiungi almeno una foto della casa." data-msg-invalid="La foto deve essere in formato JPEG, PNG o WebP." data-msg-peso="La foto supera i 2 MB: scegline una più leggera." aria-describedby="errore-foto" aria-invalid="{{invalido_foto}}" />
                 <span class="errore-campo" id="errore-foto">{{errore_foto}}</span>
             </div>
             <div class="campo">
-                <label for="foto_alt">Descrizione della foto <span class="obbligatorio">(obbligatoria se carichi una foto)</span></label>
+                <label for="foto_alt">{{etichetta_foto_alt}} <span class="obbligatorio">(obbligatoria se carichi una foto)</span></label>
                 <span class="suggerimento" id="aiuto-foto_alt">Da 5 a 150 caratteri: serve a chi non può vedere l'immagine. Descrivi cosa mostra, per esempio: Soggiorno con divano chiaro e finestra sul cortile.</span>
-                <input type="text" id="foto_alt" name="foto_alt" value="{{foto_alt}}" minlength="5" maxlength="150" data-obbligatorio-se="foto" data-msg-required="Compila il campo Descrizione della foto." data-msg-lunghezza="Descrizione della foto: scrivi da 5 a 150 caratteri." aria-describedby="aiuto-foto_alt errore-foto_alt" aria-invalid="{{invalido_foto_alt}}" />
+                <input type="text" id="foto_alt" name="foto_alt" value="{{foto_alt}}" minlength="5" maxlength="150" data-obbligatorio-se="foto" data-msg-required="Compila il campo {{etichetta_foto_alt}}." data-msg-lunghezza="{{etichetta_foto_alt}}: scrivi da 5 a 150 caratteri." aria-describedby="aiuto-foto_alt errore-foto_alt" aria-invalid="{{invalido_foto_alt}}" />
                 <span class="errore-campo" id="errore-foto_alt">{{errore_foto_alt}}</span>
             </div>
         </fieldset>

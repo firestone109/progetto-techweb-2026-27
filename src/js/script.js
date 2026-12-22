@@ -303,11 +303,36 @@
             }
         });
 
+        // Se si esce dal campo premendo un pulsante o un link, il messaggio cambia solo dopo il clic:
+        // cambiandolo subito la pagina si sposterebbe e il clic andrebbe a vuoto.
+        let clicInCorso = false;
+        let daControllare = null;
+
+        function controllaUscita(campo) {
+            mostraErrore(campo, controlla(campo), "errore-" + campo.id);
+        }
+
+        document.addEventListener("mousedown", function (evento) {
+            clicInCorso = evento.target.closest("a, button, input[type='submit']") !== null;
+        });
+        document.addEventListener("mouseup", function () {
+            clicInCorso = false;
+            if (daControllare) {
+                window.setTimeout(controllaUscita, 0, daControllare);
+                daControllare = null;
+            }
+        });
+
         // Controllo all'uscita dal campo, solo dopo che l'utente l'ha modificato.
         form.addEventListener("change", function (evento) {
             const campo = evento.target;
-            if (campo.id && campiDi(form).indexOf(campo) !== -1) {
-                mostraErrore(campo, controlla(campo), "errore-" + campo.id);
+            if (!campo.id || campiDi(form).indexOf(campo) === -1) {
+                return;
+            }
+            if (clicInCorso) {
+                daControllare = campo;
+            } else {
+                controllaUscita(campo);
             }
         });
     }

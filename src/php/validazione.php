@@ -99,12 +99,13 @@ function controlla_password(array &$errori, string $campo, string $valore, strin
     controlla_formato($errori, $campo, $valore, $etichetta, RE_PASSWORD, MSG_PASSWORD);
 }
 
-function controlla_testo_alternativo(array &$errori, string $campo, string $valore, bool $c_e_foto): void
+function controlla_testo_alternativo(array &$errori, string $campo, string $valore, bool $c_e_foto,
+                                     string $etichetta = 'Descrizione della foto'): void
 {
     if ($c_e_foto) {
-        controlla_testo($errori, $campo, $valore, 'Descrizione della foto', 5, 150);
+        controlla_testo($errori, $campo, $valore, $etichetta, 5, 150);
     } elseif ($valore !== '') {
-        controlla_testo($errori, $campo, $valore, 'Descrizione della foto', 5, 150, false);
+        controlla_testo($errori, $campo, $valore, $etichetta, 5, 150, false);
     }
 }
 

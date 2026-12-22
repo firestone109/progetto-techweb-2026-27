@@ -24,6 +24,8 @@ $tipi = tipi_alloggio();
 $servizi = servizi_tutti();
 $miei_animali = animali_di_utente($id_utente);
 $foto_esistenti = $id === null ? [] : annuncio_foto($id);
+// Le foto già caricate hanno ciascuna la propria descrizione: questo campo riguarda solo quella da aggiungere.
+$etichetta_foto_alt = $foto_esistenti === [] ? 'Descrizione della foto' : 'Descrizione della nuova foto';
 
 $dati = [
     'titolo'      => $annuncio['titolo'] ?? '',
@@ -75,7 +77,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($file !== null && ($errore = errore_foto($file)) !== null) {
         $errori['foto'] = $errore;
     }
-    controlla_testo_alternativo($errori, 'foto_alt', $dati['foto_alt'], $file !== null);
+    controlla_testo_alternativo($errori, 'foto_alt', $dati['foto_alt'], $file !== null, $etichetta_foto_alt);
     $testi_inviati = testi_post('foto_alt_esistenti');
     foreach (array_keys($testi_foto) as $i => $id_foto) {
         // La descrizione è una frase sola: gli a capo diventano spazi.
@@ -146,7 +148,9 @@ mostra_pagina([
         'descrizione'    => $dati['descrizione'],
         'foto_alt'       => $dati['foto_alt'],
         'foto_richiesta' => $foto_esistenti === [] ? 'si' : 'no',
-        'etichetta_foto' => $foto_esistenti === [] ? 'Foto della casa (obbligatoria)' : 'Aggiungi una foto',
+        'legenda_foto'   => $foto_esistenti === [] ? 'Foto' : 'Aggiungi una foto',
+        'etichetta_foto' => $foto_esistenti === [] ? 'Foto della casa (obbligatoria)' : 'Nuova foto (facoltativa)',
+        'etichetta_foto_alt' => $etichetta_foto_alt,
         'testo_invio'    => $annuncio === null ? 'Pubblica l\'annuncio' : 'Salva le modifiche',
     ] + $stato, [
         'riepilogo'       => riepilogo_errori($errori),

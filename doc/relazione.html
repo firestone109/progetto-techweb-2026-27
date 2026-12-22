@@ -501,6 +501,7 @@
                     <tr><th scope="row">Leggibilità</th><td>Indice Gulpease del testo di 7 pagine</td><td>Annuncio 86, profilo 85, elenco annunci 82, <span lang="en">homepage</span> 80, Come funziona 75, Crediti 62, Accessibilità 60</td></tr>
                     <tr><th scope="row">SEO e link</th><td>Scansione automatica di 61 indirizzi interni</td><td>Titoli e descrizioni nei limiti, nessun link rotto</td></tr>
                     <tr><th scope="row">Dati anomali</th><td>Circa 900 richieste automatiche da visitatore, <code>user</code> e <code>admin</code>: elenchi al posto di testi, byte non validi, numeri enormi, date impossibili, codice HTML; database in modalità rigorosa</td><td>3 cause di errore 500 trovate e corrette; nella ripetizione nessun errore</td></tr>
+                    <tr><th scope="row">Separazione tra struttura, presentazione e comportamento</th><td>Ricerca nei sorgenti HTML, CSS, JavaScript e PHP; nel browser, elementi con <code>style</code> o gestori di eventi dopo aver usato menu, tema, filtri, password ed errori dei moduli</td><td>Nessuno stile, evento o script scritto nell'HTML; il JavaScript cambia solo classi e attributi; nessun <span lang="en">tag</span> HTML nei file PHP</td></tr>
                     <tr><th scope="row">Validazione dei moduli</th><td>Stessi dati errati inviati con e senza JavaScript</td><td>Stessi messaggi</td></tr>
                 </tbody>
             </table>
@@ -579,6 +580,8 @@
                 <li>Su telefono il link «Come funziona l'<span lang="en">house sitting</span>» si spezzava in colonne, perché era un contenitore <span lang="en">Flexbox</span> e ogni parte del testo diventava una colonna: ora scorre come testo normale.</li>
                 <li>Senza fogli di stile i tre passi della <span lang="en">homepage</span> avevano il numero doppio: ora lo genera il CSS.</li>
                 <li>I suggerimenti dentro i campi di ricerca sparivano appena si scriveva: li abbiamo sostituiti con etichette sempre visibili e un aiuto sotto i campi.</li>
+                <li>Nella modifica di un annuncio il campo "Descrizione della foto" sembrava aver perso il testo già scritto: era il campo per una foto nuova, nello stesso riquadro delle foto salvate. Ora le foto già caricate, con le loro descrizioni, hanno un riquadro proprio e l'altro si chiama "Aggiungi una foto".</li>
+                <li>Correggendo l'ultimo campo sbagliato e premendo subito il pulsante di invio, il primo clic andava a vuoto: il messaggio di errore spariva durante il clic e il pulsante si spostava. Ora il messaggio cambia solo a clic finito.</li>
                 <li><mark class="da-fare">[aggiungere i problemi emersi dai test da completare]</mark></li>
             </ul>
         </section>
