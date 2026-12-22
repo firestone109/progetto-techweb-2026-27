@@ -102,6 +102,13 @@ function testo_get(string $nome): string
     return pulisci_testo($_GET[$nome] ?? '');
 }
 
+// Testi di più campi con lo stesso nome (name="campo[chiave]"): [chiave => testo].
+function testi_post(string $nome): array
+{
+    $valori = $_POST[$nome] ?? [];
+    return is_array($valori) ? array_map('pulisci_testo', $valori) : [];
+}
+
 // Elenco di interi da una casella multipla (name="campo[]").
 function interi_post(string $nome): array
 {

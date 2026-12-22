@@ -30,6 +30,10 @@ Il 100 della SEO su `annunci.php` richiede `url_sito` compilato in `php/config.p
 
 Prima delle miniature e dei filtri già chiusi, `annunci.php` aveva 81 di prestazioni, foto principale dopo 5,0 s e 1.332 KB; ora 94, 3,0 s e 632 KB (mediana di tre misure alternate).
 
+**Solo stili del browser** (senza CSS), provata su home, elenco, registrazione e 404: contenuti in ordine, nessun numero doppio, nessuno scorrimento orizzontale.
+
+**Da provare su un iPhone:** i campi data di home, filtri e inserimento annuncio non devono uscire dal riquadro. La correzione segue il difetto WebKit 301648, che non si può riprodurre con Chrome.
+
 **Miniature**, provate con `gd` ed `exif` attivi: foto ruotate dal telefono, PNG e WebP trasparenti, foto piccola, foto oltre 16 milioni di pixel, caricamento ed eliminazione dal sito. Senza `gd` le schede usano la foto originale.
 
 **Da provare sul server:** `php/config.php` e `html/pages/home.html` devono mostrare la nostra pagina 404. Lo fa `.htaccess`, che il server integrato di PHP ignora: la prova in locale è stata fatta con l'Apache di XAMPP, con il sito in una sottocartella e con un indirizzo del tipo `/~gruppo`. Senza `mod_rewrite` le cartelle restano chiuse con il 403 di Apache.

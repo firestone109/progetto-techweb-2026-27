@@ -13,10 +13,10 @@
 :root {
     color-scheme: light dark;
 
-    --colore-sfondo: #FFFFFF;
+    --colore-sfondo: #FBF8F2;
     --colore-sfondo-tenue: #EAF8FB;
     --colore-sfondo-campo: #F3FAFC;
-    --colore-superficie: #FFFFFF;
+    --colore-superficie: #FFFDF9;
     --colore-testo: #0F2A30;
     --colore-testo-tenue: #4B6369;
     --colore-bordo: #CDEBF1;
@@ -27,7 +27,6 @@
     --colore-primario-chiaro: #A1E4F1;
     --colore-accento: #FFBAB4;
     --colore-su-accento: #0F2A30;
-    --colore-accento-chiaro: #FFF1EF;
     --colore-accento-testo: #9A4239;
     --colore-evidenza-testo: #17707E;
     --colore-chip-sfondo: #FFF1EF;
@@ -36,7 +35,6 @@
     --colore-su-scuro: #FFFFFF;
     --colore-invito-scuro: #0F2A30;
     --colore-su-invito-scuro: #FFFFFF;
-    --colore-sopratitolo-invito: #FFBAB4;
 
     --colore-link: #1B6F9A;
     --colore-link-visitato: #2E0A3F;
@@ -82,7 +80,6 @@
     --colore-primario-chiaro: #1C4A53;
     --colore-accento: #FFBAB4;
     --colore-su-accento: #0B1B1F;
-    --colore-accento-chiaro: #2B1B1E;
     --colore-accento-testo: #FFBAB4;
     --colore-evidenza-testo: #5AD1E5;
     --colore-chip-sfondo: #2B1B1E;
@@ -91,7 +88,6 @@
     --colore-su-scuro: #0B1B1F;
     --colore-invito-scuro: #163238;
     --colore-su-invito-scuro: #EAF7F9;
-    --colore-sopratitolo-invito: #FFBAB4;
 
     --colore-link: #1498B3;
     --colore-link-visitato: #FBEDFF;
@@ -123,7 +119,6 @@
         --colore-primario-chiaro: #1C4A53;
         --colore-accento: #FFBAB4;
         --colore-su-accento: #0B1B1F;
-        --colore-accento-chiaro: #2B1B1E;
         --colore-accento-testo: #FFBAB4;
         --colore-evidenza-testo: #5AD1E5;
         --colore-chip-sfondo: #2B1B1E;
@@ -132,7 +127,6 @@
         --colore-su-scuro: #0B1B1F;
         --colore-invito-scuro: #163238;
         --colore-su-invito-scuro: #EAF7F9;
-        --colore-sopratitolo-invito: #FFBAB4;
 
         --colore-link: #1498B3;
         --colore-link-visitato: #FBEDFF;
@@ -187,6 +181,8 @@ body {
     font-family: var(--font-testo);
     font-size: 1.0625em;
     line-height: 1.55;
+    /* Niente legature: in "notti" le due t restano separate e più facili da leggere. */
+    font-variant-ligatures: no-common-ligatures;
     /* Le parole troppo lunghe (indirizzi email, link) vanno a capo invece di uscire
        dallo schermo, anche con la spaziatura del testo aumentata (criterio 1.4.12). */
     overflow-wrap: break-word;
@@ -497,13 +493,21 @@ b {
 
 .ricerca-barra {
     display: flex;
-    flex: 0 1 19em;
+    flex: 0 1 27em;
+    flex-wrap: wrap;
+    align-items: center;
     gap: 0.45em;
     margin: 0;
 }
 
+.ricerca-barra label {
+    font-size: 0.9em;
+    font-weight: 700;
+}
+
 .ricerca-barra input[type="search"] {
-    flex: 1 1 auto;
+    flex: 1 1 8em;
+    width: auto;
     min-width: 0;
     min-height: 2.6em;
     padding: 0.25em 0.8em;
@@ -673,40 +677,18 @@ b {
     margin: 0;
 }
 
+/* inline-block e non flex: con flex ogni parte del testo diventerebbe una colonna.
+   Lo spazio unificatore tiene la freccia attaccata all'ultima parola. */
 .link-freccia {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.6em;
+    display: inline-block;
+    padding: 0.5em 0;
     font-weight: 800;
 }
 
 .link-freccia::after {
-    content: "→";
-    margin-left: 0.45em;
+    content: "\00A0→";
 }
 
-.sopratitolo {
-    margin-bottom: 0.85em;
-    font-size: 0.85em;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--colore-evidenza-testo);
-}
-
-.pillola-sopra {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55em;
-    padding: 0.55em 1.15em;
-    border-radius: var(--raggio-pillola);
-    background-color: var(--colore-accento-chiaro);
-    color: var(--colore-chip-testo);
-    font-size: 0.85em;
-    font-weight: 800;
-}
-
-.pillola-sopra::before,
 .punti-fiducia li::before,
 .numero-zampa::before {
     content: "";
@@ -1415,6 +1397,11 @@ b {
     color: var(--colore-testo-tenue);
 }
 
+.ricerca-rapida .suggerimento {
+    margin: 0.7em 0 0;
+    padding: 0 0.25em;
+}
+
 .ricerca-invio {
     flex: 1 1 100%;
     display: flex;
@@ -1452,9 +1439,11 @@ b {
     margin: 1.9em 0;
     padding: 0;
     list-style: none;
+    counter-reset: passo;
 }
 
 .passo {
+    counter-increment: passo;
     display: flex;
     flex-direction: column;
     gap: 0.8em;
@@ -1473,7 +1462,9 @@ b {
     color: var(--colore-testo-tenue);
 }
 
-.passo-numero {
+/* Il numero viene dal foglio di stile: senza CSS resta quello dell'elenco, una volta sola. */
+.passo::before {
+    content: counter(passo);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1487,12 +1478,12 @@ b {
     font-weight: 600;
 }
 
-.passo:nth-child(2) .passo-numero {
+.passo:nth-child(2)::before {
     background-color: var(--colore-primario-chiaro);
     color: var(--colore-testo);
 }
 
-.passo:nth-child(3) .passo-numero {
+.passo:nth-child(3)::before {
     background-color: var(--colore-primario);
     color: var(--colore-su-primario);
 }
@@ -1535,16 +1526,8 @@ b {
     margin-top: auto;
 }
 
-.invito .sopratitolo {
-    margin: 0;
-}
-
 .invito-primario {
     background-color: var(--colore-primario);
-    color: var(--colore-su-primario);
-}
-
-.invito-primario .sopratitolo {
     color: var(--colore-su-primario);
 }
 
@@ -1552,10 +1535,6 @@ b {
     border: 2px solid var(--colore-bordo);
     background-color: var(--colore-invito-scuro);
     color: var(--colore-su-invito-scuro);
-}
-
-.invito-scuro .sopratitolo {
-    color: var(--colore-sopratitolo-invito);
 }
 
 /* 7. Form -------------------------------------------------------------------- */
@@ -1634,9 +1613,19 @@ textarea {
     resize: vertical;
 }
 
-::placeholder {
-    color: var(--colore-testo-tenue);
-    opacity: 1;
+/* Safari su iPhone somma i margini interni alla larghezza dei campi data, che così escono
+   dal riquadro (difetto WebKit 301648): senza l'aspetto nativo la larghezza è rispettata. */
+input[type="date"] {
+    -webkit-appearance: none;
+    appearance: none;
+    min-width: 0;
+    max-width: 100%;
+    text-align: left;
+}
+
+input[type="date"]::-webkit-date-and-time-value {
+    margin: 0;
+    text-align: left;
 }
 
 [aria-invalid="true"] {
@@ -1736,6 +1725,10 @@ input[type="radio"] {
     list-style: none;
 }
 
+.foto-esistenti .campo {
+    margin: 0.7em 0;
+}
+
 .foto-esistenti img {
     width: 100%;
     aspect-ratio: 4 / 3;
@@ -1743,8 +1736,8 @@ input[type="radio"] {
     border-radius: var(--raggio-piccolo);
 }
 
-.foto-esistenti label {
-    display: flex;
+.foto-esistenti .scelta-foto {
+    display: inline-flex;
     align-items: center;
     gap: 0.45em;
     margin-top: 0.45em;
@@ -1887,7 +1880,7 @@ input[type="radio"] {
 
     .foto-esistenti {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.4em), 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 14em), 1fr));
     }
 }
 
@@ -2009,15 +2002,7 @@ input[type="radio"] {
         height: 26.5em;
         margin-left: -9.9em;
         border-radius: 10.5em 10.5em 2.35em 2.35em;
-        background-color: var(--colore-primario-chiaro);
-    }
-
-    .eroe-arco img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        border-radius: inherit;
-        object-fit: cover;
+        background: var(--colore-primario-chiaro) url("../assets/img/cane-e-gatto.jpg") center / cover no-repeat;
     }
 
     .piede-colonne {

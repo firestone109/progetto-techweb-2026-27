@@ -263,6 +263,14 @@ function foto_aggiungi(int $annuncio_id, string $file, string $alt): void
         'issi', [$annuncio_id, $file, $alt, $ordine]);
 }
 
+// Cambia la descrizione solo alle foto che appartengono all'annuncio: [id => testo].
+function foto_descrivi(int $annuncio_id, array $testi): void
+{
+    foreach ($testi as $id_foto => $alt) {
+        db_esegui('UPDATE foto_annuncio SET alt = ? WHERE id = ? AND annuncio_id = ?', 'sii', [$alt, $id_foto, $annuncio_id]);
+    }
+}
+
 // Elimina solo foto che appartengono all'annuncio indicato.
 function foto_elimina(int $annuncio_id, array $ids_foto): void
 {

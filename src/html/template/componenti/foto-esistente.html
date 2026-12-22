@@ -1,5 +1,10 @@
 <li>
     <img src="assets/upload/{{file}}" alt="{{alt}}" width="320" height="240" />
+    <div class="campo">
+        <label for="foto_alt_{{id}}">Descrizione della foto {{numero}} <span class="obbligatorio">(obbligatoria)</span></label>
+        <textarea id="foto_alt_{{id}}" name="foto_alt_esistenti[{{id}}]" rows="5" cols="25" required="required" minlength="5" maxlength="150" data-salvo-se="rimuovi-{{id}}" data-msg-required="Compila il campo Descrizione della foto {{numero}}." data-msg-lunghezza="Descrizione della foto {{numero}}: scrivi da 5 a 150 caratteri." aria-describedby="aiuto-foto_esistenti errore-foto_alt_{{id}}" aria-invalid="{{invalido}}">{{testo}}</textarea>
+        <span class="errore-campo" id="errore-foto_alt_{{id}}">{{errore}}</span>
+    </div>
     <input type="checkbox" id="rimuovi-{{id}}" name="foto_rimuovi[]" value="{{id}}" />
-    <label for="rimuovi-{{id}}">Rimuovi questa foto<span class="aiuti">: {{alt}}</span></label>
+    <label class="scelta-foto" for="rimuovi-{{id}}">Rimuovi la foto {{numero}}</label>
 </li>

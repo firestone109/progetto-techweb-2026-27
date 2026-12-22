@@ -64,26 +64,12 @@ img {
     height: auto;
 }
 
-.sopratitolo,
-.pillola-sopra {
-    margin: 0.5cm 0 0.1cm;
-    font-size: 10pt;
-    font-weight: bold;
-    page-break-after: avoid;
-    break-after: avoid;
-}
-
 /* Titolo e link di una fascia restano nella pagina delle schede che presentano. */
 .fascia-intestazione {
     page-break-inside: avoid;
     break-inside: avoid;
     page-break-after: avoid;
     break-after: avoid;
-}
-
-.sopratitolo + h1,
-.sopratitolo + h2 {
-    margin-top: 0;
 }
 
 /* 2. Parti utili solo a schermo -------------------------------------------- */
@@ -272,7 +258,13 @@ main .card-titolo a[href]::after {
     vertical-align: top;
 }
 
-.passo-numero {
+.passi {
+    counter-reset: passo;
+}
+
+.passo::before {
+    counter-increment: passo;
+    content: counter(passo);
     display: block;
     width: 0.8cm;
     border: 1.5pt solid #17707E;
@@ -510,10 +502,6 @@ legend {
 
 .caselle {
     columns: 2;
-}
-
-.campo input::placeholder {
-    color: transparent;
 }
 
 .foto-esistenti img {

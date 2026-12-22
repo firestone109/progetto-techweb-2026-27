@@ -358,6 +358,8 @@
             <ul>
                 <li><strong><span lang="en">Mobile first</span></strong>: lo stile di base è per i telefoni; due <span lang="en">media query</span> in <code>em</code> (40em e 64em) aggiungono le colonne per tablet e computer. <span lang="en">Grid</span> per lo scheletro e per le griglie di schede, <span lang="en">Flexbox</span> per menu, righe dei moduli e piè di pagina.</li>
                 <li><strong>Palette facile da cambiare</strong>: tutti i colori sono variabili CSS all'inizio di <code>style.css</code>. Lo script <code>doc/strumenti/contrasti.js</code> ricalcola il contrasto di ogni coppia dopo una modifica.</li>
+                <li><strong>Sfondo panna</strong> nel tema chiaro, non bianco puro: il contrasto massimo affatica la vista, soprattutto a chi ha dislessia.</li>
+                <li><strong>Caratteri</strong>: Nunito per i testi e Fredoka solo per i titoli. In Nunito la I maiuscola, la l minuscola e l'1 sono diversi, e così la O e lo zero. Le legature sono disattivate, perché univano le due t di parole come «notti».</li>
                 <li><strong>Tema chiaro e scuro</strong>: segue l'impostazione del sistema; un pulsante nel menu permette di cambiarlo e la scelta viene ricordata.</li>
                 <li><strong>Tabelle responsive</strong>: sotto i 48em ogni riga diventa una scheda, con le etichette delle colonne prese da <code>data-title</code>.</li>
                 <li><strong>Stampa</strong>: un foglio di stile apposito toglie menu, ricerca e pulsanti e usa testo scuro su bianco, con misure in centimetri e punti. Le schede stanno su due colonne e non vengono tagliate tra due pagine, le tabelle ripetono l'intestazione e i moduli si stampano con i loro campi. Dopo ogni link c'è il suo indirizzo e nel piede quello della pagina.</li>
@@ -397,8 +399,8 @@
 
             <h3>Percepibile</h3>
             <ul>
-                <li>Ogni foto ha un testo alternativo che descrive ciò che mostra, mai ripetuto nella stessa pagina; chi carica una foto deve scriverlo. Le icone decorative sono nel CSS.</li>
-                <li>Contrasto di almeno 4,5:1 per tutti i testi e di almeno 3:1 per bordi dei campi e indicatore del <span lang="en">focus</span>, in entrambi i temi (34 coppie verificate, elenco in <code>doc/contrasti.md</code>).</li>
+                <li>Ogni foto ha un testo alternativo che descrive ciò che mostra, mai ripetuto nella stessa pagina; chi carica una foto deve scriverlo. Può correggere il testo anche dopo, senza caricare di nuovo la foto. Le icone e la foto del cane e del gatto in <span lang="en">homepage</span> sono decorative, quindi stanno nel CSS; su telefono quella foto non viene nemmeno scaricata.</li>
+                <li>Contrasto di almeno 4,5:1 per tutti i testi e di almeno 3:1 per bordi dei campi e indicatore del <span lang="en">focus</span>, in entrambi i temi (32 coppie verificate, elenco in <code>doc/contrasti.md</code>).</li>
                 <li>Link del contenuto sempre sottolineati. I link visitati hanno un colore diverso, con contrasto di almeno 4,5:1 sullo sfondo e di almeno 3:1 rispetto ai link non visitati.</li>
                 <li>Il colore non è mai l'unica informazione: stati, voti ed errori sono scritti anche a parole.</li>
                 <li>Tabelle con didascalia, intestazioni con <code>scope</code> e un paragrafo di descrizione collegato con <code>aria-describedby</code>.</li>
@@ -489,7 +491,7 @@
                     <tr><th scope="row">Validità del CSS</th><td>W3C Nu Validator in modalità CSS su <code>style.css</code> e <code>print.css</code></td><td>0 errori</td></tr>
                     <tr><th scope="row">Sintassi XML e struttura</th><td>Script <code>doc/strumenti/controlla-xml.php</code> sulle 54 pagine</td><td>Tutte ben formate, un solo <code>h1</code>, nessun id duplicato</td></tr>
                     <tr><th scope="row">Testi alternativi</th><td>Controllo automatico delle immagini delle 54 pagine e lettura dei testi</td><td>Nessuno mancante, vuoto o ripetuto nella stessa pagina</td></tr>
-                    <tr><th scope="row">Contrasto</th><td>Script <code>doc/strumenti/contrasti.js</code> su 34 coppie, nei due temi</td><td>Tutte sopra soglia</td></tr>
+                    <tr><th scope="row">Contrasto</th><td>Script <code>doc/strumenti/contrasti.js</code> su 32 coppie, nei due temi</td><td>Tutte sopra soglia</td></tr>
                     <tr><th scope="row">Riflusso e spaziatura del testo</th><td>18 pagine a 320, 768 e 1280 px, con e senza le spaziature del criterio 1.4.12</td><td>Nessuno scorrimento orizzontale</td></tr>
                     <tr><th scope="row">Senza CSS, senza JavaScript, in scala di grigi</th><td>Nel browser</td><td>Contenuto in ordine logico; moduli validati dal server; informazioni comprensibili senza colore</td></tr>
                     <tr><th scope="row">Accessibilità automatica</th><td>axe-core su 21 pagine (15 da visitatore, 6 da utente), nei due temi, a 320 e 1280 px: 84 prove</td><td>0 problemi</td></tr>
@@ -511,7 +513,7 @@
                     <tr><th scope="col">Pagina</th><th scope="col">Prestazioni</th><th scope="col">Accessibilità</th><th scope="col">Buone pratiche</th><th scope="col">SEO</th><th scope="col">Contenuto principale visibile</th><th scope="col">Peso</th></tr>
                 </thead>
                 <tbody>
-                    <tr><th scope="row"><span lang="en">Homepage</span></th><td>100</td><td>100</td><td>100</td><td>100</td><td>1,3 s</td><td>475 KB</td></tr>
+                    <tr><th scope="row"><span lang="en">Homepage</span></th><td>100</td><td>100</td><td>100</td><td>100</td><td>1,3 s</td><td>450 KB</td></tr>
                     <tr><th scope="row">Elenco annunci</th><td>94</td><td>100</td><td>100</td><td>100</td><td>3,0 s</td><td>632 KB</td></tr>
                     <tr><th scope="row">Annuncio</th><td>98</td><td>100</td><td>100</td><td>100</td><td>2,3 s</td><td>387 KB</td></tr>
                     <tr><th scope="row">Come funziona</th><td>100</td><td>100</td><td>100</td><td>100</td><td>1,2 s</td><td>164 KB</td></tr>
@@ -573,6 +575,10 @@
                 <li>Un testo con molti a capo passava il controllo del browser ma non quello del server, che contava ogni a capo due volte: ora contano allo stesso modo.</li>
                 <li>Una foto oltre il limite del server faceva comparire «Richiesta non valida»: ora il messaggio dice che la foto è troppo grande e che cosa fare.</li>
                 <li>L'unico amministratore poteva eliminare il proprio account e lasciare il sito senza gestione: ora non è più possibile.</li>
+                <li>Su iPhone i campi data uscivano dal riquadro: Safari somma i margini interni alla loro larghezza. Abbiamo tolto l'aspetto nativo del campo. <mark class="da-fare">[confermare la correzione su un iPhone]</mark></li>
+                <li>Su telefono il link «Come funziona l'<span lang="en">house sitting</span>» si spezzava in colonne, perché era un contenitore <span lang="en">Flexbox</span> e ogni parte del testo diventava una colonna: ora scorre come testo normale.</li>
+                <li>Senza fogli di stile i tre passi della <span lang="en">homepage</span> avevano il numero doppio: ora lo genera il CSS.</li>
+                <li>I suggerimenti dentro i campi di ricerca sparivano appena si scriveva: li abbiamo sostituiti con etichette sempre visibili e un aiuto sotto i campi.</li>
                 <li><mark class="da-fare">[aggiungere i problemi emersi dai test da completare]</mark></li>
             </ul>
         </section>

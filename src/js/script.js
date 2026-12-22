@@ -176,6 +176,12 @@
             return campo.accept.split(",").indexOf(file.type) === -1 ? dati.msgInvalid : "";
         }
 
+        // La descrizione di una foto da rimuovere non va controllata.
+        const salvo = dati.salvoSe && document.getElementById(dati.salvoSe);
+        if (salvo && salvo.checked) {
+            return "";
+        }
+
         const valore = campo.value.trim();
         if (valore === "") {
             const condizione = dati.obbligatorioSe && document.getElementById(dati.obbligatorioSe);
