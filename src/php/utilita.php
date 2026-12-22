@@ -45,6 +45,7 @@ function errore_http(int $codice, ?string $ritorno = null): never
         403 => ['Accesso non consentito', 'Non hai i permessi per vedere questa pagina.'],
         404 => ['Pagina non trovata', 'Abbiamo seguito le impronte fin qui, ma questa pagina non c\'è: forse è stata eliminata, o l\'indirizzo contiene un errore.'],
         405 => ['Operazione non consentita', 'Questa pagina si usa solo inviando un modulo.'],
+        413 => ['Foto troppo grande', 'La foto supera il limite di 2 MB, quindi non abbiamo salvato nulla. Torna alla pagina precedente e scegline una più leggera.'],
         500 => ['Si è verificato un errore', 'Qualcosa non ha funzionato da parte nostra. Riprova tra qualche minuto.'],
     ];
     [$titolo, $testo] = $testi[$codice] ?? $testi[500];
@@ -79,17 +80,26 @@ function intero_da_post(string $nome): ?int
     return is_int($valore) ? $valore : null;
 }
 
+// Toglie ciò che un campo di testo non può contenere: byte non UTF-8, che il database rifiuta, e caratteri
+// di controllo, non ammessi in XML. Gli a capo valgono un solo carattere, come li conta il browser.
+function pulisci_testo(mixed $valore): string
+{
+    if (!is_string($valore)) {
+        return '';
+    }
+    $testo = str_replace(["\r\n", "\r"], "\n", mb_scrub($valore, 'UTF-8'));
+    return trim(preg_replace('/[^\P{Cc}\n\t]|[\x{FFFE}\x{FFFF}]/u', '', $testo));
+}
+
 // Testo inviato con un form, sempre come stringa e senza spazi ai lati.
 function testo_post(string $nome): string
 {
-    $valore = $_POST[$nome] ?? '';
-    return is_string($valore) ? trim($valore) : '';
+    return pulisci_testo($_POST[$nome] ?? '');
 }
 
 function testo_get(string $nome): string
 {
-    $valore = $_GET[$nome] ?? '';
-    return is_string($valore) ? trim($valore) : '';
+    return pulisci_testo($_GET[$nome] ?? '');
 }
 
 // Elenco di interi da una casella multipla (name="campo[]").
@@ -134,15 +144,19 @@ function html_periodo(string $inizio, string $fine): string
     ]));
 }
 
+// Differenza tra date e non tra secondi: con il passaggio all'ora legale un giorno dura 23 ore.
 function notti(string $inizio, string $fine): int
 {
-    return (int) ((strtotime($fine) - strtotime($inizio)) / 86400);
+    return (int) (new DateTime($inizio))->diff(new DateTime($fine))->format('%r%a');
 }
 
 function testo_notti(string $inizio, string $fine): string
 {
-    $n = notti($inizio, $fine);
-    return $n === 1 ? '1 notte' : $n . ' notti';
+    return match ($n = notti($inizio, $fine)) {
+        0 => 'in giornata',
+        1 => '1 notte',
+        default => $n . ' notti',
+    };
 }
 
 // Voti scritti in parole, come suggerito per chi ha difficoltà con i numeri.

@@ -221,9 +221,7 @@ function riepilogo_animali(array $ids): array
 
 function testo_quantita_specie(int $quanti, string $specie): string
 {
-    $plurali = ['Cane' => 'cani', 'Gatto' => 'gatti', 'Coniglio' => 'conigli', 'Uccello' => 'uccelli',
-        'Pesce' => 'pesci', 'Rettile' => 'rettili', 'Cavallo' => 'cavalli', 'Animale da cortile' => 'animali da cortile'];
-    $nome = $quanti === 1 ? mb_strtolower($specie) : ($plurali[$specie] ?? mb_strtolower($specie));
+    $nome = $quanti === 1 ? mb_strtolower($specie) : (SPECIE_PLURALE[$specie] ?? mb_strtolower($specie));
     return $quanti . ' ' . $nome;
 }
 
