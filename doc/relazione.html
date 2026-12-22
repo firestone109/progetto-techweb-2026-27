@@ -341,7 +341,7 @@
                 </thead>
                 <tbody>
                     <tr><th scope="row">Dati</th><td><code>src/php/</code>: <code>utenti.php</code>, <code>annunci.php</code>, <code>animali.php</code>, <code>prenotazioni.php</code>, <code>recensioni.php</code></td><td>Query con <span lang="en">prepared statement</span> e regole del dominio. Non stampano nulla.</td></tr>
-                    <tr><th scope="row">Presentazione</th><td><code>src/html/</code> e <code>src/php/template.php</code>, <code>viste.php</code></td><td>HTML puro con segnaposto <code>{{chiave}}</code>, riempiti da PHP con l'<span lang="en">escape</span> già applicato. 96 piccoli componenti (schede, righe di tabella, voci di menu).</td></tr>
+                    <tr><th scope="row">Presentazione</th><td><code>src/html/</code> e <code>src/php/template.php</code>, <code>viste.php</code></td><td>HTML puro con segnaposto <code>{{chiave}}</code>, riempiti da PHP con l'<span lang="en">escape</span> già applicato. Quasi 100 piccoli componenti (schede, righe di tabella, voci di menu).</td></tr>
                     <tr><th scope="row">Controllo</th><td>Una pagina PHP per indirizzo, in <code>src/</code></td><td>Legge e valida i dati ricevuti, controlla accesso e permessi, chiama il livello dei dati e sceglie cosa mostrare o dove rimandare.</td></tr>
                 </tbody>
             </table>
@@ -376,6 +376,8 @@
             <h3>PHP, validazione e sicurezza</h3>
             <ul>
                 <li><strong>Operazioni sui dati</strong>: annunci con foto, schede degli animali, profilo, prenotazioni e recensioni si creano, modificano ed eliminano; l'amministratore elimina contenuti di chiunque. Ci sono molti campi di testo libero: descrizione dell'annuncio, note sull'animale, presentazione, messaggio di richiesta, testo della recensione.</li>
+                <li><strong>Un solo <span lang="en">cookie</span></strong>, quello tecnico della sessione, limitato alla cartella del sito e non leggibile da JavaScript; la scelta del tema resta nel browser. Non ci sono strumenti di tracciamento, quindi non serve un avviso per il consenso.</li>
+                <li><strong>Testi ripuliti</strong>: prima dei controlli il server toglie dai testi i caratteri che il database o la sintassi XML non accettano, e conta gli a capo come li conta il browser.</li>
                 <li><strong>Validazione doppia</strong>: le stesse regole (lunghezze, espressioni regolari, date) sono scritte in <code>validazione.php</code> e in <code>script.js</code>. Il server non si fida mai del browser: se i dati sono sbagliati la pagina torna con i valori già inseriti e gli errori accanto ai campi.</li>
                 <li><strong>Sicurezza</strong>: <span lang="en">prepared statement</span> in ogni query; <span lang="en">escape</span> di ogni valore stampato; <span lang="en">password</span> salvate solo come <span lang="en">hash</span>; nuovo identificativo di sessione a ogni accesso; un <span lang="en">token</span> contro le richieste contraffatte (CSRF) in ogni modulo che modifica dati; permessi controllati sul server (si modifica solo ciò che è proprio).</li>
                 <li><strong>Foto</strong>: solo JPEG, PNG e WebP, controllati leggendo il contenuto del file e non l'estensione, al massimo 2 MB. Il nome originale non viene mai usato: il file prende un prefisso e 16 cifre esadecimali casuali. Così due foto con lo stesso nome non si sovrascrivono, un nome costruito apposta non può uscire dalla cartella e nessuno può indovinare l'indirizzo delle foto altrui. A dire che cosa mostra la foto, a persone e motori di ricerca, è il testo alternativo obbligatorio.</li>
@@ -406,7 +408,7 @@
             <h3>Utilizzabile</h3>
             <ul>
                 <li>Tutto si usa da tastiera. Il primo elemento raggiungibile è il link "Salta al contenuto", che compare quando riceve il <span lang="en">focus</span>.</li>
-                <li>Indicatore del <span lang="en">focus</span> evidente (contorno di 3 px), visibile anche con il contrasto elevato di Windows; nessun <code>tabindex</code> positivo.</li>
+                <li>Indicatore del <span lang="en">focus</span> evidente (contorno di 3 px), visibile anche con il contrasto elevato di Windows; nessun <code>tabindex</code> positivo, perché l'ordine del codice è già quello logico, e nessun <code>accesskey</code>, che può entrare in conflitto con le scorciatoie del browser e degli screen reader.</li>
                 <li>Titolo della pagina unico e descrittivo; link che dicono dove portano (il titolo dell'annuncio, mai "clicca qui"); pulsanti uguali con nomi accessibili diversi (per esempio "Elimina l'annuncio Bilocale luminoso").</li>
                 <li>Bersagli di tocco ampi; animazioni solo se l'utente non ha chiesto di ridurre il movimento.</li>
             </ul>
@@ -496,11 +498,12 @@
                     <tr><th scope="row">Permessi</th><td>25 richieste da visitatore e da <code>user</code>: pagine riservate, dati altrui cambiando l'id, id inesistenti, moduli senza <span lang="en">token</span></td><td>Risposte 400, 401, 403, 404 e 405 corrette; nessun dato modificato</td></tr>
                     <tr><th scope="row">Leggibilità</th><td>Indice Gulpease del testo di 7 pagine</td><td>Annuncio 86, profilo 85, elenco annunci 82, <span lang="en">homepage</span> 80, Come funziona 75, Crediti 62, Accessibilità 60</td></tr>
                     <tr><th scope="row">SEO e link</th><td>Scansione automatica di 61 indirizzi interni</td><td>Titoli e descrizioni nei limiti, nessun link rotto</td></tr>
+                    <tr><th scope="row">Dati anomali</th><td>Circa 900 richieste automatiche da visitatore, <code>user</code> e <code>admin</code>: elenchi al posto di testi, byte non validi, numeri enormi, date impossibili, codice HTML; database in modalità rigorosa</td><td>3 cause di errore 500 trovate e corrette; nella ripetizione nessun errore</td></tr>
                     <tr><th scope="row">Validazione dei moduli</th><td>Stessi dati errati inviati con e senza JavaScript</td><td>Stessi messaggi</td></tr>
                 </tbody>
             </table>
 
-            <p class="nota">Ultima esecuzione: 21 dicembre 2026, in locale con i dati di prova. Secondo la scala dell'indice Gulpease, da 60 in su un testo è facile per chi ha la licenza media.</p>
+            <p class="nota">Ultima esecuzione: 21 dicembre 2026, in locale con i dati di prova. Validità, sintassi XML, contrasto, accessibilità automatica, link e dati anomali sono stati ripetuti il 22 dicembre. Secondo la scala dell'indice Gulpease, da 60 in su un testo è facile per chi ha la licenza media.</p>
 
             <table>
                 <caption>Lighthouse su telefono simulato con connessione lenta</caption>
@@ -566,6 +569,10 @@
                 <li>Le descrizioni ricavate dai testi potevano finire a metà parola: ora si fermano all'ultima parola intera.</li>
                 <li>Aprendo <code>php/</code> o <code>html/</code> dal browser compariva la pagina d'errore di Apache: ora risponde la nostra pagina 404.</li>
                 <li>Nella stampa le tabelle avevano la colonna «Azioni» vuota, i crediti uscivano dal foglio e i moduli risultavano bianchi: abbiamo riscritto il foglio di stile per la stampa controllando ogni tipo di pagina.</li>
+                <li>Un soggiorno a cavallo dell'ora legale risultava più corto di una notte, perché il giorno del cambio dura 23 ore: ora si contano le date e non le ore.</li>
+                <li>Un testo con molti a capo passava il controllo del browser ma non quello del server, che contava ogni a capo due volte: ora contano allo stesso modo.</li>
+                <li>Una foto oltre il limite del server faceva comparire «Richiesta non valida»: ora il messaggio dice che la foto è troppo grande e che cosa fare.</li>
+                <li>L'unico amministratore poteva eliminare il proprio account e lasciare il sito senza gestione: ora non è più possibile.</li>
                 <li><mark class="da-fare">[aggiungere i problemi emersi dai test da completare]</mark></li>
             </ul>
         </section>

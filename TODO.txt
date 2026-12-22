@@ -22,18 +22,16 @@ WAVE e Lighthouse, salvando gli screenshot dei risultati.
 
 Logo: scoprite chi l’ha fatto e con che licenza. Non è nella pagina dei crediti, e il bando vieta violazioni del copyright.
 
-Pulizia di doc/analisi_seo.txt: oggi contiene due righe “Offendere luca”. Se il file finisce nello ZIP, le legge la prof.
-
 Nomi e ruoli: nome, cognome e matricola di tutti e quattro, chi fa da referente con la sua email, e chi ha fatto cosa.
 
 Facoltativo: foto per gli 8 animali che ne sono senza.
 
 Solo progetto del corso (server tecweb + Moodle)
-Relazione: non esiste ancora. Deve contenere:
+Relazione: la bozza è doc/relazione.html. Completate le parti in giallo, rileggetela e salvatela in PDF. Controllate che contenga:
 in prima pagina: account admin/admin e user/user, indirizzo del sito, email del referente;
 progettazione, realizzazione e test, con il ruolo di ciascun componente;
-analisi degli utenti e delle ricerche sui motori, con le azioni SEO adottate: è un requisito esplicito, e analisi_seo.txt oggi è solo una scaletta;
-schema ER e normalizzazione del database. doc/schema_ER.png è previsto nel piano ma non c’è;
+analisi degli utenti e delle ricerche sui motori, con le azioni SEO adottate: è un requisito esplicito;
+schema e normalizzazione del database (già nella sezione 2);
 browser e dispositivi provati;
 eventuali operazioni particolari di installazione.
 
@@ -71,8 +69,7 @@ Poi togliete le evidenziazioni gialle, rigenerate il PDF e controllate che resti
 Consegna sul modulo Moodle del bando: lo ZIP con i sorgenti e il PDF del documento. Anche qui senza il config.php vero.
 Ordine consigliato
 Test con NVDA, tastiera, browser e telefono, ed eventuali correzioni.
-Relazione del corso, con analisi SEO e schema ER.
-Pulizia della cartella doc/.
+Relazione del corso: parti in giallo e PDF.
 Installazione su tecweb, prove sul server, reimportazione del database.
 Validazione finale.
 ZIP sul Moodle del corso.

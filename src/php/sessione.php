@@ -108,6 +108,14 @@ function token_csrf(): string
 // Ogni richiesta POST deve riportare il token della sessione.
 function verifica_csrf(): void
 {
+    // Oltre il limite del server (post_max_size) PHP scarta tutto l'invio, token compreso: è una foto troppo grande.
+    if ($_POST === [] && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > MAX_BYTE_FOTO) {
+        // Dove gli avvisi sono attivi, PHP ne ha già scritto uno prima della pagina: si toglie.
+        if (ob_get_level() > 0) {
+            ob_clean();
+        }
+        errore_http(413);
+    }
     $inviato = $_POST['csrf'] ?? '';
     if (!is_string($inviato) || !hash_equals(token_csrf(), $inviato)) {
         errore_http(400);

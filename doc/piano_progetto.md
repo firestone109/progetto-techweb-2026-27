@@ -159,7 +159,7 @@ Perché questa forma e non un MVC "completo" con front controller unico (`index.
 3. `php/config.example.php`: modello versionato del file di configurazione ignorato da git.
 4. `.htaccess` in `src/php/` e `src/html/`: a chi apre direttamente logica e template risponde la nostra pagina 404 (con `Require all denied` di riserva se manca `mod_rewrite`); se il server lo ignora non succede nulla.
 5. `.gitignore`: il percorso `/public_html/php/config.php` va corretto in `/src/php/config.php`.
-6. Sottocartella `html/template/componenti/`: i circa 70 frammenti ripetuti (card, righe di tabella, voci di menu, opzioni) separati dallo scheletro di pagina, così `html/template/` resta leggibile. Ogni frammento è HTML puro: nel PHP non c'è markup.
+6. Sottocartella `html/template/componenti/`: i quasi 100 frammenti ripetuti (card, righe di tabella, voci di menu, opzioni) separati dallo scheletro di pagina, così `html/template/` resta leggibile. Ogni frammento è HTML puro: nel PHP non c'è markup.
 7. `php/viste.php`: funzioni della View che compongono i frammenti (card, tabelle, paginazione), separate dal Model.
 8. `doc/strumenti/contrasti.js`: script che ricalcola i contrasti della palette dopo una modifica dei colori.
 

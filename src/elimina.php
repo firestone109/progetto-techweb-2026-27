@@ -73,6 +73,10 @@ switch ($tipo) {
         break;
 
     case 'account':
+        if (e_unico_admin($utente)) {
+            imposta_messaggio('errore', 'Sei l\'unico amministratore: senza il tuo account nessuno potrebbe gestire il sito, quindi non si può eliminare.');
+            reindirizza('profilo-modifica.php');
+        }
         $pagina = [
             'titolo'      => 'Eliminare il tuo account?',
             'descrizione' => 'Account "' . $utente['username'] . '" di ' . $utente['nome'] . '.',

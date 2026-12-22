@@ -41,6 +41,11 @@ function utente_aggiorna_password(int $id, string $password): void
     db_esegui('UPDATE utente SET password_hash = ? WHERE id = ?', 'si', [password_hash($password, PASSWORD_DEFAULT), $id]);
 }
 
+function e_unico_admin(array $utente): bool
+{
+    return $utente['ruolo'] === 'admin' && (int) db_valore("SELECT COUNT(*) FROM utente WHERE ruolo = 'admin'") === 1;
+}
+
 // Gli annunci, gli animali e le prenotazioni dell'utente vengono eliminati a cascata.
 function utente_elimina(int $id): void
 {

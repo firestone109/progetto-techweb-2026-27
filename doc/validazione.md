@@ -1,6 +1,6 @@
 # Validazione
 
-Esito del 21 dicembre 2026, dopo le modifiche per la SEO e per la velocità dell'elenco annunci. Gli stessi dati sono nella sezione Test della relazione.
+Esito del 21 dicembre 2026, dopo le modifiche per la SEO e per la velocità dell'elenco annunci. HTML, CSS, sintassi XML, contrasti, accessibilità automatica e link ripetuti il 22 dicembre, con gli stessi esiti. Gli stessi dati sono nella sezione Test della relazione.
 
 | Controllo | Strumento | Pagine | Esito |
 | --- | --- | --- | --- |
@@ -13,6 +13,7 @@ Esito del 21 dicembre 2026, dopo le modifiche per la SEO e per la velocità dell
 | Ingrandimento al 200% | larghezza utile dimezzata (640 px), Chrome 159 | 15 | nessuno scorrimento orizzontale |
 | Ordine di Tab | prova automatica in Chrome 159 | 15 | ogni elemento attivo raggiunto con focus visibile, nessun blocco |
 | Permessi | 25 richieste non consentite (visitatore, dati altrui, id inesistenti, senza token) | - | codici 400, 401, 403, 404 e 405 corretti, nessun dato modificato |
+| Dati anomali | circa 900 richieste automatiche (visitatore, `user`, `admin`): elenchi al posto di testi, byte non UTF-8, numeri e date impossibili, codice HTML; MariaDB in modalità rigorosa | 12 pagine e 7 moduli | 3 cause di errore 500 trovate e corrette il 22 dicembre 2026, nessun errore nella ripetizione |
 | Leggibilità | indice Gulpease | 7 | da 60 (Accessibilità) a 86 (annuncio) |
 | SEO e link interni | scansione automatica | 61 indirizzi | titoli entro 55 e descrizioni entro 145 caratteri, nessun doppione indicizzabile, 0 link rotti, al massimo 4 clic dalla home |
 

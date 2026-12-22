@@ -5,7 +5,10 @@ function configurazione(): array
 {
     static $config = null;
     if ($config === null) {
-        $config = require __DIR__ . '/config.php';
+        // Se config.php non è ancora stato creato valgono i dati del modello: con XAMPP bastano, altrove
+        // compare la pagina d'errore invece di una pagina bianca.
+        $file = __DIR__ . '/config.php';
+        $config = require is_file($file) ? $file : __DIR__ . '/config.example.php';
     }
     return $config;
 }

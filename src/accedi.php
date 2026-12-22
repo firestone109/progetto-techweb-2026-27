@@ -3,7 +3,7 @@
 
 require_once __DIR__ . '/php/avvio.php';
 
-$ritorno = ritorno_valido($_GET['ritorno'] ?? null);
+$ritorno = ritorno_valido(testo_get('ritorno'));
 if (utente_corrente() !== null) {
     reindirizza($ritorno ?? 'area-personale.php');
 }
